@@ -153,7 +153,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 	}
 	
 	@Override
-	public @Nullable LivingEntity getOwner() {
+	public @Nullable LivingEntity getPetOwner() {
 		if (ownerCache == null || !ownerCache.isAlive()) {
 			ownerCache = null;
 			UUID id = getOwnerId();
@@ -218,7 +218,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 
 	@Override
 	protected boolean canPerformTask(ILogisticsTask task) {
-		LivingEntity owner = this.getOwner();
+		LivingEntity owner = this.getPetOwner();
 		if (task.getSourceEntity() != owner) { // can be null, but then this will work great
 			return false;
 		}
@@ -318,7 +318,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 		}
 		super.finishTask();
 		
-		LivingEntity owner = getOwner();
+		LivingEntity owner = getPetOwner();
 		INostrumFeyCapability attr = NostrumFairies.getFeyWrapper(owner);
 		if (attr != null) {
 			attr.addFairyXP(3);
@@ -330,7 +330,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 		this.setEnergy(this.getEnergy() - 3.5f);
 		setBuildSpot(null);
 		
-		LivingEntity owner = getOwner();
+		LivingEntity owner = getPetOwner();
 		INostrumFeyCapability attr = NostrumFairies.getFeyWrapper(owner);
 		if (attr != null) {
 			attr.addFairyXP(2);
@@ -338,12 +338,12 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 	}
 	
 	protected void onBuildTick() {
-		if (getOwner() == null) {
+		if (getPetOwner() == null) {
 			this.setBuildSpot(null);
 			return;
 		}
 		
-		LivingEntity owner = this.getOwner();
+		LivingEntity owner = this.getPetOwner();
 		BlockPos currentBuild = this.getBuildSpot();
 		
 		if (currentBuild != null) {
@@ -406,7 +406,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 	
 	@Override
 	protected void onIdleTick() {
-		LivingEntity owner = this.getOwner();
+		LivingEntity owner = this.getPetOwner();
 		
 		if (owner == null || !owner.isAlive()) {
 			this.setPetAction(EPetAction.IDLE);
@@ -526,7 +526,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 	}
 	
 	protected INostrumFeyCapability getOwnerAttr() {
-		LivingEntity owner = this.getOwner();
+		LivingEntity owner = this.getPetOwner();
 		if (owner == null) {
 			return null;
 		}
@@ -555,7 +555,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 			public void attackTarget(EntityPersonalFairy entity, LivingEntity target) {
 				super.attackTarget(entity, target);
 				
-				LivingEntity owner = getOwner();
+				LivingEntity owner = getPetOwner();
 				INostrumFeyCapability attr = NostrumFairies.getFeyWrapper(owner);
 				if (attr != null) {
 					attr.addFairyXP(2);
@@ -570,7 +570,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 					return false;
 				}
 				
-				LivingEntity owner = getOwner();
+				LivingEntity owner = getPetOwner();
 				if (owner == null) {
 					return false;
 				}
@@ -598,7 +598,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 			
 			@Override
 			public boolean canContinueToUse() {
-				LivingEntity owner = getOwner();
+				LivingEntity owner = getPetOwner();
 				if (owner == null) {
 					return false;
 				}
@@ -626,7 +626,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 			
 			@Override
 			protected LivingEntity getOrbitTarget() {
-				return getOwner();
+				return getPetOwner();
 			}
 		});
 		
@@ -659,7 +659,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 			@Override
 			public @Nullable LivingEntity getTarget() {
 				if (castTarget == FairyCastTarget.OWNER) {
-					return entity.getOwner();
+					return entity.getPetOwner();
 				} else if (castTarget == FairyCastTarget.SELF) {
 					return entity;
 				}
@@ -847,7 +847,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 
 	@Override
 	protected void onWanderTick() {
-		if (this.getOwner() != null) {
+		if (this.getPetOwner() != null) {
 			this.changeStatus(FairyGeneralStatus.IDLE);
 		} else if (this.tickCount > 20) {
 			this.discard();
@@ -959,7 +959,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 		
 		if (list != null) {
 			list.removeIf((task) -> {
-				return (task.getSourceEntity() != this.getOwner());
+				return (task.getSourceEntity() != this.getPetOwner());
 			});
 		}
 		
@@ -968,10 +968,10 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 	
 	@Override
 	public boolean canReach(BlockPos pos, boolean work) {
-		if (this.getOwner() == null) {
+		if (this.getPetOwner() == null) {
 			return false;
 		}
-		return getOwner().distanceToSqr(pos.getX() + .5, pos.getY(), pos.getZ() + .5) < (work ? workDistanceSq : wanderDistanceSq);
+		return getPetOwner().distanceToSqr(pos.getX() + .5, pos.getY(), pos.getZ() + .5) < (work ? workDistanceSq : wanderDistanceSq);
 	}
 
 	@Override
@@ -979,7 +979,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 		if (castSpell != null) {
 			castSpell.cast(this, SpellCastProperties.BASE);
 			
-			LivingEntity owner = getOwner();
+			LivingEntity owner = getPetOwner();
 			INostrumFeyCapability attr = NostrumFairies.getFeyWrapper(owner);
 			if (attr != null) {
 				attr.addFairyXP(1);

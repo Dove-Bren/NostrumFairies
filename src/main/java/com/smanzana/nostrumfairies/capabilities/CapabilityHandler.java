@@ -41,7 +41,8 @@ public class CapabilityHandler {
 	
 	@SubscribeEvent
 	public void onClone(PlayerEvent.Clone event) {
-		if (event.isWasDeath()) {
+		//if (event.isWasDeath())
+		{
 			event.getOriginal().reviveCaps();
 			
 			INostrumFeyCapability cap = NostrumFairies.getFeyWrapper(event.getOriginal());
