@@ -81,6 +81,9 @@ minecraft {
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
             args '--mod', 'nostrummagica', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+			
+			// Caelus mixins don't work without this
+			property 'mixin.env.disableRefMap', 'true'
 
             mods {
                 nostrumfairies {
@@ -139,6 +142,11 @@ repositories {
 		name "curios"
         url = "https://maven.theillusivec4.top/"
     }
+	
+	maven {
+        name 'CurseMaven'
+        url 'https://www.cursemaven.com'
+    }
 }
 
 dependencies {
@@ -155,6 +163,16 @@ dependencies {
 	
 	implementation fg.deobf("com.smanzana.nostrumaetheria:nostrumaetheria:${aetheria_version}:api")
 	runtimeOnly fg.deobf("com.smanzana.nostrumaetheria:nostrumaetheria:${aetheria_version}")
+	
+	compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"))
+    compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"))
+    runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
+
+	runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}")
+    compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}:api")
+	
+	//compile 'top.theillusivec4.caelus:caelus-forge:${caelus_version}'
+	implementation fg.deobf("top.theillusivec4.caelus:caelus-forge:${caelus_version}")
 }
 
 task sourcesJar(type: Jar) {

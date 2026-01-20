@@ -28,7 +28,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class OutputPanelGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/output_chest.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/output_chest.png");
 	private static final int GUI_TEXT_WIDTH = 176;
 	private static final int GUI_TEXT_HEIGHT = 132;
 	private static final int GUI_LPANEL_WIDTH = 80;
@@ -53,7 +53,7 @@ public class OutputPanelGui {
 		private int panelIDStart;
 		
 		public OutputPanelContainer(int windowId, Inventory playerInv, OutputPanelTileEntity panel) {
-			super(FairyContainers.OutputPanel, windowId, panel);
+			super(FairyContainers.OutputPanel.get(), windowId, panel);
 			this.panel = panel;
 						
 			// Construct player inventory

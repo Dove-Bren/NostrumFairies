@@ -11,11 +11,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 
 public class RenderShadowFey extends MobRenderer<EntityShadowFey, RenderShivModel<EntityShadowFey>> {
 	
-	private static ResourceLocation TEXT_SHADOW_FEY = new ResourceLocation(NostrumFairies.MODID, "textures/entity/shadow_fey.png");
+	private static ResourceLocation TEXT_SHADOW_FEY = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/shadow_fey.png");
 	
 	protected ModelElfArcher<EntityShadowFey> modelLeft;
 	protected ModelElfArcher<EntityShadowFey> modelRight;
@@ -67,8 +66,8 @@ public class RenderShadowFey extends MobRenderer<EntityShadowFey, RenderShivMode
 			float limbSwingAmount = 0.0F;
 			float limbSwing = 0.0F;
 			if (!shouldSit && entityIn.isAlive()) {
-				limbSwingAmount = Mth.lerp(partialTicks, entityIn.animationSpeedOld, entityIn.animationSpeed);
-				limbSwing = entityIn.animationPosition - entityIn.animationSpeed * (1.0F - partialTicks);
+				limbSwingAmount = entityIn.walkAnimation.speed(partialTicks);
+				limbSwing = entityIn.walkAnimation.position(partialTicks);
 				if (entityIn.isBaby()) {
 					limbSwing *= 3.0F;
 				}

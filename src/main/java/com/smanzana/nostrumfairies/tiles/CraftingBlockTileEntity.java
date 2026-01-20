@@ -212,6 +212,11 @@ public abstract class CraftingBlockTileEntity extends LogisticsChestTileEntity
 			public void broadcastChanges() {
 				;
 			}
+
+			@Override
+			public ItemStack quickMoveStack(Player player, int slot) {
+				return ItemStack.EMPTY; // I think this means 'do nothing' ?
+			}
 		}, getCraftGridDim(), getCraftGridDim());
 		
 		for (int i = 0; i < TEMPLATE_SLOTS; i++) {
@@ -708,6 +713,11 @@ public abstract class CraftingBlockTileEntity extends LogisticsChestTileEntity
 			public void broadcastChanges() {
 				;
 			}
+
+			@Override
+			public ItemStack quickMoveStack(Player player, int slot) {
+				return ItemStack.EMPTY; // I think this means 'do nothing' ?
+			}
 		}, getCraftGridDim(), getCraftGridDim());
 		
 		for (int i = 0; i < TEMPLATE_SLOTS; i++) {
@@ -716,7 +726,7 @@ public abstract class CraftingBlockTileEntity extends LogisticsChestTileEntity
 			}
 		}
 		
-		return this.recipeCache.assemble(inv).copy();
+		return this.recipeCache.assemble(inv, level.registryAccess()).copy();
 	}
 	
 	protected void produceCraft() {
@@ -765,7 +775,11 @@ public abstract class CraftingBlockTileEntity extends LogisticsChestTileEntity
 			return true;
 		}
 		
-		ItemStack output = this.recipeCache.getResultItem();
+		if (level == null) {
+			return false;
+		}
+		
+		ItemStack output = this.recipeCache.getResultItem(level.registryAccess());
 		if (!ItemStacks.stacksMatch(output, outputStack)) {
 			return false;
 		}

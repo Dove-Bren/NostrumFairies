@@ -35,7 +35,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
  */
 public class CraftingStationGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/craft_block.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/craft_block.png");
 	private static final int GUI_TEXT_MAIN_WIDTH = 176;
 	private static final int GUI_TEXT_MAIN_HEIGHT = 168;
 	
@@ -90,7 +90,7 @@ public class CraftingStationGui {
 		private int stationInputIDEnd;
 		
 		public CraftingStationContainer(int windowId, Inventory playerInv, CraftingBlockTileEntity station) {
-			this(FairyContainers.CraftingStation, windowId, playerInv, station);
+			this(FairyContainers.CraftingStation.get(), windowId, playerInv, station);
 		}
 		
 		protected CraftingStationContainer(MenuType<? extends CraftingStationContainer> type, int windowId, Inventory playerInv, CraftingBlockTileEntity station) {
@@ -353,7 +353,7 @@ public class CraftingStationGui {
 		private void drawRecipe(PoseStack matrixStackIn) {
 			CraftingRecipe recipe = container.station.getRecipe();
 			if (recipe != null) {
-				ItemStack outcome = recipe.getResultItem();
+				ItemStack outcome = recipe.getResultItem(container.station.getLevel().registryAccess());
 				matrixStackIn.pushPose();
 				{
 //					RenderSystem.pushMatrix();

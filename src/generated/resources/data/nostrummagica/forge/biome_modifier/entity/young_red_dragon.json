@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#nostrummagica:entity/young_red_dragon",
+  "spawners": {
+    "type": "nostrummagica:entity_tame_dragon_red",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 2
+  }
+}

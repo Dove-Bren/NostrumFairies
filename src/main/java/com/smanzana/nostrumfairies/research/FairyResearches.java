@@ -78,27 +78,25 @@ public class FairyResearches {
 	public static NostrumResearch Logistics_Sensors;
 	public static NostrumResearch Soul_Jars;
 	
-	
-	
 	public static final void init() {
 		Purify_Essence = NostrumResearch.startBuilding()
-			.lore(FairyItems.feyCorruptedEssence)
+			.lore(FairyItems.feyCorruptedEssence.get())
 			.hiddenParent(NostrumResearches.ID_Rituals)
 			.reference("ritual::purify_essence", "ritual.purify_essence.name")
-		.build(ID_Purify_Essence, researchTab, Size.NORMAL, 0, -1, true, new ItemStack(FairyItems.feyEssence, 1));
+		.build(ID_Purify_Essence, researchTab, Size.NORMAL, 0, -1, true, new ItemStack(FairyItems.feyEssence.get(), 1));
 		
 		Fey_Bell = NostrumResearch.startBuilding()
 			.parent(ID_Purify_Essence)
 			.hiddenParent(NostrumResearches.ID_Kani)
 			.reference("ritual::fey_bell", "ritual.fey_bell.name")
-		.build(ID_Fey_Bell, researchTab, Size.NORMAL, -1, 0, true, new ItemStack(FairyItems.feyBell, 1));
+		.build(ID_Fey_Bell, researchTab, Size.NORMAL, -1, 0, true, new ItemStack(FairyItems.feyBell.get(), 1));
 		
 		Fey_Flower = NostrumResearch.startBuilding()
 			.parent(ID_Purify_Essence)
 			.hiddenParent(ID_Fey_Bell)
 			.lore(EntityShadowFey.ShadowFeyConversionLore.instance())
 			.reference("ritual::fey_flower", "ritual.fey_flower.name")
-		.build(ID_Fey_Flower, researchTab, Size.NORMAL, 1, 0, true, new ItemStack(FairyItems.feyFlower, 1));
+		.build(ID_Fey_Flower, researchTab, Size.NORMAL, 1, 0, true, new ItemStack(FairyItems.feyFlower.get(), 1));
 		
 		Fey_Souls = NostrumResearch.startBuilding()
 			.parent(ID_Purify_Essence)
@@ -143,14 +141,14 @@ public class FairyResearches {
 			.reference("ritual::fey_upgrade.up.ruby", "ritual.fey_upgrade.up.ruby.name")
 			.reference("ritual::fey_upgrade.down.sapphire", "ritual.fey_upgrade.down.sapphire.name")
 			.reference("ritual::fey_upgrade.up.sapphire", "ritual.fey_upgrade.up.sapphire.name")
-		.build(ID_Logistics, researchTab, Size.GIANT, -2, 1, true, new ItemStack(FairyItems.feyLogicToken, 1));
+		.build(ID_Logistics, researchTab, Size.GIANT, -2, 1, true, new ItemStack(FairyItems.feyLogicToken.get(), 1));
 		
 		Dwarves = NostrumResearch.startBuilding()
 			.parent(ID_Logistics)
 			.reference("ritual::dwarf_home", "ritual.dwarf_home.name")
 			.reference("ritual::mining_block", "ritual.mining_block.name")
 			.reference("ritual::fey_specialization.aquamarine", "ritual.fey_specialization.aquamarine.name")
-		.build(ID_Dwarves, researchTab, Size.LARGE, -4, 0, true, new ItemStack(FairyBlocks.dwarfHome));
+		.build(ID_Dwarves, researchTab, Size.LARGE, -4, 0, true, new ItemStack(FairyBlocks.dwarfHome.get()));
 		
 		// dwarf blocks
 		
@@ -158,13 +156,13 @@ public class FairyResearches {
 			.parent(ID_Dwarves)
 			.hiddenParent(ID_Logistics_Construction)
 			.reference("ritual::building_block", "ritual.building_block.name")
-		.build(ID_BuildingBlocks, researchTab, Size.NORMAL, -4, -1, true, new ItemStack(FairyBlocks.buildingBlock));
+		.build(ID_BuildingBlocks, researchTab, Size.NORMAL, -4, -1, true, new ItemStack(FairyBlocks.buildingBlock.get()));
 		
 		Dwarf_Crafting = NostrumResearch.startBuilding()
 			.parent(ID_Dwarves)
 			.hiddenParent(ID_Logistics_Crafting)
 			.reference("ritual::crafting_block.dwarf", "ritual.crafting_block.dwarf.name")
-		.build(ID_Dwarf_Crafting, researchTab, Size.NORMAL, -5, -1, true, new ItemStack(FairyBlocks.dwarfCraftingBlock));
+		.build(ID_Dwarf_Crafting, researchTab, Size.NORMAL, -5, -1, true, new ItemStack(FairyBlocks.dwarfCraftingBlock.get()));
 		
 	
 		
@@ -173,7 +171,7 @@ public class FairyResearches {
 			.reference("ritual::elf_home", "ritual.elf_home.name")
 			.reference("ritual::woodcutting_block", "ritual.woodcutting_block.name")
 			.reference("ritual::fey_specialization.emerald", "ritual.fey_specialization.emerald.name")
-		.build(ID_Elves, researchTab, Size.LARGE, -3, 0, true, new ItemStack(FairyBlocks.elfHome));
+		.build(ID_Elves, researchTab, Size.LARGE, -3, 0, true, new ItemStack(FairyBlocks.elfHome.get()));
 		
 		// elf blocks
 		
@@ -181,7 +179,7 @@ public class FairyResearches {
 			.parent(ID_Elves)
 			.hiddenParent(ID_Logistics_Crafting)
 			.reference("ritual::crafting_block.elf", "ritual.crafting_block.elf.name")
-		.build(ID_Elf_Crafting, researchTab, Size.NORMAL, -3, -1, true, new ItemStack(FairyBlocks.elfCraftingBlock));
+		.build(ID_Elf_Crafting, researchTab, Size.NORMAL, -3, -1, true, new ItemStack(FairyBlocks.elfCraftingBlock.get()));
 		
 		
 		
@@ -190,7 +188,7 @@ public class FairyResearches {
 			.reference("ritual::gnome_home", "ritual.gnome_home.name")
 			.reference("ritual::farming_block", "ritual.farming_block.name")
 			.reference("ritual::fey_specialization.garnet", "ritual.fey_specialization.garnet.name")
-		.build(ID_Gnomes, researchTab, Size.LARGE, -4, 2, true, new ItemStack(FairyBlocks.gnomeHome));
+		.build(ID_Gnomes, researchTab, Size.LARGE, -4, 2, true, new ItemStack(FairyBlocks.gnomeHome.get()));
 		
 		// gnome blocks
 		
@@ -198,33 +196,33 @@ public class FairyResearches {
 			.parent(ID_Gnomes)
 			.hiddenParent(ID_Logistics_Items)
 			.reference("ritual::gathering_block", "ritual.gathering_block.name")
-		.build(ID_Gathering_Blocks, researchTab, Size.NORMAL, -4, 3, true, new ItemStack(FairyBlocks.gatheringBlock));
+		.build(ID_Gathering_Blocks, researchTab, Size.NORMAL, -4, 3, true, new ItemStack(FairyBlocks.gatheringBlock.get()));
 		
 		Gnome_Crafting = NostrumResearch.startBuilding()
 			.parent(ID_Gnomes)
 			.hiddenParent(ID_Logistics_Crafting)
 			.reference("ritual::crafting_block.gnome", "ritual.crafting_block.gnome.name")
-		.build(ID_Gnome_Crafting, researchTab, Size.NORMAL, -5, 3, true, new ItemStack(FairyBlocks.gnomeCraftingBlock));
+		.build(ID_Gnome_Crafting, researchTab, Size.NORMAL, -5, 3, true, new ItemStack(FairyBlocks.gnomeCraftingBlock.get()));
 		
 		
 		Fairies = NostrumResearch.startBuilding()
 			.parent(ID_Logistics)
 			.reference("ritual::fairy_home", "ritual.fairy_home.name")
-		.build(ID_Fairies, researchTab, Size.LARGE, -3, 2, true, new ItemStack(FairyBlocks.fairyHome));
+		.build(ID_Fairies, researchTab, Size.LARGE, -3, 2, true, new ItemStack(FairyBlocks.fairyHome.get()));
 	
 		Logistics_Items = NostrumResearch.startBuilding()
 			.hiddenParent(ID_Logistics)
 			.hiddenParent(ID_Fairies)
 			.hiddenParent(ID_Fairy_Instruments)
 			.reference("ritual::lchest_storage", "ritual.lchest_storage.name")
-		.build(ID_Logistics_Items, researchTab, Size.GIANT, 0, 3, true, new ItemStack(FairyBlocks.storageChest));
+		.build(ID_Logistics_Items, researchTab, Size.GIANT, 0, 3, true, new ItemStack(FairyBlocks.storageChest.get()));
 	
 		Logistics_Items_Adv = NostrumResearch.startBuilding()
 			.parent(ID_Logistics_Items)
 			.reference("ritual::lchest_buffer", "ritual.lchest_buffer.name")
 			.reference("ritual::lchest_output", "ritual.lchest_output.name")
 			.reference("ritual::lchest_input", "ritual.lchest_input.name")
-		.build(ID_Logistics_Items_Adv, researchTab, Size.LARGE, 0, 4, true, new ItemStack(FairyBlocks.outputChest));
+		.build(ID_Logistics_Items_Adv, researchTab, Size.LARGE, 0, 4, true, new ItemStack(FairyBlocks.outputChest.get()));
 	
 		Logistics_Storage_Adv = NostrumResearch.startBuilding()
 			.parent(ID_Logistics_Items_Adv)
@@ -232,7 +230,7 @@ public class FairyResearches {
 			.reference("ritual::lchest_reinforced_iron", "ritual.lchest_reinforced_iron.name")
 			.reference("ritual::lchest_reinforced_gold", "ritual.lchest_reinforced_gold.name")
 			.reference("ritual::lchest_reinforced_diamond", "ritual.lchest_reinforced_diamond.name")
-		.build(ID_Logistics_Storage_Adv, researchTab, Size.LARGE, 0, 5, true, new ItemStack(FairyBlocks.reinforcedGoldChest));
+		.build(ID_Logistics_Storage_Adv, researchTab, Size.LARGE, 0, 5, true, new ItemStack(FairyBlocks.reinforcedGoldChest.get()));
 		
 		Logistics_Construction = NostrumResearch.startBuilding()
 			.parent(ID_Logistics_Items)
@@ -240,7 +238,7 @@ public class FairyResearches {
 			.hiddenParent(NostrumResearches.ID_Geogems)
 			.hiddenParent(NostrumResearches.ID_Magicfacade)
 			.reference("ritual::template_wand", "ritual.template_wand.name")
-		.build(ID_Logistics_Construction, researchTab, Size.LARGE, 1, 4, true, new ItemStack(FairyItems.templateWand));
+		.build(ID_Logistics_Construction, researchTab, Size.LARGE, 1, 4, true, new ItemStack(FairyItems.templateWand.get()));
 		
 		Logistics_Crafting = NostrumResearch.startBuilding()
 			.parent(ID_Logistics_Items)
@@ -249,24 +247,24 @@ public class FairyResearches {
 			.hiddenParent(ID_Elves)
 			.hiddenParent(NostrumResearches.ID_Geogems)
 			.link(ID_Dwarf_Crafting)
-		.build(ID_Logistics_Crafting, researchTab, Size.LARGE, -1, 4, true, new ItemStack(FairyBlocks.dwarfCraftingBlock));
+		.build(ID_Logistics_Crafting, researchTab, Size.LARGE, -1, 4, true, new ItemStack(FairyBlocks.dwarfCraftingBlock.get()));
 		
 		Logistics_Relays = NostrumResearch.startBuilding()
 			.parent(ID_Logistics_Items)
 			.hiddenParent(NostrumResearches.ID_Geogems)
 			.reference("ritual::logistics_pylon", "ritual.logistics_pylon.name")
-		.build(ID_Logistics_Relays, researchTab, Size.NORMAL, -1, 2, true, new ItemStack(FairyBlocks.logisticsPylon));
+		.build(ID_Logistics_Relays, researchTab, Size.NORMAL, -1, 2, true, new ItemStack(FairyBlocks.logisticsPylon.get()));
 		
 		Logistics_Sensors = NostrumResearch.startBuilding()
 			.parent(ID_Logistics_Items)
 			.reference("ritual::storage_monitor", "ritual.storage_monitor.name")
 			.reference("ritual::storage_sensor", "ritual.storage_sensor.name")
-		.build(ID_Logistics_Sensors, researchTab, Size.NORMAL, 1, 2, true, new ItemStack(FairyBlocks.storageMonitor));
+		.build(ID_Logistics_Sensors, researchTab, Size.NORMAL, 1, 2, true, new ItemStack(FairyBlocks.storageMonitor.get()));
 		
 		Soul_Jars = NostrumResearch.startBuilding()
 			.hiddenParent(ID_Fey_Souls)
 			.reference("ritual::soul_jar", "ritual.soul_jar.name")
-		.build(ID_Soul_Jars, researchTab, Size.NORMAL, 0, 2, true, new ItemStack(FairyItems.soulJar));
+		.build(ID_Soul_Jars, researchTab, Size.NORMAL, 0, 2, true, new ItemStack(FairyItems.soulJar.get()));
 	}
 	
 }

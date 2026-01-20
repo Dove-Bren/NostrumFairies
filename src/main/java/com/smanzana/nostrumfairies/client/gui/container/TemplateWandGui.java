@@ -30,7 +30,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class TemplateWandGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/template_wand_container.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/template_wand_container.png");
 	
 	private static final int GUI_WIDTH = 176;
 	private static final int GUI_HEIGHT = 175;
@@ -49,7 +49,7 @@ public class TemplateWandGui {
 		//private int wandIDStart;
 		
 		public TemplateWandContainer(int windowId, Inventory playerInv, Container wandInv, int wandPos) {
-			super(FairyContainers.TemplateWand, windowId);
+			super(FairyContainers.TemplateWand.get(), windowId);
 			this.wandInv = wandInv;
 			this.wandPos = wandPos;
 			
@@ -82,7 +82,7 @@ public class TemplateWandGui {
 			final int slot = buf.readVarInt();
 			ItemStack stack = playerInv.getItem(slot);
 			if (stack.isEmpty() || !(stack.getItem() instanceof TemplateWand)) {
-				stack = new ItemStack(FairyItems.templateWand);
+				stack = new ItemStack(FairyItems.templateWand.get());
 			}
 			Container wandInv = TemplateWand.GetTemplateInventory(stack);
 			return new TemplateWandContainer(windowId, playerInv, wandInv, slot);
@@ -92,7 +92,7 @@ public class TemplateWandGui {
 			return ContainerUtil.MakeProvider(ID, (windowId, playerInv, player) -> {
 				ItemStack stack = playerInv.getItem(slot);
 				if (stack.isEmpty() || !(stack.getItem() instanceof TemplateWand)) {
-					stack = new ItemStack(NostrumItems.reagentBag);
+					stack = new ItemStack(NostrumItems.reagentBag.get());
 				}
 				Container wandInv = TemplateWand.GetTemplateInventory(stack);
 				return new TemplateWandContainer(windowId, playerInv, wandInv, slot);

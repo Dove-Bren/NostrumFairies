@@ -48,7 +48,7 @@ public class GatheringBlockTileEntity extends LogisticsTileEntity implements Tic
 	}
 	
 	public GatheringBlockTileEntity(BlockPos pos, BlockState state, double blockRadius) {
-		super(FairyTileEntities.GatheringBlockTileEntityType, pos, state);
+		super(FairyTileEntities.GatheringBlockTileEntityType.get(), pos, state);
 		taskMap = new HashMap<>();
 		this.radius = blockRadius;
 	}
@@ -164,14 +164,14 @@ public class GatheringBlockTileEntity extends LogisticsTileEntity implements Tic
 	
 	@SubscribeEvent
 	public void onToss(ItemTossEvent e) {
-		 if (inRange(e.getEntityItem())) {
+		 if (inRange(e.getEntity())) {
 			 this.scan();
 		 }
 	}
 	
 	@SubscribeEvent
 	public void onExpire(ItemExpireEvent e) {
-		 if (inRange(e.getEntityItem())) {
+		 if (inRange(e.getEntity())) {
 			 this.scan();
 		 }
 	}
@@ -202,7 +202,7 @@ public class GatheringBlockTileEntity extends LogisticsTileEntity implements Tic
 		}
 	}
 	
-	private static final ResourceLocation SIGN_ICON = new ResourceLocation(NostrumFairies.MODID, "textures/block/logistics_gathering_block_icon.png");
+	private static final ResourceLocation SIGN_ICON = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/block/logistics_gathering_block_icon.png");
 
 	@Override
 	public ResourceLocation getSignIcon(IFeySign sign) {

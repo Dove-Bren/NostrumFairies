@@ -24,37 +24,38 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.ForgeEventFactory;
 
 public class FeyFlower extends LoreItem {
 
 	public static final String ID = "fey_flower";
 	
 	public FeyFlower(Item.Properties props) {
-		super(props);
+		super(NostrumFairies.Loc(ID), props);
 	}
 	
 	protected void spawnFey(ServerLevel worldIn, BlockPos at) {
 		final EntityFeyBase fey;
 		switch (NostrumFairies.random.nextInt(5)) {
 		case 0:
-			fey = new EntityFairy(FairyEntities.Fairy, worldIn);
+			fey = new EntityFairy(FairyEntities.Fairy.get(), worldIn);
 			break;
 		case 1:
-			fey = new EntityDwarf(FairyEntities.Dwarf, worldIn);
+			fey = new EntityDwarf(FairyEntities.Dwarf.get(), worldIn);
 			break;
 		case 2:
-			fey = new EntityGnome(FairyEntities.Gnome, worldIn);
+			fey = new EntityGnome(FairyEntities.Gnome.get(), worldIn);
 			break;
 		case 3:
-			fey = new EntityElf(FairyEntities.Elf, worldIn);
+			fey = new EntityElf(FairyEntities.Elf.get(), worldIn);
 			break;
 		case 4:
 		default:
-			fey = new EntityElfArcher(FairyEntities.ElfArcher, worldIn);
+			fey = new EntityElfArcher(FairyEntities.ElfArcher.get(), worldIn);
 			break;
 		}
 		fey.setPos(at.getX() + .5, at.getY(), at.getZ() + .5);
-		fey.finalizeSpawn(worldIn, worldIn.getCurrentDifficultyAt(fey.blockPosition()), MobSpawnType.MOB_SUMMONED, (SpawnGroupData)null, null);
+		ForgeEventFactory.onFinalizeSpawn(fey, worldIn, worldIn.getCurrentDifficultyAt(fey.blockPosition()), MobSpawnType.MOB_SUMMONED, (SpawnGroupData)null, null);
 		
 		worldIn.addFreshEntity(fey);
 		
@@ -85,9 +86,9 @@ public class FeyFlower extends LoreItem {
 				cursor.set(pos.above()).move(Direction.Plane.HORIZONTAL.getRandomDirection(NostrumFairies.random), NostrumFairies.random.nextInt(2) + 1);
 				for (int j = 0; j < 5; j++) {
 					if (worldIn.isEmptyBlock(cursor)) {
-						if (FairyBlocks.feyBush.canSurvive(FairyBlocks.feyBush.defaultBlockState(), worldIn, cursor)) {
+						if (FairyBlocks.feyBush.get().canSurvive(FairyBlocks.feyBush.get().defaultBlockState(), worldIn, cursor)) {
 							// Found a spot!
-							worldIn.setBlockAndUpdate(cursor.immutable(), FairyBlocks.feyBush.defaultBlockState());
+							worldIn.setBlockAndUpdate(cursor.immutable(), FairyBlocks.feyBush.get().defaultBlockState());
 							((ServerLevel) worldIn).sendParticles(ParticleTypes.HAPPY_VILLAGER,
 									cursor.getX() + .5,
 									cursor.getY() + .25,

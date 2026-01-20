@@ -21,8 +21,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -39,6 +37,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.ForgeEventFactory;
 
 /**
  * Like SoulStone#Gael's, carry fairies. However, these are solidified and cannot be emptied.
@@ -116,11 +115,11 @@ public class FairyGael extends Item implements ILoreTagged {
 	public static FairyGael getItem(FairyGaelType type) {
 		switch (type) {
 		case ATTACK:
-			return FairyItems.attackGael;
+			return FairyItems.attackGael.get();
 		case BUILD:
-			return FairyItems.buildGael;
+			return FairyItems.buildGael.get();
 		case LOGISTICS:
-			return FairyItems.logisticsGael;
+			return FairyItems.logisticsGael.get();
 		}
 		
 		return null;
@@ -142,7 +141,7 @@ public class FairyGael extends Item implements ILoreTagged {
 		// For some easy creative intergration
 		if (!stack.hasTag()) {
 			FairyGaelType type = getTypeOf(stack);
-			EntityPersonalFairy fairy = new EntityPersonalFairy(FairyEntities.PersonalFairy, world);
+			EntityPersonalFairy fairy = new EntityPersonalFairy(FairyEntities.PersonalFairy.get(), world);
 			switch (type) {
 			case ATTACK:
 			default:
@@ -156,7 +155,7 @@ public class FairyGael extends Item implements ILoreTagged {
 				break;
 			}
 			
-			fairy.finalizeSpawn(world, world.getCurrentDifficultyAt(new BlockPos(0, 10, 0)), MobSpawnType.MOB_SUMMONED, (SpawnGroupData) null, null);
+			ForgeEventFactory.onFinalizeSpawn(fairy, world, world.getCurrentDifficultyAt(new BlockPos(0, 10, 0)), MobSpawnType.MOB_SUMMONED, (SpawnGroupData) null, null);
 			setStoredEntity(stack, fairy);
 		}
 	}
@@ -311,14 +310,14 @@ public class FairyGael extends Item implements ILoreTagged {
 	@Override
 	public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
 		if (isCracked(stack)) {
-			tooltip.add(new TranslatableComponent("info.fairy_gael.cracked").withStyle(ChatFormatting.DARK_RED));
+			tooltip.add(Component.translatable("info.fairy_gael.cracked").withStyle(ChatFormatting.DARK_RED));
 		}
 		if (stack.hasTag()) {
 			String name = getStoredName(stack);
 			if (name == null || name.isEmpty()) {
 				name = "An unknown entity";
 			}
-			tooltip.add(new TextComponent(name).withStyle(ChatFormatting.AQUA));
+			tooltip.add(Component.literal(name).withStyle(ChatFormatting.AQUA));
 		}
 	}
 	

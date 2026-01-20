@@ -1,5 +1,6 @@
 package com.smanzana.nostrumfairies.items;
 
+import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.entity.fey.EntityShadowFey;
 import com.smanzana.nostrumfairies.sound.NostrumFairiesSounds;
 import com.smanzana.nostrummagica.NostrumMagica;
@@ -22,7 +23,7 @@ public class FeyBell extends LoreItem {
 	public static final String ID = "fey_bell";
 	
 	public FeyBell(Item.Properties props) {
-		super(props);
+		super(NostrumFairies.Loc(ID), props);
 	}
 	
 	@Override

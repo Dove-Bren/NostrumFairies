@@ -6,7 +6,7 @@ import com.smanzana.nostrummagica.client.gui.container.AutoContainer;
 import com.smanzana.nostrummagica.client.gui.container.AutoGuiContainer;
 import com.smanzana.nostrummagica.util.ContainerUtil.IAutoContainerInventory;
 
-import net.minecraft.client.gui.components.Widget;
+import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.network.chat.Component;
@@ -35,7 +35,7 @@ public abstract class LogicContainer extends AutoContainer {
 		}
 	
 		@Override
-		public <W extends GuiEventListener & Widget & NarratableEntry> W addRenderableWidget(W widget) {
+		public <W extends GuiEventListener & Renderable & NarratableEntry> W addRenderableWidget(W widget) {
 			return super.addRenderableWidget(widget);
 		}
 	}

@@ -26,7 +26,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class InputChestGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/input_chest.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/input_chest.png");
 	private static final int GUI_TEXT_WIDTH = 176;
 	private static final int GUI_TEXT_HEIGHT = 168;//222; //54
 	private static final int GUI_TOP_INV_HOFFSET = 8;
@@ -46,7 +46,7 @@ public class InputChestGui {
 		//private int chestIDStart;
 		
 		public InputChestContainer(int windowId, Inventory playerInv, InputChestTileEntity chest) {
-			super(FairyContainers.InputChest, windowId);
+			super(FairyContainers.InputChest.get(), windowId);
 			this.chest = chest;
 						
 			// Construct player inventory

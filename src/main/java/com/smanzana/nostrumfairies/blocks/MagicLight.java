@@ -1,28 +1,27 @@
 package com.smanzana.nostrumfairies.blocks;
 
-import java.util.Random;
-
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Material;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.Level;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.Material;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class MagicLight extends Block {
 	
@@ -55,7 +54,7 @@ public class MagicLight extends Block {
 				.strength(0f, 100f)
 				.randomTicks()
 				.lightLevel((s) -> brightness.lightLevel)
-				.noDrops()
+				.noLootTable()
 				.noOcclusion()
 				);
 		this.brightness = brightness;
@@ -107,7 +106,7 @@ public class MagicLight extends Block {
 	}
 	
 	@Override
-	public void randomTick(BlockState state, ServerLevel worldIn, BlockPos pos, Random random) {
+	public void randomTick(BlockState state, ServerLevel worldIn, BlockPos pos, RandomSource random) {
 		
 		if (!canSurvive(state, worldIn, pos)) {
 			worldIn.removeBlock(pos, false);
@@ -123,13 +122,13 @@ public class MagicLight extends Block {
 		if (age > 4) {
 			switch (this.brightness) {
 			case BRIGHT:
-				worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightMedium.defaultBlockState());
+				worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightMedium.get().defaultBlockState());
 				break;
 			case MEDIUM:
-				worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightDim.defaultBlockState());
+				worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightDim.get().defaultBlockState());
 				break;
 			case DIM:
-				worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightUnlit.defaultBlockState());
+				worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightUnlit.get().defaultBlockState());
 				break;
 			case UNLIT:
 				break;
@@ -141,6 +140,6 @@ public class MagicLight extends Block {
 	}
 	
 	public void refresh(Level worldIn, BlockPos pos) {
-		worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightBright.defaultBlockState());
+		worldIn.setBlockAndUpdate(pos, FairyBlocks.magicLightBright.get().defaultBlockState());
 	}
 }

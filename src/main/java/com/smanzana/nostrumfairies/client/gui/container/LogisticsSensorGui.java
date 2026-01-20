@@ -30,7 +30,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
  */
 public class LogisticsSensorGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/logistics_sensor.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/logistics_sensor.png");
 	private static final int GUI_TEXT_MAIN_WIDTH = 176;
 	private static final int GUI_TEXT_MAIN_HEIGHT = 168;
 	
@@ -48,7 +48,7 @@ public class LogisticsSensorGui {
 		protected final Container playerInv;
 		
 		public LogisticsSensorContainer(int windowId, Inventory playerInv, LogisticsSensorTileEntity sensor) {
-			super(FairyContainers.LogisticsSensor, windowId, null);
+			super(FairyContainers.LogisticsSensor.get(), windowId, null);
 			this.sensor = sensor;
 			this.playerInv = playerInv;
 						

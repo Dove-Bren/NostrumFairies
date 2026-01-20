@@ -1,10 +1,9 @@
 package com.smanzana.nostrumfairies.proxy;
 
-import org.lwjgl.glfw.GLFW;
-
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.StorageMonitorScreen;
 import com.smanzana.nostrumfairies.client.render.stesr.StaticTESRRenderer;
+import com.smanzana.nostrumfairies.input.FairyKeyBindings;
 import com.smanzana.nostrumfairies.items.TemplateWand;
 import com.smanzana.nostrumfairies.items.TemplateWand.WandMode;
 import com.smanzana.nostrumfairies.network.NetworkHandler;
@@ -15,36 +14,21 @@ import com.smanzana.nostrumfairies.tiles.StorageMonitorTileEntity;
 import com.smanzana.nostrummagica.NostrumMagica;
 import com.smanzana.nostrummagica.capabilities.INostrumMagic;
 
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.ClientRegistry;
-import net.minecraftforge.client.event.InputEvent.KeyInputEvent;
-import net.minecraftforge.client.event.InputEvent.MouseScrollEvent;
+import net.minecraftforge.client.event.InputEvent.Key;
+import net.minecraftforge.client.event.InputEvent.MouseScrollingEvent;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class ClientProxy extends CommonProxy {
 	
-	private KeyMapping bindingScroll;
-	private KeyMapping bindingWandModeForward;
-	private KeyMapping bindingWandModeBackward;
-
 	public ClientProxy() {
 		MinecraftForge.EVENT_BUS.register(this);
-	}
-	
-	public void initKeybinds() {
-		bindingScroll = new KeyMapping("key.wandscroll.desc", GLFW.GLFW_KEY_LEFT_SHIFT, "key.nostrumfairies.desc");
-		ClientRegistry.registerKeyBinding(bindingScroll);
-		bindingWandModeForward = new KeyMapping("key.wandmode.forward.desc", GLFW.GLFW_KEY_RIGHT_BRACKET, "key.nostrumfairies.desc");
-		ClientRegistry.registerKeyBinding(bindingWandModeForward);
-		bindingWandModeBackward = new KeyMapping("key.wandmode.backward.desc", GLFW.GLFW_KEY_LEFT_BRACKET, "key.nostrumfairies.desc");
-		ClientRegistry.registerKeyBinding(bindingWandModeBackward);
 	}
 	
 	@Override
@@ -59,7 +43,7 @@ public class ClientProxy extends CommonProxy {
 	}
 	
 	@SubscribeEvent
-	public void onClientConnect(EntityJoinWorldEvent event) {
+	public void onClientConnect(EntityJoinLevelEvent event) {
 		final Minecraft mc = Minecraft.getInstance();
 		if (event.getEntity() == mc.player) {
 			// Every time we join a world, request a copy of its networks
@@ -94,7 +78,7 @@ public class ClientProxy extends CommonProxy {
 	}
 	
 	@SubscribeEvent
-	public void onMouse(MouseScrollEvent event) {
+	public void onMouse(MouseScrollingEvent event) {
 		final Minecraft mc = Minecraft.getInstance();
 		Player player = mc.player;
 		int wheel = event.getMouseY() < 0 ? -1 : event.getMouseY() > 0 ? 1 : 0;
@@ -104,7 +88,7 @@ public class ClientProxy extends CommonProxy {
 				return;
 			}
 			
-			if (bindingScroll.isDown()) {
+			if (FairyKeyBindings.bindingScroll.isDown()) {
 				ItemStack wand = player.getMainHandItem();
 				if (wand.isEmpty() || !(wand.getItem() instanceof TemplateWand) || TemplateWand.GetWandMode(wand) != WandMode.SPAWN) {
 					wand = player.getOffhandItem();
@@ -120,11 +104,11 @@ public class ClientProxy extends CommonProxy {
 	}
 	
 	@SubscribeEvent
-	public void onKey(KeyInputEvent event) {
+	public void onKey(Key event) {
 		final Minecraft mc = Minecraft.getInstance();
 		Player player = mc.player;
-		final boolean forwardPressed = bindingWandModeForward.consumeClick(); 
-		if (forwardPressed || bindingWandModeBackward.consumeClick()) {
+		final boolean forwardPressed = FairyKeyBindings.bindingWandModeForward.consumeClick(); 
+		if (forwardPressed || FairyKeyBindings.bindingWandModeBackward.consumeClick()) {
 			final INostrumMagic magic = NostrumMagica.getMagicWrapper(player);
 			if (magic == null || !magic.getCompletedResearches().contains(FairyResearches.ID_Logistics_Construction)) {
 				return;

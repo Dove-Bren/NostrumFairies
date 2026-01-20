@@ -2,7 +2,7 @@ package com.smanzana.nostrumfairies.client.render.entity.layer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.model.FairiesModelLayers;
 import com.smanzana.nostrumfairies.client.render.entity.ModelGnome;
@@ -18,10 +18,10 @@ import net.minecraft.resources.ResourceLocation;
 
 public class LayerGnomeHat extends RenderLayer<EntityGnome, ModelGnome> {
 
-	private static final ResourceLocation TEXT_HAT_1 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/gnome_hat_1.png");
-	private static final ResourceLocation TEXT_HAT_2 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/gnome_hat_2.png");
-	private static final ResourceLocation TEXT_HAT_3 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/gnome_hat_3.png");
-	private static final ResourceLocation TEXT_HAT_4 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/gnome_hat_4.png");
+	private static final ResourceLocation TEXT_HAT_1 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/gnome_hat_1.png");
+	private static final ResourceLocation TEXT_HAT_2 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/gnome_hat_2.png");
+	private static final ResourceLocation TEXT_HAT_3 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/gnome_hat_3.png");
+	private static final ResourceLocation TEXT_HAT_4 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/gnome_hat_4.png");
 	
 	private final ModelGnomeHat modelErect;
 	private final ModelGnomeHat modelPlain;
@@ -83,7 +83,7 @@ public class LayerGnomeHat extends RenderLayer<EntityGnome, ModelGnome> {
 		matrixStackIn.pushPose();
 		matrixStackIn.scale(1.05f, 1.05f, 1.05f);
 		matrixStackIn.translate(0, ((8 + 5) / 16f) + offsetY, 0);
-		matrixStackIn.mulPose(Vector3f.XP.rotationDegrees(bend));
+		matrixStackIn.mulPose(Axis.XP.rotationDegrees(bend));
 		matrixStackIn.translate(0, (-5f / 16f), 0);
 		model.renderToBuffer(matrixStackIn, buffer, packedLightIn, OverlayTexture.NO_OVERLAY, 1f, 1f, 1f, 1f);
 		matrixStackIn.popPose();

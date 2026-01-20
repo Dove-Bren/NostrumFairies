@@ -41,11 +41,11 @@ public class ReinforcedStorageLogisticsChest extends FeyContainerBlock {
 	public static ReinforcedStorageLogisticsChest getBlock(Type type) {
 		switch (type) {
 		case IRON:
-			return FairyBlocks.reinforcedIronChest;
+			return FairyBlocks.reinforcedIronChest.get();
 		case GOLD:
-			return FairyBlocks.reinforcedGoldChest;
+			return FairyBlocks.reinforcedGoldChest.get();
 		case DIAMOND:
-			return FairyBlocks.reinforcedDiamondChest;
+			return FairyBlocks.reinforcedDiamondChest.get();
 		}
 		
 		return null;

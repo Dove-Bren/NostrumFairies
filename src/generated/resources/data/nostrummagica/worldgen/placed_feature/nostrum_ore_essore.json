@@ -1,0 +1,21 @@
+{
+  "feature": "nostrummagica:nostrum_ore_essore",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 8
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "above_bottom": 100
+        },
+        "min_inclusive": {
+          "above_bottom": 60
+        }
+      }
+    }
+  ]
+}

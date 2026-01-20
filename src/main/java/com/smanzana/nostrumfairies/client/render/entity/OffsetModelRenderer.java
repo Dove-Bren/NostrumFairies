@@ -3,7 +3,8 @@ package com.smanzana.nostrumfairies.client.render.entity;
 import java.util.List;
 import java.util.Map;
 
-import com.smanzana.nostrummagica.client.model.PartCloneModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.ModelPart.Cube;
 
 /**
  * ModelRenderer that adds back the ability to set offsets to ease in porting.
@@ -15,12 +16,12 @@ import com.smanzana.nostrummagica.client.model.PartCloneModel;
  *
  */
 @Deprecated
-public class OffsetModelRenderer extends PartCloneModel {
+public class OffsetModelRenderer extends Object {
 
 	private int unused;
 	
-	public OffsetModelRenderer(List<Cube> p_171306_, Map<String, PartCloneModel> p_171307_) {
-		super(p_171306_, p_171307_);
+	public OffsetModelRenderer(List<Cube> p_171306_, Map<String, ModelPart> p_171307_) {
+		//super(p_171306_, p_171307_);
 		// TODO Auto-generated constructor stub
 	}
 	

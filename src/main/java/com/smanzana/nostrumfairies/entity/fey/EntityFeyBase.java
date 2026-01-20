@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
-import java.util.Random;
 import java.util.function.Predicate;
 
 import javax.annotation.Nullable;
@@ -36,13 +35,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -990,7 +989,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 			return this.getCustomName();
 		}
 		
-		return new TextComponent(this.entityData.get(NAME));
+		return Component.literal(this.entityData.get(NAME));
 	}
 	
 	@Override
@@ -1005,7 +1004,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 			i += EnchantmentHelper.getKnockbackBonus(this);
 		}
 
-		boolean flag = entityIn.hurt(DamageSource.mobAttack(this), f);
+		boolean flag = entityIn.hurt(damageSources().mobAttack(this), f);
 
 		if (flag) {
 			if (i > 0 && entityIn instanceof LivingEntity) {
@@ -1150,10 +1149,10 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	@Override
 	protected void dropCustomDeathLoot(DamageSource source, int lootingModifier, boolean wasRecentlyHit) {
 		if (isCursed() && !level.isClientSide) {
-			this.spawnAtLocation(new ItemStack(FairyItems.feyTears, 1 + lootingModifier), 0);
+			this.spawnAtLocation(new ItemStack(FairyItems.feyTears.get(), 1 + lootingModifier), 0);
 			
 			if (wasRecentlyHit && random.nextInt(5) < (1 + lootingModifier)) {
-				this.spawnAtLocation(new ItemStack(FairyItems.feyEssence, random.nextInt(2) + 1), 0);
+				this.spawnAtLocation(new ItemStack(FairyItems.feyEssence.get(), random.nextInt(2) + 1), 0);
 			}
 		}
 	}
@@ -1264,13 +1263,13 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	protected static boolean FeyWander(EntityFeyBase fey, BlockPos center, double minDist, double maxDist) {
 		BlockPos targ = null;
 		int attempts = 20;
-		final Random rand = fey.random;
+		final RandomSource rand = fey.random;
 		do {
 			double dist = minDist + (rand.nextDouble() * (maxDist - minDist));
 			float angle = (float) (rand.nextDouble() * (2 * Math.PI));
 			float tilt = (float) (rand.nextDouble() * (2 * Math.PI)) * .5f;
 			
-			targ = new BlockPos(new Vec3(
+			targ = BlockPos.containing(new Vec3(
 					center.getX() + (Math.cos(angle) * dist),
 					center.getY() + (Math.cos(tilt) * dist),
 					center.getZ() + (Math.sin(angle) * dist)));

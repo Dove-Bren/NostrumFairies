@@ -16,9 +16,7 @@ import com.smanzana.nostrummagica.loretag.ILoreTagged;
 import com.smanzana.nostrummagica.loretag.Lore;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -71,11 +69,11 @@ public class FairyInstrument extends Item implements ILoreTagged {
 	public static Item getItem(InstrumentType type) {
 		switch (type) {
 		case FLUTE:
-			return FairyItems.fairyFlute;
+			return FairyItems.fairyFlute.get();
 		case HARP:
-			return FairyItems.fairyHarp;
+			return FairyItems.fairyHarp.get();
 		case OCARINA:
-			return FairyItems.fairyOcarina;
+			return FairyItems.fairyOcarina.get();
 		}
 		
 		return null;
@@ -175,7 +173,7 @@ public class FairyInstrument extends Item implements ILoreTagged {
 					return true;
 				}, 30, 0);
 			} else {
-				playerIn.sendMessage(new TranslatableComponent("info.instrument.locked"), Util.NIL_UUID);
+				playerIn.sendSystemMessage(Component.translatable("info.instrument.locked"));
 			}
 		}
 		
@@ -189,7 +187,7 @@ public class FairyInstrument extends Item implements ILoreTagged {
 		
 		INostrumFeyCapability attr = NostrumFairies.getFeyWrapper(NostrumFairies.proxy.getPlayer());
 		if (attr != null && !attr.isEnabled()) {
-			tooltip.add(new TranslatableComponent("info.instrument.disabled").withStyle(ChatFormatting.DARK_RED));
+			tooltip.add(Component.translatable("info.instrument.disabled").withStyle(ChatFormatting.DARK_RED));
 		}
 	}
 	

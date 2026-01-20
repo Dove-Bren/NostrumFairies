@@ -8,7 +8,7 @@ public class ReinforcedGoldChestTileEntity extends ReinforcedChestTileEntity {
 	public static final int INV_SIZE = 162;
 
 	public ReinforcedGoldChestTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.ReinforcedGoldChestTileEntityType, pos, state);
+		super(FairyTileEntities.ReinforcedGoldChestTileEntityType.get(), pos, state);
 	}
 	
 	@Override

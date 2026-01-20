@@ -16,45 +16,25 @@ import com.smanzana.nostrumfairies.client.gui.container.TemplateWandGui;
 
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.ObjectHolder;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
-@Mod.EventBusSubscriber(modid = NostrumFairies.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-@ObjectHolder(NostrumFairies.MODID)
 public class FairyContainers {
+	
+	public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(ForgeRegistries.MENU_TYPES, NostrumFairies.MODID);
 
-	@ObjectHolder(BufferChestGui.BufferChestContainer.ID) public static MenuType<BufferChestGui.BufferChestContainer> BufferChest;
-	@ObjectHolder(BuildingBlockGui.BuildingBlockContainer.ID) public static MenuType<BuildingBlockGui.BuildingBlockContainer> BuildingBlock;
-	@ObjectHolder(CraftingStationGui.CraftingStationContainer.ID) public static MenuType<CraftingStationGui.CraftingStationContainer> CraftingStation;
-	@ObjectHolder(CraftingStationSmallGui.CraftingStationSmallContainer.ID) public static MenuType<CraftingStationSmallGui.CraftingStationSmallContainer> CraftingStationSmall;
-	@ObjectHolder(FairyScreenGui.FairyScreenContainer.ID) public static MenuType<FairyScreenGui.FairyScreenContainer> FairyScreen;
-	@ObjectHolder(HomeBlockGui.HomeBlockContainer.ID) public static MenuType<HomeBlockGui.HomeBlockContainer> HomeBlock;
-	@ObjectHolder(InputChestGui.InputChestContainer.ID) public static MenuType<InputChestGui.InputChestContainer> InputChest;
-	@ObjectHolder(LogisticsSensorGui.LogisticsSensorContainer.ID) public static MenuType<LogisticsSensorGui.LogisticsSensorContainer> LogisticsSensor;
-	@ObjectHolder(OutputChestGui.OutputChestContainer.ID) public static MenuType<OutputChestGui.OutputChestContainer> OutputChest;
-	@ObjectHolder(OutputPanelGui.OutputPanelContainer.ID) public static MenuType<OutputPanelGui.OutputPanelContainer> OutputPanel;
-	@ObjectHolder(StorageChestGui.StorageChestContainer.ID) public static MenuType<StorageChestGui.StorageChestContainer> StorageChest;
-	@ObjectHolder(TemplateWandGui.TemplateWandContainer.ID) public static MenuType<TemplateWandGui.TemplateWandContainer> TemplateWand;
+	public static final RegistryObject<MenuType<BufferChestGui.BufferChestContainer>> BufferChest = MENU_TYPES.register(BufferChestGui.BufferChestContainer.ID, () -> IForgeMenuType.create(BufferChestGui.BufferChestContainer::FromNetwork));
+	public static final RegistryObject<MenuType<BuildingBlockGui.BuildingBlockContainer>> BuildingBlock = MENU_TYPES.register(BuildingBlockGui.BuildingBlockContainer.ID, () -> IForgeMenuType.create(BuildingBlockGui.BuildingBlockContainer::FromNetwork));
+	public static final RegistryObject<MenuType<CraftingStationGui.CraftingStationContainer>> CraftingStation = MENU_TYPES.register(CraftingStationGui.CraftingStationContainer.ID, () -> IForgeMenuType.create(CraftingStationGui.CraftingStationContainer::FromNetwork));
+	public static final RegistryObject<MenuType<CraftingStationSmallGui.CraftingStationSmallContainer>> CraftingStationSmall = MENU_TYPES.register(CraftingStationSmallGui.CraftingStationSmallContainer.ID, () -> IForgeMenuType.create(CraftingStationSmallGui.CraftingStationSmallContainer::FromNetwork));
+	public static final RegistryObject<MenuType<FairyScreenGui.FairyScreenContainer>> FairyScreen = MENU_TYPES.register(FairyScreenGui.FairyScreenContainer.ID, () -> IForgeMenuType.create(FairyScreenGui.FairyScreenContainer::FromNetwork));
+	public static final RegistryObject<MenuType<HomeBlockGui.HomeBlockContainer>> HomeBlock = MENU_TYPES.register(HomeBlockGui.HomeBlockContainer.ID, () -> IForgeMenuType.create(HomeBlockGui.HomeBlockContainer::FromNetwork));
+	public static final RegistryObject<MenuType<InputChestGui.InputChestContainer>> InputChest = MENU_TYPES.register(InputChestGui.InputChestContainer.ID, () -> IForgeMenuType.create(InputChestGui.InputChestContainer::FromNetwork));
+	public static final RegistryObject<MenuType<LogisticsSensorGui.LogisticsSensorContainer>> LogisticsSensor = MENU_TYPES.register(LogisticsSensorGui.LogisticsSensorContainer.ID, () -> IForgeMenuType.create(LogisticsSensorGui.LogisticsSensorContainer::FromNetwork));
+	public static final RegistryObject<MenuType<OutputChestGui.OutputChestContainer>> OutputChest = MENU_TYPES.register(OutputChestGui.OutputChestContainer.ID, () -> IForgeMenuType.create(OutputChestGui.OutputChestContainer::FromNetwork));
+	public static final RegistryObject<MenuType<OutputPanelGui.OutputPanelContainer>> OutputPanel = MENU_TYPES.register(OutputPanelGui.OutputPanelContainer.ID, () -> IForgeMenuType.create(OutputPanelGui.OutputPanelContainer::FromNetwork));
+	public static final RegistryObject<MenuType<StorageChestGui.StorageChestContainer>> StorageChest = MENU_TYPES.register(StorageChestGui.StorageChestContainer.ID, () -> IForgeMenuType.create(StorageChestGui.StorageChestContainer::FromNetwork));
+	public static final RegistryObject<MenuType<TemplateWandGui.TemplateWandContainer>> TemplateWand = MENU_TYPES.register(TemplateWandGui.TemplateWandContainer.ID, () -> IForgeMenuType.create(TemplateWandGui.TemplateWandContainer::FromNetwork));
 	
-	
-	@SubscribeEvent
-	public static void registerContainers(final RegistryEvent.Register<MenuType<?>> event) {
-		final IForgeRegistry<MenuType<?>> registry = event.getRegistry();
-		
-		registry.register(IForgeMenuType.create(BufferChestGui.BufferChestContainer::FromNetwork).setRegistryName(BufferChestGui.BufferChestContainer.ID));
-		registry.register(IForgeMenuType.create(BuildingBlockGui.BuildingBlockContainer::FromNetwork).setRegistryName(BuildingBlockGui.BuildingBlockContainer.ID));
-		registry.register(IForgeMenuType.create(CraftingStationGui.CraftingStationContainer::FromNetwork).setRegistryName(CraftingStationGui.CraftingStationContainer.ID));
-		registry.register(IForgeMenuType.create(CraftingStationSmallGui.CraftingStationSmallContainer::FromNetwork).setRegistryName(CraftingStationSmallGui.CraftingStationSmallContainer.ID));
-		registry.register(IForgeMenuType.create(FairyScreenGui.FairyScreenContainer::FromNetwork).setRegistryName(FairyScreenGui.FairyScreenContainer.ID));
-		registry.register(IForgeMenuType.create(HomeBlockGui.HomeBlockContainer::FromNetwork).setRegistryName(HomeBlockGui.HomeBlockContainer.ID));
-		registry.register(IForgeMenuType.create(InputChestGui.InputChestContainer::FromNetwork).setRegistryName(InputChestGui.InputChestContainer.ID));
-		registry.register(IForgeMenuType.create(LogisticsSensorGui.LogisticsSensorContainer::FromNetwork).setRegistryName(LogisticsSensorGui.LogisticsSensorContainer.ID));
-		registry.register(IForgeMenuType.create(OutputChestGui.OutputChestContainer::FromNetwork).setRegistryName(OutputChestGui.OutputChestContainer.ID));
-		registry.register(IForgeMenuType.create(OutputPanelGui.OutputPanelContainer::FromNetwork).setRegistryName(OutputPanelGui.OutputPanelContainer.ID));
-		registry.register(IForgeMenuType.create(StorageChestGui.StorageChestContainer::FromNetwork).setRegistryName(StorageChestGui.StorageChestContainer.ID));
-		registry.register(IForgeMenuType.create(TemplateWandGui.TemplateWandContainer::FromNetwork).setRegistryName(TemplateWandGui.TemplateWandContainer.ID));
-	}
 }

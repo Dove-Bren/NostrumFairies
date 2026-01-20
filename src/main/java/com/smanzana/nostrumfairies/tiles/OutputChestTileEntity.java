@@ -37,7 +37,7 @@ public class OutputChestTileEntity extends LogisticsChestTileEntity implements I
 	private final LogisticsLogicComponent logicComp;
 	
 	public OutputChestTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.OutputChestTileEntityType, pos, state);
+		super(FairyTileEntities.OutputChestTileEntityType.get(), pos, state);
 		templates = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 		logicComp = new LogisticsLogicComponent(false, this);
 	}

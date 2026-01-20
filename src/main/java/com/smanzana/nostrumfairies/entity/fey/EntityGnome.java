@@ -315,7 +315,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 					float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 					float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 					
-					targ = new BlockPos(new Vec3(
+					targ = BlockPos.containing(new Vec3(
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
@@ -407,7 +407,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 							float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 							float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 							
-							targ = new BlockPos(new Vec3(
+							targ = BlockPos.containing(new Vec3(
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
@@ -647,12 +647,12 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 		if (material != this.getCurrentSpecialization()) {
 			if (material == FeyStoneMaterial.EMERALD) {
 				// Gathering
-				replacement = new EntityGnomeCollector(FairyEntities.GnomeCollector, level);
+				replacement = new EntityGnomeCollector(FairyEntities.GnomeCollector.get(), level);
 			} else if (material == FeyStoneMaterial.GARNET) {
 				// Crafting
-				replacement = new EntityGnomeCrafter(FairyEntities.GnomeCrafter, level);
+				replacement = new EntityGnomeCrafter(FairyEntities.GnomeCrafter.get(), level);
 			} else {
-				replacement = new EntityGnome(FairyEntities.Gnome, level);
+				replacement = new EntityGnome(FairyEntities.Gnome.get(), level);
 			}
 		}
 		
@@ -723,7 +723,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 
 		@Override
 		public EntityType<? extends EntityGnome> getEntityType() {
-			return FairyEntities.Gnome;
+			return FairyEntities.Gnome.get();
 		}
 	}
 }

@@ -227,7 +227,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 					float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 					float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 					
-					targ = new BlockPos(new Vec3(
+					targ = BlockPos.containing(new Vec3(
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
@@ -316,7 +316,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 							float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 							float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 							
-							targ = new BlockPos(new Vec3(
+							targ = BlockPos.containing(new Vec3(
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
@@ -472,6 +472,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 		entityData.define(POSE, ArmPoseElf.IDLE);
 	}
 	
+	@SuppressWarnings("deprecation")
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
@@ -578,12 +579,12 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 		if (material != this.getCurrentSpecialization()) {
 			if (material == FeyStoneMaterial.GARNET) {
 				// Crafting
-				replacement = new EntityElfCrafter(FairyEntities.ElfCrafter, level);
+				replacement = new EntityElfCrafter(FairyEntities.ElfCrafter.get(), level);
 			} else if (material == FeyStoneMaterial.AQUAMARINE) {
 				// Archery
-				replacement = new EntityElfArcher(FairyEntities.ElfArcher, level);
+				replacement = new EntityElfArcher(FairyEntities.ElfArcher.get(), level);
 			} else {
-				replacement = new EntityElf(FairyEntities.Elf, level);
+				replacement = new EntityElf(FairyEntities.Elf.get(), level);
 			}
 		}
 		
@@ -654,7 +655,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 
 		@Override
 		public EntityType<? extends EntityElf> getEntityType() {
-			return FairyEntities.Elf;
+			return FairyEntities.Elf.get();
 		}
 	}
 }

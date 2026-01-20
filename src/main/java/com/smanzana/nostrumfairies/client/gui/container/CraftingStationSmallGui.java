@@ -22,7 +22,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
  */
 public class CraftingStationSmallGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/craft_small_block.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/craft_small_block.png");
 	private static final int GUI_TOP_INV_HOFFSET = 49;
 	private static final int GUI_TOP_INV_VOFFSET = 28;
 
@@ -31,7 +31,7 @@ public class CraftingStationSmallGui {
 		public static final String ID = "crafting_station_small";
 		
 		public CraftingStationSmallContainer(int windowId, Inventory playerInv, CraftingBlockTileEntity station) {
-			super(FairyContainers.CraftingStationSmall, windowId, playerInv, station);
+			super(FairyContainers.CraftingStationSmall.get(), windowId, playerInv, station);
 		}
 		
 		public static CraftingStationSmallContainer FromNetwork(int windowId, Inventory playerInv, FriendlyByteBuf buf) {

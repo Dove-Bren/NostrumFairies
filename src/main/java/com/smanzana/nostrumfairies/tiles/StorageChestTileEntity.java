@@ -13,7 +13,7 @@ public class StorageChestTileEntity extends LogisticsChestTileEntity {
 	private static final int SLOTS = 27;
 	
 	public StorageChestTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.StorageChestTileEntityType, pos, state);
+		super(FairyTileEntities.StorageChestTileEntityType.get(), pos, state);
 	}
 	
 	@Override

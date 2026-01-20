@@ -5,6 +5,7 @@ import java.util.function.Predicate;
 import javax.annotation.Nullable;
 
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
@@ -37,7 +38,7 @@ public class EntityArrowEx extends Arrow {
 	}
 	
 	public EntityArrowEx(Level worldIn) {
-		this(FairyEntities.ArrowEx, worldIn);
+		this(FairyEntities.ArrowEx.get(), worldIn);
 	}
 
 	public EntityArrowEx(Level worldIn, double x, double y, double z) {
@@ -71,7 +72,7 @@ public class EntityArrowEx extends Arrow {
 	}
 	
 	@Override
-	public Packet<?> getAddEntityPacket() {
+	public Packet<ClientGamePacketListener> getAddEntityPacket() {
 		// Have to override and use forge to use with non-living Entity types even though parent defines
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}

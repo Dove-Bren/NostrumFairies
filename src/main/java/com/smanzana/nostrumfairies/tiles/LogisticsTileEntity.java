@@ -16,7 +16,7 @@ import com.smanzana.nostrumfairies.logistics.LogisticsNetwork;
 import com.smanzana.nostrumfairies.utils.ItemDeepStack;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.Connection;
@@ -324,7 +324,7 @@ public abstract class LogisticsTileEntity extends BlockEntity {
 		
 		protected static LogisticsTileEntityComponent loadFromNBT(CompoundTag nbt, LogisticsNetwork network) {
 			BlockPos pos = NbtUtils.readBlockPos(nbt.getCompound(NBT_POS));
-			Level world = NostrumFairies.getWorld(ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(nbt.getString(NBT_DIM))));
+			Level world = NostrumFairies.getWorld(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(nbt.getString(NBT_DIM))));
 			UUID compID = nbt.getUUID(NBT_UUID);
 			double linkRange = nbt.getDouble(NBT_LINK_RANGE);
 			double logisticsRange = nbt.getDouble(NBT_LOG_RANGE);

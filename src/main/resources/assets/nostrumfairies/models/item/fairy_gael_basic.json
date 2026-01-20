@@ -6,7 +6,7 @@
 	"overrides": [
         {
             "predicate": {
-                "filled": 1
+                "nostrumfairies:filled": 1
             },
             "model": "nostrumfairies:item/fairy_gael_basic_filled"
         }

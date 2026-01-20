@@ -1,7 +1,8 @@
 package com.smanzana.nostrumfairies.client.render.tile;
 
+import org.joml.Vector3f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Vector3f;
 import com.smanzana.nostrumfairies.tiles.BuildingBlockTileEntity;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 

@@ -23,7 +23,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -180,7 +180,7 @@ public class LogicPanel {
 	@OnlyIn(Dist.CLIENT)
 	public static class LogicPanelGui<T extends LogicGuiContainer<?>> extends AbstractWidget {
 		
-		private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/logic_panel.png");
+		private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/logic_panel.png");
 		
 		private static final int GUI_INV_CELL_LENGTH = 18;
 		
@@ -210,7 +210,7 @@ public class LogicPanel {
 		private EditBox criteriaField;
 		
 		public LogicPanelGui(LogicPanel panel, T parent, int color, boolean drawBackground) {
-			super(panel.x, panel.y, panel.width, panel.height, new TextComponent("logistics panel"));
+			super(panel.x, panel.y, panel.width, panel.height, Component.literal("logistics panel"));
 			this.panel = panel;
 			this.parent = parent;
 			this.drawBackground = drawBackground;
@@ -221,7 +221,7 @@ public class LogicPanel {
 			colorBlue = (float) ((color >> 0) & 255) / 255f;
 			
 			final Minecraft mc = Minecraft.getInstance();
-			this.criteriaField = new EditBox(mc.font, 0, 0, 30, 5, new TextComponent("logic panel value field"));
+			this.criteriaField = new EditBox(mc.font, 0, 0, 30, 5, Component.literal("logic panel value field"));
 			this.criteriaField.setValue(panel.comp.getLogicCount() + "");
 			this.criteriaField.setFilter((s) -> {
 				if (s.isEmpty()) {
@@ -268,7 +268,7 @@ public class LogicPanel {
 			criteriaField.setWidth(barWidth);
 			criteriaField.setHeight(barHeight);
 			criteriaField.setX(barHOffset);
-			criteriaField.y = barVOffset;
+			criteriaField.setY(barVOffset);
 			parent.addRenderableWidget(criteriaField);
 			
 			final boolean logicMode = (panel.comp.getLogicMode() == LogicMode.LOGIC);
@@ -394,7 +394,7 @@ public class LogicPanel {
 			private boolean pressed;
 			
 			public ModeButton(int x, int y, LogicPanelGui<?> gui) {
-				super(x, y, PANEL_BUTTON_WIDTH, PANEL_BUTTON_HEIGHT, TextComponent.EMPTY, (b) -> {
+				super(Button.builder(Component.empty(), (b) -> {
 					LogicMode mode = gui.panel.comp.getLogicMode();
 					// Cycle up modes
 					mode = (LogicMode.values()[(mode.ordinal() + 1) % LogicMode.values().length]);
@@ -406,14 +406,16 @@ public class LogicPanel {
 					gui.opButton.visible = logicMode;
 					gui.panel.templateSlot.hide(!logicMode);
 					gui.criteriaField.setVisible(logicMode);
-				});
+				}).pos(x, y).size(PANEL_BUTTON_WIDTH, PANEL_BUTTON_HEIGHT));
 				pressed = false;
 			}
 			
 			@Override
 			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
+				final int x = getX();
+				final int y = getY();
 				final Minecraft mc = Minecraft.getInstance();
-				this.isHovered = mouseX >= this.x && mouseY >= this.y && mouseX < this.x + this.width && mouseY < this.y + this.height;
+				this.isHovered = mouseX >= x && mouseY >= y && mouseX < x + this.width && mouseY < y + this.height;
 				
 				int textX = GUI_BUTTON_TEXT_HOFFSET;
 				if (pressed) {
@@ -457,13 +459,13 @@ public class LogicPanel {
 			private boolean pressed;
 			
 			public OpButton(int x, int y, LogicPanelGui<?> gui) {
-				super(x, y, PANEL_BUTTON_WIDTH, PANEL_BUTTON_HEIGHT, TextComponent.EMPTY, (b) -> {
+				super(Button.builder(Component.empty(), (b) -> {
 					LogicOp op = gui.panel.comp.getLogicOp();
 					// Cycle up modes
 					op = (LogicOp.values()[(op.ordinal() + 1) % LogicOp.values().length]);
 					
 					gui.panel.setOp(op);
-				});
+				}).pos(x, y).size(PANEL_BUTTON_WIDTH, PANEL_BUTTON_HEIGHT));
 				pressed = false;
 			}
 			
@@ -473,8 +475,10 @@ public class LogicPanel {
 					return;
 				}
 
+				final int x = getX();
+				final int y = getY();
 				final Minecraft mc = Minecraft.getInstance();
-				this.isHovered = mouseX >= this.x && mouseY >= this.y && mouseX < this.x + this.width && mouseY < this.y + this.height;
+				this.isHovered = mouseX >= x && mouseY >= y && mouseX < x + this.width && mouseY < y + this.height;
 				
 				int textX = GUI_BUTTON_TEXT_HOFFSET;
 				if (pressed) {
@@ -513,9 +517,13 @@ public class LogicPanel {
 		}
 
 		@Override
-		public void updateNarration(NarrationElementOutput p_169152_) {
-			
+		public void renderWidget(PoseStack p_268228_, int p_268034_, int p_268009_, float p_268085_) {
+			// TODO: move draw method into here?
 		}
-		
+
+		@Override
+		protected void updateWidgetNarration(NarrationElementOutput p_259858_) {
+			// TODO Auto-generated method stub
+		}
 	}
 }

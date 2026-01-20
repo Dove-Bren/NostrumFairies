@@ -16,7 +16,6 @@ import com.smanzana.nostrummagica.loretag.Lore;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -116,9 +115,9 @@ public class FeySoulStone extends Item implements ILoreTagged {
 	public static FeySoulStone getItem(SoulStoneType type) {
 		switch (type) {
 		case GAEL:
-			return FairyItems.soulGael;
+			return FairyItems.soulGael.get();
 		case GEM:
-			return FairyItems.soulGem;
+			return FairyItems.soulGem.get();
 		}
 		
 		return null;
@@ -403,11 +402,11 @@ public class FeySoulStone extends Item implements ILoreTagged {
 			if (name == null || name.isEmpty()) {
 				name = "An unknown entity";
 			}
-			tooltip.add(new TextComponent(name).withStyle(ChatFormatting.AQUA));
+			tooltip.add(Component.literal(name).withStyle(ChatFormatting.AQUA));
 			
 			ResidentType type = getStoredFeyType(stack);
 			if (type != null) {
-				tooltip.add(new TextComponent(type.getSerializedName()).withStyle(ChatFormatting.DARK_AQUA));
+				tooltip.add(Component.literal(type.getSerializedName()).withStyle(ChatFormatting.DARK_AQUA));
 			}
 		}
 	}

@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class RenderElfArcher extends MobRenderer<EntityElfArcher, ModelElfArcher<EntityElfArcher>> {
 	
-	private static ResourceLocation TEXT_ELF_1 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/elf_archer_1.png");
+	private static ResourceLocation TEXT_ELF_1 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/elf_archer_1.png");
 	
 	protected ModelElfArcher<EntityElfArcher> modelLeft;
 	protected ModelElfArcher<EntityElfArcher> modelRight;

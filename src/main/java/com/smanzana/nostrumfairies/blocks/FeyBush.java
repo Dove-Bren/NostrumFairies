@@ -61,7 +61,7 @@ public class FeyBush extends BushBlock {
 			EntityFeyBase fey = (EntityFeyBase) target;
 			if (fey.getStatus() == FairyGeneralStatus.WANDERING) {
 				if (!target.level.isClientSide) {
-					target.spawnAtLocation(new ItemStack(FairyItems.feyTablet), .1f);
+					target.spawnAtLocation(new ItemStack(FairyItems.feyTablet.get()), .1f);
 					((ServerLevel) target.level).sendParticles(ParticleTypes.HEART,
 							target.getX(),
 							target.getY(),	

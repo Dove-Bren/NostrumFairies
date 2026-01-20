@@ -29,7 +29,7 @@ public class StorageMonitorTileEntity extends LogisticsTileEntity implements ILo
 	private NonNullList<ItemStack> requests;
 
 	public StorageMonitorTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.StorageMonitorTileEntityType, pos, state);
+		super(FairyTileEntities.StorageMonitorTileEntityType.get(), pos, state);
 		requests = NonNullList.create();
 	}
 	

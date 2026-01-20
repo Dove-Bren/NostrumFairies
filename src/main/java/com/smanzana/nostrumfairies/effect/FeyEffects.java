@@ -3,23 +3,13 @@ package com.smanzana.nostrumfairies.effect;
 import com.smanzana.nostrumfairies.NostrumFairies;
 
 import net.minecraft.world.effect.MobEffect;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.ObjectHolder;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
-@Mod.EventBusSubscriber(modid = NostrumFairies.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-@ObjectHolder(NostrumFairies.MODID)
 public class FeyEffects {
+	
+	public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, NostrumFairies.MODID);
 
-	@ObjectHolder(FeyVisibilityEffect.ID) public static FeyVisibilityEffect feyVisibility;
-	
-	@SubscribeEvent
-    public static void registerPotions(RegistryEvent.Register<MobEffect> event) {
-    	final IForgeRegistry<MobEffect> registry = event.getRegistry();
-    	
-    	registry.register(new FeyVisibilityEffect().setRegistryName(FeyVisibilityEffect.ID));
-	}
-	
+	public static final RegistryObject<FeyVisibilityEffect> feyVisibility = EFFECTS.register(FeyVisibilityEffect.ID, FeyVisibilityEffect::new);
 }

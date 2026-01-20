@@ -4,11 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class CraftingBlockDwarfTileEntity extends CraftingBlockTileEntity {
 
 	public CraftingBlockDwarfTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.CraftingBlockDwarfTileEntityType, pos, state);
+		super(FairyTileEntities.CraftingBlockDwarfTileEntityType.get(), pos, state);
 	}
 
 	@Override
@@ -50,7 +51,7 @@ public class CraftingBlockDwarfTileEntity extends CraftingBlockTileEntity {
 		boolean strict = hasUpgradeStone();
 	
 		Item itemBase = item.getItem();
-		String unloc = itemBase.getRegistryName().getPath().toLowerCase();
+		String unloc = ForgeRegistries.ITEMS.getKey(itemBase).getPath().toLowerCase();
 		
 		if (strict) {
 			// HAS to be a friendly material
@@ -82,7 +83,7 @@ public class CraftingBlockDwarfTileEntity extends CraftingBlockTileEntity {
 				: .1f;
 		
 		Item itemBase = item.getItem();
-		String unloc = itemBase.getRegistryName().getPath().toLowerCase();
+		String unloc = ForgeRegistries.ITEMS.getKey(itemBase).getPath().toLowerCase();
 		if (isGoodMaterialName(unloc)) {
 			return buff;
 		}

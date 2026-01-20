@@ -8,7 +8,7 @@ public class ReinforcedDiamondChestTileEntity extends ReinforcedChestTileEntity 
 	public static final int INV_SIZE = 324;
 
 	public ReinforcedDiamondChestTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.ReinforcedDiamondChestTileEntityType, pos, state);
+		super(FairyTileEntities.ReinforcedDiamondChestTileEntityType.get(), pos, state);
 	}
 	
 	@Override

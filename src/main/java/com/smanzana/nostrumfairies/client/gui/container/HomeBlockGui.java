@@ -32,7 +32,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -47,7 +46,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class HomeBlockGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/home_base.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/home_base.png");
 	private static final int GUI_TEXT_WIDTH = 202;
 	private static final int GUI_TEXT_HEIGHT = 221;
 	private static final int GUI_INV_CELL_LENGTH = 18;
@@ -88,7 +87,7 @@ public class HomeBlockGui {
 		private final List<FeyStoneContainerSlot> upgradeSlots;
 		
 		public HomeBlockContainer(int windowId, Inventory playerInv, HomeBlockTileEntity home) {
-			super(FairyContainers.HomeBlock, windowId);
+			super(FairyContainers.HomeBlock.get(), windowId);
 			this.home = home;
 						
 			// Construct player inventory
@@ -403,14 +402,9 @@ public class HomeBlockGui {
 				float length = Math.max(fey.getBbHeight(), fey.getBbWidth());
 				int scale = (int) Math.floor((previewSize - 2) / (length));
 				{
-					RenderSystem.backupProjectionMatrix();
-					RenderSystem.getProjectionMatrix().multiply(matrixStackIn.last().pose());
-					RenderSystem.applyModelViewMatrix();
-					InventoryScreen.renderEntityInInventory(x + GUI_DETAILS_WIDTH - ((previewSize / 2) + previewMargin),
+					InventoryScreen.renderEntityInInventoryFollowsMouse(matrixStackIn, x + GUI_DETAILS_WIDTH - ((previewSize / 2) + previewMargin),
 						y + (previewMargin + previewSize),
 						scale, 0, 0, fey);
-					RenderSystem.restoreProjectionMatrix();
-					RenderSystem.applyModelViewMatrix();
 				}
 				
 				// Render inventory
@@ -427,8 +421,8 @@ public class HomeBlockGui {
 							RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, cellX, cellY,
 									GUI_TEXT_LIST_ITEM_HOFFSET, GUI_TEXT_LIST_ITEM_vOFFSET + GUI_LIST_ITEM_HEIGHT,
 									GUI_INV_CELL_LENGTH, GUI_INV_CELL_LENGTH, 256, 256);
-				            Minecraft.getInstance().getItemRenderer().renderAndDecorateItem(this.mc.player, items.get(i), cellX + 1, cellY + 1, 0);
-				            Minecraft.getInstance().getItemRenderer().renderGuiItemDecorations(this.font, items.get(i), cellX + 1, cellY + 1, null);
+				            Minecraft.getInstance().getItemRenderer().renderAndDecorateItem(matrixStackIn, this.mc.player, items.get(i), cellX + 1, cellY + 1, 0);
+				            Minecraft.getInstance().getItemRenderer().renderGuiItemDecorations(matrixStackIn, this.font, items.get(i), cellX + 1, cellY + 1, null);
 						}
 					}
 				}
@@ -471,7 +465,7 @@ public class HomeBlockGui {
 			//215 - string length x
 			
 			if (mouseY > (GUI_LIST_VOFFSET + -5 + -10) && mouseX > 115 && mouseX < (GUI_UPGRADE_HOFFSET - 5) && mouseY < (GUI_LIST_VOFFSET - 5)) {
-				this.renderTooltip(matrixStackIn, new TextComponent(
+				this.renderTooltip(matrixStackIn, Component.literal(
 						container.home.getAether() + "/" + container.home.getAetherCapacity()
 						), mouseX, mouseY);
 			}

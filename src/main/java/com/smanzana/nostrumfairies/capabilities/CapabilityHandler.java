@@ -19,7 +19,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class CapabilityHandler {
 
-	private static final ResourceLocation FEY_CAP_LOC = new ResourceLocation(NostrumFairies.MODID, "fey_capability");
+	private static final ResourceLocation FEY_CAP_LOC = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "fey_capability");
 	
 	public static final Capability<INostrumFeyCapability> CAPABILITY_FEY = CapabilityManager.get(new CapabilityToken<>() {});
 	public static final Capability<ITemplateViewerCapability> CAPABILITY_TEMPLATE_VIEWER = CapabilityManager.get(new CapabilityToken<>() {});
@@ -46,7 +46,7 @@ public class CapabilityHandler {
 			event.getOriginal().reviveCaps();
 			
 			INostrumFeyCapability cap = NostrumFairies.getFeyWrapper(event.getOriginal());
-			event.getPlayer().getCapability(CAPABILITY_FEY, null)
+			event.getEntity().getCapability(CAPABILITY_FEY, null)
 				.orElse(null).deserializeNBT(cap.serializeNBT());
 			
 			event.getOriginal().invalidateCaps();

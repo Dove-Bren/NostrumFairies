@@ -25,14 +25,12 @@ import com.smanzana.nostrummagica.loretag.ILoreTagged;
 import com.smanzana.nostrummagica.loretag.Lore;
 import com.smanzana.nostrummagica.util.Inventories;
 
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -344,7 +342,7 @@ public class TemplateWand extends Item implements ILoreTagged, IBlueprintHolder,
 		// Check for blank map and create template scroll
 		Pair<BlockPos, BlockPos> selection = attr.getTemplateSelection();
 		if (selection == null || selection.getLeft() == null || selection.getRight() == null) {
-			playerIn.sendMessage(new TranslatableComponent("info.templates.capture.nopos"), Util.NIL_UUID);
+			playerIn.sendSystemMessage(Component.translatable("info.templates.capture.nopos"));
 			return InteractionResultHolder.fail(stack);
 		}
 		
@@ -363,7 +361,7 @@ public class TemplateWand extends Item implements ILoreTagged, IBlueprintHolder,
 					* Math.abs(min.getZ() - max.getZ());
 			
 			if (size > MAX_TEMPLATE_BLOCKS) {
-				playerIn.sendMessage(new TranslatableComponent("info.templates.capture.toobig"), Util.NIL_UUID);
+				playerIn.sendSystemMessage(Component.translatable("info.templates.capture.toobig"));
 				return InteractionResultHolder.fail(stack);
 			}
 		}
@@ -374,7 +372,7 @@ public class TemplateWand extends Item implements ILoreTagged, IBlueprintHolder,
 			// Find blank map
 			ItemStack map = new ItemStack(Items.MAP);
 			if (!Inventories.remove(playerIn.getInventory(), map).isEmpty()) {
-				playerIn.sendMessage(new TranslatableComponent("info.templates.capture.nomap"), Util.NIL_UUID);
+				playerIn.sendSystemMessage(Component.translatable("info.templates.capture.nomap"));
 				return InteractionResultHolder.fail(stack);
 			}
 		}
@@ -389,7 +387,7 @@ public class TemplateWand extends Item implements ILoreTagged, IBlueprintHolder,
 		}
 		
 		if (scroll.isEmpty()) {
-			playerIn.sendMessage(new TranslatableComponent("info.templates.capture.towand"), Util.NIL_UUID);
+			playerIn.sendSystemMessage(Component.translatable("info.templates.capture.towand"));
 		} else {
 			scroll = Inventories.addItem(playerIn.getInventory(), scroll); 
 			if (!scroll.isEmpty()) {

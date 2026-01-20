@@ -111,7 +111,7 @@ public class TemplateBlock extends BaseEntityBlock {
 		super(Block.Properties.of(Material.PLANT)
 				.strength(.2f)
 				.noCollission()
-				.noDrops()
+				.noLootTable()
 				.noOcclusion()
 				);
 		
@@ -204,11 +204,11 @@ public class TemplateBlock extends BaseEntityBlock {
 			}
 		}
 		
-		world.setBlock(pos, FairyBlocks.templateBlock.defaultBlockState(), 3);
+		world.setBlock(pos, FairyBlocks.templateBlock.get().defaultBlockState(), 3);
 		if (world.captureBlockSnapshots) {
-			world.sendBlockUpdated(pos, world.getBlockState(pos), FairyBlocks.templateBlock.defaultBlockState(), 3);
+			world.sendBlockUpdated(pos, world.getBlockState(pos), FairyBlocks.templateBlock.get().defaultBlockState(), 3);
 		}
-		world.setBlockEntity(new TemplateBlockTileEntity(pos, FairyBlocks.templateBlock.defaultBlockState(), templatedState));
+		world.setBlockEntity(new TemplateBlockTileEntity(pos, FairyBlocks.templateBlock.get().defaultBlockState(), templatedState));
 	}
 	
 	public static @Nullable BlockState GetTemplatedState(Level world, BlockPos pos) {

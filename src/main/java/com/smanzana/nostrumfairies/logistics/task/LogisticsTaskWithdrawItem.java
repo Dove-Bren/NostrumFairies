@@ -26,6 +26,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.core.BlockPos;
@@ -117,7 +118,7 @@ public class LogisticsTaskWithdrawItem extends LogisticsTaskBase implements ILog
 
 	@Override
 	public String getDisplayName() {
-		return displayName + " (" + item.getTemplate().getItem().getRegistryName() + " x " + item.getCount() + " - " + phase.name() + ")";
+		return displayName + " (" + ForgeRegistries.ITEMS.getKey(item.getTemplate().getItem()) + " x " + item.getCount() + " - " + phase.name() + ")";
 	}
 
 	@Override

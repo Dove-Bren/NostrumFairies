@@ -11,23 +11,21 @@ import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.gui.ForgeIngameGui;
-import net.minecraftforge.client.gui.IIngameOverlay;
-import net.minecraftforge.client.gui.OverlayRegistry;
+import net.minecraftforge.client.gui.overlay.ForgeGui;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class OverlayRenderer extends GuiComponent {
 	
-	protected IIngameOverlay templateNameOverlay;
-
 	public OverlayRenderer() {
 		MinecraftForge.EVENT_BUS.register(this);
 	}
 	
-	public void registerLayers() {
-		templateNameOverlay = OverlayRegistry.registerOverlayAbove(ForgeIngameGui.CROSSHAIR_ELEMENT, "NostrumFairies::templateNameOverlay", this::renderTemplateNameOverlay);
+	public void registerLayers(RegisterGuiOverlaysEvent event) {
+		event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "template_name", this::renderTemplateNameOverlay);
 	}
 	
 	protected boolean shouldDisplayPreview(Player player) {
@@ -59,7 +57,7 @@ public class OverlayRenderer extends GuiComponent {
 		StaticTESRRenderer.instance.render(matrixStackIn, event.getProjectionMatrix(), mc, player, event.getPartialTick());
 	}
 	
-	private void renderTemplateNameOverlay(ForgeIngameGui gui, PoseStack matrixStackIn, float partialTicks, int width, int height) {
+	private void renderTemplateNameOverlay(ForgeGui gui, PoseStack matrixStackIn, float partialTicks, int width, int height) {
 		final Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		

@@ -3,9 +3,10 @@ package com.smanzana.nostrumfairies.client.render.tile;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import org.joml.Matrix3f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Matrix3f;
 import com.smanzana.nostrumfairies.client.render.FairyRenderTypes;
 import com.smanzana.nostrumfairies.effect.FeyEffects;
 import com.smanzana.nostrumfairies.logistics.ILogisticsComponent;
@@ -69,7 +70,7 @@ public abstract class TileEntityLogisticsRenderer<T extends LogisticsTileEntity>
 	public void render(T te, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
 		Minecraft mc = Minecraft.getInstance();
 		Player player = mc.player;
-		MobEffectInstance effect = player.getEffect(FeyEffects.feyVisibility);
+		MobEffectInstance effect = player.getEffect(FeyEffects.feyVisibility.get());
 		
 		if (player != null && effect != null) { // REPLACE ME
 			LogisticsNetwork network = te.getNetwork();

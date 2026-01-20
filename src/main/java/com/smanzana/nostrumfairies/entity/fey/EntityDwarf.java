@@ -523,7 +523,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 					float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 					float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 					
-					targ = new BlockPos(new Vec3(
+					targ = BlockPos.containing(new Vec3(
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
@@ -577,17 +577,17 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 					cursor.set(getX() + x, getY() + y, getZ() + z);
 					state = level.getBlockState(cursor);
 					if (state != null && state.getBlock() instanceof MagicLight) {
-						FairyBlocks.magicLightBright.refresh(level, cursor.immutable());
+						FairyBlocks.magicLightBright.get().refresh(level, cursor.immutable());
 					}
 				}
 				
 				if (this.level.getBrightness(LightLayer.BLOCK, this.blockPosition()) < 8) {
 					if (!this.level.isEmptyBlock(this.blockPosition().above().above().above())
 							&& this.level.isEmptyBlock(this.blockPosition().above().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.defaultBlockState());
+						level.setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
 					} else if (!this.level.isEmptyBlock(this.blockPosition().above().above())
 							&& this.level.isEmptyBlock(this.blockPosition().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.defaultBlockState());
+						level.setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
 					}
 				}
 			}
@@ -647,7 +647,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 							float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 							float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 							
-							targ = new BlockPos(new Vec3(
+							targ = BlockPos.containing(new Vec3(
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
@@ -800,6 +800,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 		super.doPush(entityIn);
 	}
 	
+	@SuppressWarnings("deprecation")
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
@@ -1024,12 +1025,12 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 		if (material != this.getCurrentSpecialization()) {
 			if (material == FeyStoneMaterial.GARNET) {
 				// Crafting
-				replacement = new EntityDwarfCrafter(FairyEntities.DwarfCrafter, level);
+				replacement = new EntityDwarfCrafter(FairyEntities.DwarfCrafter.get(), level);
 			} else if (material == FeyStoneMaterial.EMERALD) {
 				// Builder
-				replacement = new EntityDwarfBuilder(FairyEntities.DwarfBuilder, level);
+				replacement = new EntityDwarfBuilder(FairyEntities.DwarfBuilder.get(), level);
 			} else {
-				replacement = new EntityDwarf(FairyEntities.Dwarf, level);
+				replacement = new EntityDwarf(FairyEntities.Dwarf.get(), level);
 			}
 		}
 		
@@ -1100,7 +1101,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 
 		@Override
 		public EntityType<? extends EntityDwarf> getEntityType() {
-			return FairyEntities.Dwarf;
+			return FairyEntities.Dwarf.get();
 		}
 	}
 }

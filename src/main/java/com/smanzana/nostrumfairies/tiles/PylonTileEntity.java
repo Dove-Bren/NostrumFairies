@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class PylonTileEntity extends LogisticsTileEntity {
 
 	public PylonTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.PylonTileEntityType, pos, state);
+		super(FairyTileEntities.PylonTileEntityType.get(), pos, state);
 	}
 	
 	@Override

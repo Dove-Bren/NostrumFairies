@@ -152,7 +152,7 @@ public class OutputLogisticsPanel extends FeyContainerBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.OutputPanelTileEntityType);
+		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.OutputPanelTileEntityType.get());
 	}
 	
 	@Override

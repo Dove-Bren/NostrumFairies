@@ -1,0 +1,52 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "nostrummagica:entity/spelltome_render_novice"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "nostrummagica:entity/spelltome_render_advanced"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "nostrummagica:entity/spelltome_render_combat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "nostrummagica:entity/spelltome_render_death"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "nostrummagica:entity/spelltome_render_spooky"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "nostrummagica:entity/spelltome_render_muted"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "nostrummagica:entity/spelltome_render_living"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "models/",
+      "source": "models"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "entity/",
+      "source": "entity"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "effects/",
+      "source": "effects"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "gui/",
+      "source": "gui"
+    }
+  ]
+}

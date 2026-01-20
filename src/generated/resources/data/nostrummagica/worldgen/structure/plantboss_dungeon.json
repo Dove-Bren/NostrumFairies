@@ -1,0 +1,7 @@
+{
+  "type": "nostrummagica:plantboss_dungeon",
+  "biomes": "#nostrummagica:has_structure/dungeon_plantboss",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

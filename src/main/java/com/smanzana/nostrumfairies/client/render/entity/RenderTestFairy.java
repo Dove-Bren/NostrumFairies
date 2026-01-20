@@ -17,7 +17,7 @@ public class RenderTestFairy extends MobRenderer<EntityTestFairy, ModelTestFairy
 
 	@Override
 	public ResourceLocation getTextureLocation(EntityTestFairy entity) {
-		return new ResourceLocation(NostrumMagica.MODID,
+		return ResourceLocation.fromNamespaceAndPath(NostrumMagica.MODID,
 				"textures/entity/dragon_egg_generic.png"
 				);
 		// TODO remove me!

@@ -6,7 +6,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 
@@ -55,6 +54,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -303,7 +303,7 @@ public class HomeBlockTileEntity extends LogisticsTileEntity implements Tickable
 	}
 	
 	protected HomeBlockTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.HomeBlockTileEntityType, pos, state);
+		super(FairyTileEntities.HomeBlockTileEntityType.get(), pos, state);
 		//this.feyList = new HashSet<>();
 		this.slots = DEFAULT_SLOTS;
 		this.slotInv = new HomeBlockSlotInventory(this, FeyHomeBlock.GetSpecMaterials(ResidentType.FAIRY));
@@ -940,7 +940,7 @@ public class HomeBlockTileEntity extends LogisticsTileEntity implements Tickable
 		// Find a random spot
 		BlockPos targ = null;
 		int attempts = 20;
-		final Random rand = NostrumFairies.random;
+		final RandomSource rand = NostrumFairies.random;
 		final double minDist = 5;
 		final double maxDist = 15;
 		
@@ -949,7 +949,7 @@ public class HomeBlockTileEntity extends LogisticsTileEntity implements Tickable
 			float angle = (float) (rand.nextDouble() * (2 * Math.PI));
 			float tilt = (float) (rand.nextDouble() * (2 * Math.PI)) * .5f;
 			
-			targ = new BlockPos(new Vec3(
+			targ = BlockPos.containing(new Vec3(
 					worldPosition.getX() + (Math.cos(angle) * dist),
 					worldPosition.getY() + (Math.cos(tilt) * dist),
 					worldPosition.getZ() + (Math.sin(angle) * dist)));
@@ -996,23 +996,23 @@ public class HomeBlockTileEntity extends LogisticsTileEntity implements Tickable
 		final int type = NostrumFairies.random.nextInt(3);
 		switch (this.type) {
 		case DWARF:
-			if (type == 0) fey = new EntityDwarf(FairyEntities.Dwarf, level);
-			else if (type == 1) fey = new EntityDwarfBuilder(FairyEntities.DwarfBuilder, level);
-			else fey = new EntityDwarfCrafter(FairyEntities.DwarfCrafter, level);
+			if (type == 0) fey = new EntityDwarf(FairyEntities.Dwarf.get(), level);
+			else if (type == 1) fey = new EntityDwarfBuilder(FairyEntities.DwarfBuilder.get(), level);
+			else fey = new EntityDwarfCrafter(FairyEntities.DwarfCrafter.get(), level);
 			break;
 		case ELF:
-			if (type == 0) fey = new EntityElf(FairyEntities.Elf, level);
-			else if (type == 1) fey = new EntityElfArcher(FairyEntities.ElfArcher, level);
-			else fey = new EntityElfCrafter(FairyEntities.ElfCrafter, level);
+			if (type == 0) fey = new EntityElf(FairyEntities.Elf.get(), level);
+			else if (type == 1) fey = new EntityElfArcher(FairyEntities.ElfArcher.get(), level);
+			else fey = new EntityElfCrafter(FairyEntities.ElfCrafter.get(), level);
 			break;
 		case FAIRY:
 		default:
-			fey = new EntityFairy(FairyEntities.Fairy, level);
+			fey = new EntityFairy(FairyEntities.Fairy.get(), level);
 			break;
 		case GNOME:
-			if (type == 0) fey = new EntityGnome(FairyEntities.Gnome, level);
-			else if (type == 1) fey = new EntityGnomeCrafter(FairyEntities.GnomeCrafter, level);
-			else fey = new EntityGnomeCollector(FairyEntities.GnomeCollector, level);
+			if (type == 0) fey = new EntityGnome(FairyEntities.Gnome.get(), level);
+			else if (type == 1) fey = new EntityGnomeCrafter(FairyEntities.GnomeCrafter.get(), level);
+			else fey = new EntityGnomeCollector(FairyEntities.GnomeCollector.get(), level);
 			break;
 		}
 		

@@ -1,0 +1,5 @@
+{
+  "type": "nostrummagica:add_feature_if_other_present",
+  "features": "nostrummagica:elemental_geode",
+  "if_features": "minecraft:amethyst_geode"
+}

@@ -10,6 +10,7 @@ import javax.annotation.Nonnull;
 import com.google.common.collect.Lists;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Specialized list for ItemDeepStacks.
@@ -28,7 +29,7 @@ public class ItemDeepStackList implements Collection<ItemDeepStack> {
 				return 0;
 			}
 			
-			return stack1.getItem().getRegistryName().compareTo(stack2.getItem().getRegistryName());
+			return ForgeRegistries.ITEMS.getKey(stack1.getItem()).compareTo(ForgeRegistries.ITEMS.getKey(stack2.getItem()));
 		});
 	}
 	

@@ -3,7 +3,7 @@ package com.smanzana.nostrumfairies.client.render.entity;
 import javax.annotation.Nonnull;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.model.FairiesModelLayers;
 import com.smanzana.nostrumfairies.entity.fey.EntityFairy;
@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class RenderFairy extends MobRenderer<EntityFairy, ModelFairy> {
 	
-	private static ResourceLocation LOC_BODY = new ResourceLocation(NostrumFairies.MODID,
+	private static ResourceLocation LOC_BODY = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID,
 			"textures/entity/fairy_body.png"
 			);
 //	private static ResourceLocation LOC_WINGS = new ResourceLocation(NostrumFairies.MODID,
@@ -47,7 +47,7 @@ public class RenderFairy extends MobRenderer<EntityFairy, ModelFairy> {
 		@Nonnull ItemStack item = (entityIn.getCarriedItems().get(0));
 		if (!item.isEmpty()) {
 			matrixStackIn.translate(0, .25f, 0);
-			matrixStackIn.mulPose(Vector3f.YP.rotationDegrees(-entityYaw));
+			matrixStackIn.mulPose(Axis.YP.rotationDegrees(-entityYaw));
 			RenderFuncs.RenderWorldItem(item, matrixStackIn, bufferIn, packedLightIn, OverlayTexture.NO_OVERLAY);
 		}
 		

@@ -117,7 +117,7 @@ public class CraftingBlockElf extends FeyContainerBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.CraftingBlockElfTileEntityType);
+		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.CraftingBlockElfTileEntityType.get());
 	}
 	
 	@Override

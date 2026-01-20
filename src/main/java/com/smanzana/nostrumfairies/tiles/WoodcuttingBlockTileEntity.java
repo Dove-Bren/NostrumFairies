@@ -45,7 +45,7 @@ public class WoodcuttingBlockTileEntity extends LogisticsTileEntity implements T
 	}
 	
 	public WoodcuttingBlockTileEntity(BlockPos pos, BlockState state, double blockRadius) {
-		super(FairyTileEntities.WoodcuttingBlockTileEntityType, pos, state);
+		super(FairyTileEntities.WoodcuttingBlockTileEntityType.get(), pos, state);
 		taskMap = new HashMap<>();
 		this.radius = blockRadius;
 	}
@@ -332,7 +332,7 @@ public class WoodcuttingBlockTileEntity extends LogisticsTileEntity implements T
 		}
 	}
 	
-	private static final ResourceLocation SIGN_ICON = new ResourceLocation(NostrumFairies.MODID, "textures/block/logistics_woodcutting_block_icon.png");
+	private static final ResourceLocation SIGN_ICON = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/block/logistics_woodcutting_block_icon.png");
 
 	@Override
 	public ResourceLocation getSignIcon(IFeySign sign) {

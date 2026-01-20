@@ -59,19 +59,19 @@ public class FeyStone extends Item implements ILoreTagged, IFeySlotted {
 			case GARNET:
 				return null;//FairyItems.stoneDowngradeGarnet;
 			case RUBY:
-				return FairyItems.stoneDowngradeRuby;
+				return FairyItems.stoneDowngradeRuby.get();
 			case SAPPHIRE:
-				return FairyItems.stoneDowngradeSapphire;
+				return FairyItems.stoneDowngradeSapphire.get();
 			}
 			break;
 		case SPECIALIZATION:
 			switch (material) {
 			case AQUAMARINE:
-				return FairyItems.stoneSpecAquamarine;
+				return FairyItems.stoneSpecAquamarine.get();
 			case EMERALD:
-				return FairyItems.stoneSpecEmerald;
+				return FairyItems.stoneSpecEmerald.get();
 			case GARNET:
-				return FairyItems.stoneSpecGarnet;
+				return FairyItems.stoneSpecGarnet.get();
 			case RUBY:
 				return null;//FairyItems.stoneSpecRuby;
 			case SAPPHIRE:
@@ -87,9 +87,9 @@ public class FeyStone extends Item implements ILoreTagged, IFeySlotted {
 			case GARNET:
 				return null;//FairyItems.stoneUpgradeGarnet;
 			case RUBY:
-				return FairyItems.stoneUpgradeRuby;
+				return FairyItems.stoneUpgradeRuby.get();
 			case SAPPHIRE:
-				return FairyItems.stoneUpgradeSapphire;
+				return FairyItems.stoneUpgradeSapphire.get();
 			}
 			break;
 		case EITHERGRADE:

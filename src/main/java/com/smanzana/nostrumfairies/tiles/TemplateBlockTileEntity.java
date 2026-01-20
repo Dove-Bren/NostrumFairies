@@ -7,9 +7,13 @@ import com.smanzana.nostrumfairies.client.render.stesr.StaticTESRRenderer;
 import com.smanzana.nostrummagica.tile.MimicBlockTileEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -24,7 +28,7 @@ public class TemplateBlockTileEntity extends MimicBlockTileEntity {
 	}
 	
 	public TemplateBlockTileEntity(BlockPos pos, BlockState state, BlockState mimicState) {
-		super(FairyTileEntities.TemplateBlockTileEntityType, pos, state);
+		super(FairyTileEntities.TemplateBlockTileEntityType.get(), pos, state);
 		setBlockState(mimicState);
 	}
 	
@@ -79,7 +83,9 @@ public class TemplateBlockTileEntity extends MimicBlockTileEntity {
 		}
 		
 		if (compound.contains(NBT_STATE)) {
-			this.state = NbtUtils.readBlockState(compound.getCompound(NBT_STATE));
+			@SuppressWarnings("deprecation")
+			HolderGetter<Block> holdergetter = (HolderGetter<Block>)(this.level != null ? this.level.holderLookup(Registries.BLOCK) : BuiltInRegistries.BLOCK.asLookup());
+			this.state = NbtUtils.readBlockState(holdergetter, compound.getCompound(NBT_STATE));
 			if (this.level != null && this.level.isClientSide) {
 				StaticTESRRenderer.instance.update(level, worldPosition, this);
 			}

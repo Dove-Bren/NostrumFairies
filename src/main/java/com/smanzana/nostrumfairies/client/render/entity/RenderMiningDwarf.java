@@ -13,7 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class RenderMiningDwarf extends MobRenderer<EntityDwarf, ModelMiningDwarf> {
 	
-	private static ResourceLocation TEXT_DWARF_1 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/dwarf_miner_1.png");
+	private static ResourceLocation TEXT_DWARF_1 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/dwarf_miner_1.png");
 	
 	protected ModelMiningDwarf modelLeft;
 	protected ModelMiningDwarf modelRight;

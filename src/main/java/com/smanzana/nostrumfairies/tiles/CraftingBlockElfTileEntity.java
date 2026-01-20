@@ -4,11 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class CraftingBlockElfTileEntity extends CraftingBlockTileEntity {
 
 	public CraftingBlockElfTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.CraftingBlockElfTileEntityType, pos, state);
+		super(FairyTileEntities.CraftingBlockElfTileEntityType.get(), pos, state);
 	}
 
 	@Override
@@ -28,7 +29,7 @@ public class CraftingBlockElfTileEntity extends CraftingBlockTileEntity {
 		}
 		
 		Item itemBase = item.getItem();
-		String unloc = itemBase.getRegistryName().getPath().toLowerCase();
+		String unloc = ForgeRegistries.ITEMS.getKey(itemBase).getPath().toLowerCase();
 		if (unloc.contains("ingot")
 				|| unloc.contains("metal")
 				|| unloc.contains("iron")
@@ -47,7 +48,7 @@ public class CraftingBlockElfTileEntity extends CraftingBlockTileEntity {
 		
 		float buff = hasDowngradeStone() ? .025f : .1f;
 		
-		String unloc = item.getItem().getRegistryName().getPath().toLowerCase();
+		String unloc = ForgeRegistries.ITEMS.getKey(item.getItem()).getPath().toLowerCase();
 		if (unloc.contains("log")
 				|| unloc.contains("plank")
 				|| unloc.contains("wood")

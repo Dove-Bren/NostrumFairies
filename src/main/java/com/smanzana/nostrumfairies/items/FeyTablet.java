@@ -1,5 +1,6 @@
 package com.smanzana.nostrumfairies.items;
 
+import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrummagica.NostrumMagica;
 import com.smanzana.nostrummagica.capabilities.INostrumMagic;
 import com.smanzana.nostrummagica.item.api.LoreItem;
@@ -7,8 +8,8 @@ import com.smanzana.nostrummagica.loretag.ELoreCategory;
 import com.smanzana.nostrummagica.loretag.IItemLoreTagged;
 import com.smanzana.nostrummagica.loretag.Lore;
 
-import net.minecraft.Util;
-import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -22,7 +23,7 @@ public class FeyTablet extends LoreItem {
 	public static final String ID = "fey_tablet";
 	
 	public FeyTablet(Item.Properties props) {
-		super(props);
+		super(NostrumFairies.Loc(ID), props);
 	}
 	
 	@Override
@@ -36,7 +37,7 @@ public class FeyTablet extends LoreItem {
 					stack.shrink(1);
 					return new InteractionResultHolder<ItemStack>(InteractionResult.SUCCESS, stack);
 				} else {
-					playerIn.sendMessage(new TranslatableComponent("info.tablet.fail"), Util.NIL_UUID);
+					playerIn.sendSystemMessage(Component.translatable("info.tablet.fail"));
 					return new InteractionResultHolder<ItemStack>(InteractionResult.FAIL, stack);
 				}
 			}
@@ -48,6 +49,8 @@ public class FeyTablet extends LoreItem {
 	}
 	
 	public static final class FeyFriendLore implements IItemLoreTagged {
+		
+		protected static final ResourceLocation registryID = NostrumFairies.Loc("fey_friendship");
 		
 		private static FeyFriendLore instance = null;
 		public static FeyFriendLore instance() {
@@ -84,7 +87,12 @@ public class FeyTablet extends LoreItem {
 
 		@Override
 		public Item getItem() {
-			return FairyItems.feyTablet;
+			return FairyItems.feyTablet.get();
+		}
+
+		@Override
+		public ResourceLocation getItemRegistryName() {
+			return registryID;
 		}
 	}
 }

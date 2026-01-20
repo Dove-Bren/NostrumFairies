@@ -31,7 +31,7 @@ public class BufferChestTileEntity extends LogisticsChestTileEntity {
 	private LogisticsItemWithdrawRequester requester;
 	
 	public BufferChestTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.BufferChestTileEntityType, pos, state);
+		super(FairyTileEntities.BufferChestTileEntityType.get(), pos, state);
 		templates = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 	}
 	

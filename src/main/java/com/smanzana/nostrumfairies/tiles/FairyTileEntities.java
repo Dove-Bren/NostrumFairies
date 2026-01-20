@@ -4,14 +4,10 @@ import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.blocks.FairyBlocks;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.ObjectHolder;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
-@Mod.EventBusSubscriber(modid = NostrumFairies.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-@ObjectHolder(NostrumFairies.MODID)
 public class FairyTileEntities {
 
 	private static final String ID_BufferChestTileEntity = "buffer_chest";
@@ -36,58 +32,28 @@ public class FairyTileEntities {
 	private static final String ID_TemplateBlockTileEntity = "template_block";
 	private static final String ID_WoodcuttingBlockTileEntity = "woodcutting_block";
 	
-	@ObjectHolder(ID_BufferChestTileEntity) public static BlockEntityType<BufferChestTileEntity> BufferChestTileEntityType;
-	@ObjectHolder(ID_BuildingBlockTileEntity) public static BlockEntityType<BuildingBlockTileEntity> BuildingBlockTileEntityType;
-	@ObjectHolder(ID_CraftingBlockDwarfTileEntity) public static BlockEntityType<CraftingBlockDwarfTileEntity> CraftingBlockDwarfTileEntityType;
-	@ObjectHolder(ID_CraftingBlockElfTileEntity) public static BlockEntityType<CraftingBlockElfTileEntity> CraftingBlockElfTileEntityType;
-	@ObjectHolder(ID_CraftingBlockGnomeTileEntity) public static BlockEntityType<CraftingBlockGnomeTileEntity> CraftingBlockGnomeTileEntityType;
-	@ObjectHolder(ID_FarmingBlockTileEntity) public static BlockEntityType<FarmingBlockTileEntity> FarmingBlockTileEntityType;
-	@ObjectHolder(ID_GatheringBlockTileEntity) public static BlockEntityType<GatheringBlockTileEntity> GatheringBlockTileEntityType;
-	@ObjectHolder(ID_HomeBlockTileEntity) public static BlockEntityType<HomeBlockTileEntity> HomeBlockTileEntityType;
-	@ObjectHolder(ID_InputChestTileEntity) public static BlockEntityType<InputChestTileEntity> InputChestTileEntityType;
-	@ObjectHolder(ID_LogisticsSensorTileEntity) public static BlockEntityType<LogisticsSensorTileEntity> LogisticsSensorTileEntityType;
-	@ObjectHolder(ID_MiningBlockTileEntity) public static BlockEntityType<MiningBlockTileEntity> MiningBlockTileEntityType;
-	@ObjectHolder(ID_OutputChestTileEntity) public static BlockEntityType<OutputChestTileEntity> OutputChestTileEntityType;
-	@ObjectHolder(ID_OutputPanelTileEntity) public static BlockEntityType<OutputPanelTileEntity> OutputPanelTileEntityType;
-	@ObjectHolder(ID_PylonTileEntity) public static BlockEntityType<PylonTileEntity> PylonTileEntityType;
-	@ObjectHolder(ID_ReinforcedDiamondChestTileEntity) public static BlockEntityType<ReinforcedDiamondChestTileEntity> ReinforcedDiamondChestTileEntityType;
-	@ObjectHolder(ID_ReinforcedGoldChestTileEntity) public static BlockEntityType<ReinforcedGoldChestTileEntity> ReinforcedGoldChestTileEntityType;
-	@ObjectHolder(ID_ReinforcedIronChestTileEntity) public static BlockEntityType<ReinforcedIronChestTileEntity> ReinforcedIronChestTileEntityType;
-	@ObjectHolder(ID_StorageChestTileEntity) public static BlockEntityType<StorageChestTileEntity> StorageChestTileEntityType;
-	@ObjectHolder(ID_StorageMonitorTileEntity) public static BlockEntityType<StorageMonitorTileEntity> StorageMonitorTileEntityType;
-	@ObjectHolder(ID_TemplateBlockTileEntity) public static BlockEntityType<TemplateBlockTileEntity> TemplateBlockTileEntityType;
-	@ObjectHolder(ID_WoodcuttingBlockTileEntity) public static BlockEntityType<WoodcuttingBlockTileEntity> WoodcuttingBlockTileEntityType;
+	public static final DeferredRegister<BlockEntityType<?>> BLOCKENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, NostrumFairies.MODID);
 	
-	
-	private static void register(IForgeRegistry<BlockEntityType<?>> registry, BlockEntityType<?> type, String ID) {
-		registry.register(type.setRegistryName(ID));
-	}
-	
-	@SubscribeEvent
-	public static void registerTileEntities(RegistryEvent.Register<BlockEntityType<?>> event) {
-		final IForgeRegistry<BlockEntityType<?>> registry = event.getRegistry();
-		
-		register(registry, BlockEntityType.Builder.of(BufferChestTileEntity::new, FairyBlocks.bufferChest).build(null), ID_BufferChestTileEntity);
-		register(registry, BlockEntityType.Builder.of(BuildingBlockTileEntity::new, FairyBlocks.buildingBlock).build(null), ID_BuildingBlockTileEntity);
-		register(registry, BlockEntityType.Builder.of(CraftingBlockDwarfTileEntity::new, FairyBlocks.dwarfCraftingBlock).build(null), ID_CraftingBlockDwarfTileEntity);
-		register(registry, BlockEntityType.Builder.of(CraftingBlockElfTileEntity::new, FairyBlocks.elfCraftingBlock).build(null), ID_CraftingBlockElfTileEntity);
-		register(registry, BlockEntityType.Builder.of(CraftingBlockGnomeTileEntity::new, FairyBlocks.gnomeCraftingBlock).build(null), ID_CraftingBlockGnomeTileEntity);
-		register(registry, BlockEntityType.Builder.of(FarmingBlockTileEntity::new, FairyBlocks.farmingBlock).build(null), ID_FarmingBlockTileEntity);
-		register(registry, BlockEntityType.Builder.of(GatheringBlockTileEntity::new, FairyBlocks.gatheringBlock).build(null), ID_GatheringBlockTileEntity);
-		register(registry, BlockEntityType.Builder.of(HomeBlockTileEntity::new, FairyBlocks.dwarfHome, FairyBlocks.elfHome, FairyBlocks.fairyHome, FairyBlocks.gnomeHome).build(null), ID_HomeBlockTileEntity);
-		register(registry, BlockEntityType.Builder.of(InputChestTileEntity::new, FairyBlocks.inputChest).build(null), ID_InputChestTileEntity);
-		register(registry, BlockEntityType.Builder.of(LogisticsSensorTileEntity::new, FairyBlocks.logisticsSensor).build(null), ID_LogisticsSensorTileEntity);
-		register(registry, BlockEntityType.Builder.of(MiningBlockTileEntity::new, FairyBlocks.miningBlock).build(null), ID_MiningBlockTileEntity);
-		register(registry, BlockEntityType.Builder.of(OutputChestTileEntity::new, FairyBlocks.outputChest).build(null), ID_OutputChestTileEntity);
-		register(registry, BlockEntityType.Builder.of(OutputPanelTileEntity::new, FairyBlocks.outputPanel).build(null), ID_OutputPanelTileEntity);
-		register(registry, BlockEntityType.Builder.of(PylonTileEntity::new, FairyBlocks.logisticsPylon).build(null), ID_PylonTileEntity);
-		register(registry, BlockEntityType.Builder.of(ReinforcedDiamondChestTileEntity::new, FairyBlocks.reinforcedDiamondChest).build(null), ID_ReinforcedDiamondChestTileEntity);
-		register(registry, BlockEntityType.Builder.of(ReinforcedGoldChestTileEntity::new, FairyBlocks.reinforcedGoldChest).build(null), ID_ReinforcedGoldChestTileEntity);
-		register(registry, BlockEntityType.Builder.of(ReinforcedIronChestTileEntity::new, FairyBlocks.reinforcedIronChest).build(null), ID_ReinforcedIronChestTileEntity);
-		register(registry, BlockEntityType.Builder.of(StorageChestTileEntity::new, FairyBlocks.storageChest).build(null), ID_StorageChestTileEntity);
-		register(registry, BlockEntityType.Builder.of(StorageMonitorTileEntity::new, FairyBlocks.storageMonitor).build(null), ID_StorageMonitorTileEntity);
-		register(registry, BlockEntityType.Builder.of(TemplateBlockTileEntity::new, FairyBlocks.templateBlock).build(null), ID_TemplateBlockTileEntity);
-		register(registry, BlockEntityType.Builder.of(WoodcuttingBlockTileEntity::new, FairyBlocks.woodcuttingBlock).build(null), ID_WoodcuttingBlockTileEntity);
-	}
+	public static final RegistryObject<BlockEntityType<BufferChestTileEntity>> BufferChestTileEntityType = BLOCKENTITIES.register(ID_BufferChestTileEntity, () -> BlockEntityType.Builder.of(BufferChestTileEntity::new, FairyBlocks.bufferChest.get()).build(null));
+	public static final RegistryObject<BlockEntityType<BuildingBlockTileEntity>> BuildingBlockTileEntityType = BLOCKENTITIES.register(ID_BuildingBlockTileEntity, () -> BlockEntityType.Builder.of(BuildingBlockTileEntity::new, FairyBlocks.buildingBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<CraftingBlockDwarfTileEntity>> CraftingBlockDwarfTileEntityType = BLOCKENTITIES.register(ID_CraftingBlockDwarfTileEntity, () -> BlockEntityType.Builder.of(CraftingBlockDwarfTileEntity::new, FairyBlocks.dwarfCraftingBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<CraftingBlockElfTileEntity>> CraftingBlockElfTileEntityType = BLOCKENTITIES.register(ID_CraftingBlockElfTileEntity, () -> BlockEntityType.Builder.of(CraftingBlockElfTileEntity::new, FairyBlocks.elfCraftingBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<CraftingBlockGnomeTileEntity>> CraftingBlockGnomeTileEntityType = BLOCKENTITIES.register(ID_CraftingBlockGnomeTileEntity, () -> BlockEntityType.Builder.of(CraftingBlockGnomeTileEntity::new, FairyBlocks.gnomeCraftingBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<FarmingBlockTileEntity>> FarmingBlockTileEntityType = BLOCKENTITIES.register(ID_FarmingBlockTileEntity, () -> BlockEntityType.Builder.of(FarmingBlockTileEntity::new, FairyBlocks.farmingBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<GatheringBlockTileEntity>> GatheringBlockTileEntityType = BLOCKENTITIES.register(ID_GatheringBlockTileEntity, () -> BlockEntityType.Builder.of(GatheringBlockTileEntity::new, FairyBlocks.gatheringBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<HomeBlockTileEntity>> HomeBlockTileEntityType = BLOCKENTITIES.register(ID_HomeBlockTileEntity, () -> BlockEntityType.Builder.of(HomeBlockTileEntity::new, FairyBlocks.dwarfHome.get(), FairyBlocks.elfHome.get(), FairyBlocks.fairyHome.get(), FairyBlocks.gnomeHome.get()).build(null));
+	public static final RegistryObject<BlockEntityType<InputChestTileEntity>> InputChestTileEntityType = BLOCKENTITIES.register(ID_InputChestTileEntity, () -> BlockEntityType.Builder.of(InputChestTileEntity::new, FairyBlocks.inputChest.get()).build(null));
+	public static final RegistryObject<BlockEntityType<LogisticsSensorTileEntity>> LogisticsSensorTileEntityType = BLOCKENTITIES.register(ID_LogisticsSensorTileEntity, () -> BlockEntityType.Builder.of(LogisticsSensorTileEntity::new, FairyBlocks.logisticsSensor.get()).build(null));
+	public static final RegistryObject<BlockEntityType<MiningBlockTileEntity>> MiningBlockTileEntityType = BLOCKENTITIES.register(ID_MiningBlockTileEntity, () -> BlockEntityType.Builder.of(MiningBlockTileEntity::new, FairyBlocks.miningBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<OutputChestTileEntity>> OutputChestTileEntityType = BLOCKENTITIES.register(ID_OutputChestTileEntity, () -> BlockEntityType.Builder.of(OutputChestTileEntity::new, FairyBlocks.outputChest.get()).build(null));
+	public static final RegistryObject<BlockEntityType<OutputPanelTileEntity>> OutputPanelTileEntityType = BLOCKENTITIES.register(ID_OutputPanelTileEntity, () -> BlockEntityType.Builder.of(OutputPanelTileEntity::new, FairyBlocks.outputPanel.get()).build(null));
+	public static final RegistryObject<BlockEntityType<PylonTileEntity>> PylonTileEntityType = BLOCKENTITIES.register(ID_PylonTileEntity, () -> BlockEntityType.Builder.of(PylonTileEntity::new, FairyBlocks.logisticsPylon.get()).build(null));
+	public static final RegistryObject<BlockEntityType<ReinforcedDiamondChestTileEntity>> ReinforcedDiamondChestTileEntityType = BLOCKENTITIES.register(ID_ReinforcedDiamondChestTileEntity, () -> BlockEntityType.Builder.of(ReinforcedDiamondChestTileEntity::new, FairyBlocks.reinforcedDiamondChest.get()).build(null));
+	public static final RegistryObject<BlockEntityType<ReinforcedGoldChestTileEntity>> ReinforcedGoldChestTileEntityType = BLOCKENTITIES.register(ID_ReinforcedGoldChestTileEntity, () -> BlockEntityType.Builder.of(ReinforcedGoldChestTileEntity::new, FairyBlocks.reinforcedGoldChest.get()).build(null));
+	public static final RegistryObject<BlockEntityType<ReinforcedIronChestTileEntity>> ReinforcedIronChestTileEntityType = BLOCKENTITIES.register(ID_ReinforcedIronChestTileEntity, () -> BlockEntityType.Builder.of(ReinforcedIronChestTileEntity::new, FairyBlocks.reinforcedIronChest.get()).build(null));
+	public static final RegistryObject<BlockEntityType<StorageChestTileEntity>> StorageChestTileEntityType = BLOCKENTITIES.register(ID_StorageChestTileEntity, () -> BlockEntityType.Builder.of(StorageChestTileEntity::new, FairyBlocks.storageChest.get()).build(null));
+	public static final RegistryObject<BlockEntityType<StorageMonitorTileEntity>> StorageMonitorTileEntityType = BLOCKENTITIES.register(ID_StorageMonitorTileEntity, () -> BlockEntityType.Builder.of(StorageMonitorTileEntity::new, FairyBlocks.storageMonitor.get()).build(null));
+	public static final RegistryObject<BlockEntityType<TemplateBlockTileEntity>> TemplateBlockTileEntityType = BLOCKENTITIES.register(ID_TemplateBlockTileEntity, () -> BlockEntityType.Builder.of(TemplateBlockTileEntity::new, FairyBlocks.templateBlock.get()).build(null));
+	public static final RegistryObject<BlockEntityType<WoodcuttingBlockTileEntity>> WoodcuttingBlockTileEntityType = BLOCKENTITIES.register(ID_WoodcuttingBlockTileEntity, () -> BlockEntityType.Builder.of(WoodcuttingBlockTileEntity::new, FairyBlocks.woodcuttingBlock.get()).build(null));
 	
 }

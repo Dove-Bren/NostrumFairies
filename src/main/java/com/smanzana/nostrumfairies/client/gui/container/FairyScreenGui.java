@@ -23,10 +23,9 @@ import com.smanzana.nostrummagica.util.Inventories;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Widget;
+import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -39,7 +38,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class FairyScreenGui {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/fairy_container.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/fairy_container.png");
 	private static final int GUI_TEXT_WIDTH = 180;
 	private static final int GUI_TEXT_HEIGHT = 168;
 	private static final int GUI_WIDTH = 180;
@@ -172,7 +171,7 @@ public class FairyScreenGui {
 		protected HideableSlot gemSlot;
 		
 		public FairyScreenContainer(int windowId, Inventory playerInv, FairyHolderInventory chest, INostrumFeyCapability capability) { 
-			super(FairyContainers.FairyScreen, windowId, chest);
+			super(FairyContainers.FairyScreen.get(), windowId, chest);
 			this.inv = chest;
 			this.capability = capability;
 			this.scrollSlots = new HideableSlot[chest.getAttackConfigSize()];
@@ -947,7 +946,7 @@ public class FairyScreenGui {
 			}
 			
 			// Let buttons draw foregrounds
-			for (Widget button : this.renderables) {
+			for (Renderable button : this.renderables) {
 				if (button instanceof TargetButton) {
 					((TargetButton) button).drawButtonForegroundLayer(matrixStackIn, mouseX - this.leftPos, mouseY - this.topPos);
 				} else if (button instanceof PlacementButton) {
@@ -1010,11 +1009,11 @@ public class FairyScreenGui {
 			private final FairyScreenGuiContainer parent;
 			
 			public TargetButton(int x, int y, int slot, FairyScreenGuiContainer gui) {
-				super(x, y, ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT, TextComponent.EMPTY, (b) -> {
+				super(Button.builder(Component.empty(), (b) -> {
 					FairyHolderInventory.FairyCastTarget current = gui.container.inv.getFairyCastTarget(slot);
 					NetworkHandler.sendToServer(new FairyGuiActionMessage(
 							GuiAction.CHANGE_TARGET, slot, current.ordinal() + 1));
-				});
+				}).pos(x, y).size(ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT));
 				this.slot = slot;
 				this.parent = gui;
 			}
@@ -1022,7 +1021,9 @@ public class FairyScreenGui {
 			@Override
 			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
 				if (this.visible) {
-					isHovered = mouseX >= this.x && mouseY >= this.y && mouseX < this.x + this.width && mouseY < this.y + this.height;
+					final int x = getX();
+					final int y = getY();
+					isHovered = mouseX >= x && mouseY >= y && mouseX < x + this.width && mouseY < y + this.height;
 					
 					final float red, green, blue, alpha;
 					if (this.isHovered) {
@@ -1038,7 +1039,7 @@ public class FairyScreenGui {
 					}
 					RenderSystem.enableBlend();
 					RenderSystem.setShaderTexture(0, TEXT);
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, this.x, this.y,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x, y,
 							ICON_SLOTHELPER_TEXT_HOFFSET, ICON_SLOTHELPER_TEXT_VOFFSET,
 							ICON_SLOTHELPER_TEXT_WIDTH, ICON_SLOTHELPER_TEXT_HEIGHT,
 							ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT, 256, 256,
@@ -1059,7 +1060,7 @@ public class FairyScreenGui {
 						break;
 					}
 					
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, this.x + 1, this.y + 1,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x + 1, y + 1,
 							ICON_TARGET_TEXT_HOFFSET + offsetU, ICON_TARGET_TEXT_VOFFSET,
 							ICON_TARGET_TEXT_WIDTH, ICON_TARGET_TEXT_HEIGHT,
 							ICON_TARGET_WIDTH, ICON_TARGET_HEIGHT, 256, 256);
@@ -1084,18 +1085,20 @@ public class FairyScreenGui {
 			private final int slot;
 			
 			public PlacementButton(int x, int y, int slot, FairyScreenGuiContainer gui) {
-				super(x, y, ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT, TextComponent.EMPTY, (b) -> {
+				super(Button.builder(Component.empty(), (b) -> {
 					FairyHolderInventory.FairyPlacementTarget current = gui.container.inv.getFairyPlacementTarget(slot);
 					NetworkHandler.sendToServer(new FairyGuiActionMessage(
 							GuiAction.CHANGE_PLACEMENT, slot, current.ordinal() + 1));
-				});
+				}).pos(x, y).size(ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT));
 				this.slot = slot;
 			}
 			
 			@Override
 			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
 				if (this.visible) {
-					isHovered = mouseX >= this.x && mouseY >= this.y && mouseX < this.x + this.width && mouseY < this.y + this.height;
+					final int x = getX();
+					final int y = getY();
+					isHovered = mouseX >= x && mouseY >= y && mouseX < x + this.width && mouseY < y + this.height;
 					
 					final float red, green, blue, alpha;
 					if (this.isHovered) {
@@ -1108,7 +1111,7 @@ public class FairyScreenGui {
 					}
 					RenderSystem.enableBlend();
 					RenderSystem.setShaderTexture(0, TEXT);
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, this.x, this.y,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x, y,
 							ICON_SLOTHELPER_TEXT_HOFFSET, ICON_SLOTHELPER_TEXT_VOFFSET,
 							ICON_SLOTHELPER_TEXT_WIDTH, ICON_SLOTHELPER_TEXT_HEIGHT,
 							ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT, 256, 256,
@@ -1127,7 +1130,7 @@ public class FairyScreenGui {
 					
 					}
 					
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, this.x + 1, this.y + 1,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x + 1, y + 1,
 							ICON_PLACEMENT_TEXT_HOFFSET + offsetU, ICON_PLACEMENT_TEXT_VOFFSET,
 							ICON_PLACEMENT_TEXT_WIDTH, ICON_PLACEMENT_TEXT_HEIGHT,
 							ICON_PLACEMENT_WIDTH, ICON_PLACEMENT_HEIGHT, 256, 256,

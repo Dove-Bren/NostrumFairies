@@ -351,7 +351,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 					float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 					float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 					
-					targ = new BlockPos(new Vec3(
+					targ = BlockPos.containing(new Vec3(
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
@@ -405,15 +405,15 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 					cursor.set(x, y, z);
 					state = level.getBlockState(cursor);
 					if (state != null && state.getBlock() instanceof MagicLight) {
-						FairyBlocks.magicLightBright.refresh(level, cursor.immutable());
+						FairyBlocks.magicLightBright.get().refresh(level, cursor.immutable());
 					}
 				}
 				
 				if (this.level.getBrightness(LightLayer.BLOCK, this.blockPosition()) < 8) {
 					if (this.level.isEmptyBlock(this.blockPosition().above().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.defaultBlockState());
+						level.setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
 					} else if (this.level.isEmptyBlock(this.blockPosition().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.defaultBlockState());
+						level.setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
 					}
 				}
 			}
@@ -454,7 +454,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 							float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 							float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 							
-							targ = new BlockPos(new Vec3(
+							targ = BlockPos.containing(new Vec3(
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));

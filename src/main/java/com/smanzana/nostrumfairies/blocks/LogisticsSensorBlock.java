@@ -120,7 +120,7 @@ public class LogisticsSensorBlock extends FeyContainerBlock
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.LogisticsSensorTileEntityType);
+		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.LogisticsSensorTileEntityType.get());
 	}
 	
 	@Override

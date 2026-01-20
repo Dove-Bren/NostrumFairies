@@ -13,7 +13,7 @@ import com.smanzana.nostrumfairies.tiles.LogisticsTileEntity;
 import com.smanzana.nostrumfairies.utils.ItemDeepStack;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
@@ -240,7 +240,7 @@ public class FakeLogisticsNetwork extends LogisticsNetwork {
 		public static FakeLogisticsComponent fromNBT(CompoundTag tag) {
 			double logisticsRange = tag.getDouble(NBT_COMP_LOG_RANGE);
 			double linkRange = tag.getDouble(NBT_COMP_LINK_RANGE);
-			ResourceKey<Level> dim = ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(tag.getString(NBT_COMP_DIM)));
+			ResourceKey<Level> dim = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(tag.getString(NBT_COMP_DIM)));
 			BlockPos pos = NbtUtils.readBlockPos(tag.getCompound(NBT_COMP_POS));
 			Level world = null;
 			
@@ -258,7 +258,7 @@ public class FakeLogisticsNetwork extends LogisticsNetwork {
 		public void overrideFromNBT(CompoundTag tag) {
 			double logisticsRange = tag.getDouble(NBT_COMP_LOG_RANGE);
 			double linkRange = tag.getDouble(NBT_COMP_LINK_RANGE);
-			ResourceKey<Level> dim = ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(tag.getString(NBT_COMP_DIM)));
+			ResourceKey<Level> dim = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(tag.getString(NBT_COMP_DIM)));
 			BlockPos pos = NbtUtils.readBlockPos(tag.getCompound(NBT_COMP_POS));
 			Level world = null;
 			

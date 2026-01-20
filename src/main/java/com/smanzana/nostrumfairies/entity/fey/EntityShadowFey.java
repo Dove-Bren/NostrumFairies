@@ -71,6 +71,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraftforge.event.ForgeEventFactory;
 
 public class EntityShadowFey extends Monster implements RangedAttackMob {
 	
@@ -94,7 +95,7 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 			return false;
 		}
 		
-		if (stack.getItem() == FairyItems.feyBell) {
+		if (stack.getItem() == FairyItems.feyBell.get()) {
 			return true;
 		}
 		
@@ -216,7 +217,7 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 				.add(Attributes.ATTACK_DAMAGE, 4.0)
 				.add(Attributes.ARMOR, 2.0)
 				.add(Attributes.FOLLOW_RANGE, 20.0)
-				.add(NostrumAttributes.magicResist, 0)
+				.add(NostrumAttributes.magicResist.get(), 0)
 			;
 	}
 	
@@ -402,24 +403,24 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 		final EntityFeyBase fey;
 		switch (random.nextInt(5)) {
 		case 0:
-			fey = new EntityFairy(FairyEntities.Fairy, level);
+			fey = new EntityFairy(FairyEntities.Fairy.get(), level);
 			break;
 		case 1:
-			fey = new EntityDwarf(FairyEntities.Dwarf, level);
+			fey = new EntityDwarf(FairyEntities.Dwarf.get(), level);
 			break;
 		case 2:
-			fey = new EntityGnome(FairyEntities.Gnome, level);
+			fey = new EntityGnome(FairyEntities.Gnome.get(), level);
 			break;
 		case 3:
-			fey = new EntityElf(FairyEntities.Elf, level);
+			fey = new EntityElf(FairyEntities.Elf.get(), level);
 			break;
 		case 4:
 		default:
-			fey = new EntityElfArcher(FairyEntities.ElfArcher, level);
+			fey = new EntityElfArcher(FairyEntities.ElfArcher.get(), level);
 			break;
 		}
 		fey.copyPosition(this);
-		fey.finalizeSpawn((ServerLevelAccessor) level, level.getCurrentDifficultyAt(fey.blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData)null, null);
+		ForgeEventFactory.onFinalizeSpawn(fey, (ServerLevelAccessor) level, level.getCurrentDifficultyAt(fey.blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData)null, null);
 		
 		this.discard();
 		level.addFreshEntity(fey);
@@ -475,6 +476,7 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 		}
 	}
 	
+	@SuppressWarnings("deprecation")
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		livingdata = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
@@ -542,7 +544,7 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 
 		@Override
 		public EntityType<? extends EntityShadowFey> getEntityType() {
-			return FairyEntities.ShadowFey;
+			return FairyEntities.ShadowFey.get();
 		}
 	}
 }

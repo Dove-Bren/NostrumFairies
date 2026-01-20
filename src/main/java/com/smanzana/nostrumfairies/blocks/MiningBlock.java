@@ -103,7 +103,7 @@ public class MiningBlock extends FeyContainerBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.MiningBlockTileEntityType);
+		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.MiningBlockTileEntityType.get());
 	}
 	
 	@Override

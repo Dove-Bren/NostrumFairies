@@ -25,7 +25,7 @@ public final class FeySlotIcon {
 		if (TEXTS == null) {
 			TEXTS = new EnumMap<>(FeySlotType.class);
 			for (FeySlotType slot : FeySlotType.values()) {
-				TEXTS.put(slot, new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/slot_" + slot.getID() + ".png"));
+				TEXTS.put(slot, ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/slot_" + slot.getID() + ".png"));
 			}
 		}
 	}

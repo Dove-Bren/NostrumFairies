@@ -22,7 +22,7 @@ public class LogisticsSensorTileEntity extends LogisticsTileEntity implements Ti
 	private boolean placed = false;
 	
 	public LogisticsSensorTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.LogisticsSensorTileEntityType, pos, state);
+		super(FairyTileEntities.LogisticsSensorTileEntityType.get(), pos, state);
 		logicComp = new LogisticsLogicComponent(true, this);
 	}
 	
@@ -94,7 +94,7 @@ public class LogisticsSensorTileEntity extends LogisticsTileEntity implements Ti
 				if (!placed || logicLastWorld != activated) {
 					// Make sure to update the world so that redstone will be updated
 					//world.notifyNeighborsOfStateChange(pos, world.getBlockState(pos).getBlock());
-					level.setBlock(worldPosition, FairyBlocks.logisticsSensor.getStateWithActive(activated), 3);
+					level.setBlock(worldPosition, FairyBlocks.logisticsSensor.get().getStateWithActive(activated), 3);
 					logicLastWorld = activated;
 					
 					// Copied from comparator

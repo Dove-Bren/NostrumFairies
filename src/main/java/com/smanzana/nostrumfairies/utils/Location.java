@@ -1,11 +1,11 @@
 package com.smanzana.nostrumfairies.utils;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
 import net.minecraft.world.level.Level;
 
 public class Location {
@@ -56,7 +56,7 @@ public class Location {
 	public static Location FromNBT(CompoundTag tag) {
 		return new Location(
 				NbtUtils.readBlockPos(tag.getCompound(NBT_POS)),
-				ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(tag.getString(NBT_DIM)))
+				ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(tag.getString(NBT_DIM)))
 				);
 	}
 	

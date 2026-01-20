@@ -44,7 +44,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -71,7 +70,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 	
 	public static final String ID = "personal_fairy";
 	
-	protected static final Component LABEL_ENERGY = new TranslatableComponent("pet.personal_fairy.energy.name");
+	protected static final Component LABEL_ENERGY = Component.translatable("pet.personal_fairy.energy.name");
 	
 	private static final String NBT_OWNER_ID = "owner_uuid";
 	private static final String NBT_JOB = "job";
@@ -477,7 +476,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 					float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 					float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 					
-					targ = new BlockPos(new Vec3(
+					targ = BlockPos.containing(new Vec3(
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));

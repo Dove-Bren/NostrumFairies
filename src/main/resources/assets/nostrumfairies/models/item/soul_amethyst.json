@@ -6,22 +6,22 @@
 	"overrides": [
 		{
 			"predicate": {
-				"filled": 1,
-				"type_idx": 1
+				"nostrumfairies:filled": 1,
+				"nostrumfairies:type_idx": 1
 			},
 			"model": "nostrumfairies:item/soul_aquamarine_filled"
 		},
 		{
 			"predicate": {
-				"filled": 1,
-				"type_idx": 2
+				"nostrumfairies:filled": 1,
+				"nostrumfairies:type_idx": 2
 			},
 			"model": "nostrumfairies:item/soul_emerald_filled"
 		},
 		{
 			"predicate": {
-				"filled": 1,
-				"type_idx": 4
+				"nostrumfairies:filled": 1,
+				"nostrumfairies:type_idx": 4
 			},
 			"model": "nostrumfairies:item/soul_garnet_filled"
 		}

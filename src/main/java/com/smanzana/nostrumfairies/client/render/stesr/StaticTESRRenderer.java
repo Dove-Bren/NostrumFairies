@@ -9,6 +9,8 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
+import org.joml.Matrix4f;
+
 import com.google.common.collect.Maps;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -16,7 +18,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.math.Matrix4f;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.utils.Location;
 
@@ -188,10 +189,8 @@ public class StaticTESRRenderer {
 			BlockState state = world.getBlockState(pos);
 			render.render(te, pos.getX(), pos.getY(), pos.getZ(), state, world, builder, fakeStack, combinedLightIn, combinedOverlayIn);
 		}
-		builder.end();
-		
 		// Copy built buffers into the vertex buffer
-		bufferIn.upload(builder);
+		bufferIn.upload(builder.end());
 		return bufferIn;
 	}
 	
@@ -205,7 +204,7 @@ public class StaticTESRRenderer {
 				pos.getZ() - playerPos.z);
 		
 		final Matrix4f unknownMatrix = new Matrix4f();
-		unknownMatrix.setIdentity();
+		unknownMatrix.identity();
 		
 		matrixStackIn.pushPose();
 		matrixStackIn.translate(offset.x, offset.y, offset.z);
@@ -217,11 +216,11 @@ public class StaticTESRRenderer {
 		shaderinstance.apply();
 		
 		RenderSystem.backupProjectionMatrix();
-		RenderSystem.getProjectionMatrix().multiply(matrixStackIn.last().pose());
+		RenderSystem.getProjectionMatrix().mul(matrixStackIn.last().pose());
 		RenderSystem.applyModelViewMatrix();
 		
 		//target.drawlist.drawWithShader(matrixStackIn.last().pose(), unknownMatrix, GameRenderer.getRendertypeTranslucentMovingBlockShader());
-		target.drawlist.drawChunkLayer();
+		target.drawlist.draw(); // same as .drawChunkLayer(); ?
 		//target.drawlist.draw();
 		
 		RenderSystem.restoreProjectionMatrix();

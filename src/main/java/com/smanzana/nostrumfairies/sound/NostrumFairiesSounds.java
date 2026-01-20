@@ -3,17 +3,16 @@ package com.smanzana.nostrumfairies.sound;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrummagica.NostrumMagica;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.registries.RegisterEvent;
 
 @Mod.EventBusSubscriber(modid = NostrumFairies.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public enum NostrumFairiesSounds {
@@ -49,10 +48,9 @@ public enum NostrumFairiesSounds {
 	}
 	
 	private NostrumFairiesSounds(String suffix, SoundSource category, float volume) {
-		this.resource = new ResourceLocation(NostrumFairies.MODID, suffix);
+		this.resource = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, suffix);
 		this.category = category;
-		this.event = new SoundEvent(resource);
-		event.setRegistryName(resource);
+		this.event = SoundEvent.createVariableRangeEvent(resource);
 		this.volume = volume;
 	}
 	
@@ -82,18 +80,15 @@ public enum NostrumFairiesSounds {
 				volume, 0.8f + (NostrumMagica.rand.nextFloat() * 0.4f));
 	}
 	
-	public static void registerSounds(IForgeRegistry<SoundEvent> registry) {
-		for (NostrumFairiesSounds sound : values()) {
-			registry.register(sound.event);
-		}
+	public static void registerSounds(RegisterEvent event) {
+		event.register(Registries.SOUND_EVENT, helper -> {
+			for (NostrumFairiesSounds sound : values()) {
+				helper.register(sound.resource, sound.event);
+			}
+		});
 	}
 
 	public SoundEvent getEvent() {
 		return event;
 	}
-	
-	@SubscribeEvent
-    public void registerSounds(RegistryEvent.Register<SoundEvent> event) {
-    	NostrumFairiesSounds.registerSounds(event.getRegistry());
-    }
 }

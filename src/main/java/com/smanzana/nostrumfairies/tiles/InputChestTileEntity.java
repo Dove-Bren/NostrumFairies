@@ -21,7 +21,7 @@ public class InputChestTileEntity extends LogisticsChestTileEntity {
 	private LogisticsItemDepositRequester requester;
 	
 	public InputChestTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.InputChestTileEntityType, pos, state);
+		super(FairyTileEntities.InputChestTileEntityType.get(), pos, state);
 	}
 	
 	@Override

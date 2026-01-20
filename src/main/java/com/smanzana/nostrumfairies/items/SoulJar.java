@@ -15,7 +15,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -47,7 +46,7 @@ public class SoulJar extends Item implements ILoreTagged {
 	}
 	
 	protected static ItemStack createInternal(LivingEntity entity) {
-		ItemStack stack = new ItemStack(FairyItems.soulJar);
+		ItemStack stack = new ItemStack(FairyItems.soulJar.get());
 		setStoredEntity(stack, entity);
 		return stack;
 	}
@@ -61,7 +60,7 @@ public class SoulJar extends Item implements ILoreTagged {
 	}
 	
 	public static ItemStack createFakeFilled() {
-		ItemStack stack = new ItemStack(FairyItems.soulJar);
+		ItemStack stack = new ItemStack(FairyItems.soulJar.get());
 		setStoredEntityData(stack, new CompoundTag(), null);
 		return stack;
 	}
@@ -220,7 +219,7 @@ public class SoulJar extends Item implements ILoreTagged {
 			if (name == null || name.isEmpty()) {
 				name = "An unknown entity";
 			}
-			tooltip.add(new TextComponent(name).withStyle(ChatFormatting.AQUA));
+			tooltip.add(Component.literal(name).withStyle(ChatFormatting.AQUA));
 		}
 	}
 	

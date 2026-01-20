@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class RenderElf<T extends EntityElf> extends MobRenderer<T, ModelElf<T>> {
 	
-	private static ResourceLocation TEXT_ELF_1 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/elf_forester_1.png");
+	private static ResourceLocation TEXT_ELF_1 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/elf_forester_1.png");
 	
 	protected ModelElf<T> modelLeft;
 	protected ModelElf<T> modelRight;

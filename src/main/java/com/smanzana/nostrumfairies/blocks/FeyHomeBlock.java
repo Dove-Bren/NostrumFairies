@@ -89,13 +89,13 @@ public class FeyHomeBlock extends FeyContainerBlock {
 	public static FeyHomeBlock getBlock(ResidentType type) {
 		switch (type) {
 		case DWARF:
-			return FairyBlocks.dwarfHome;
+			return FairyBlocks.dwarfHome.get();
 		case ELF:
-			return FairyBlocks.elfHome;
+			return FairyBlocks.elfHome.get();
 		case FAIRY:
-			return FairyBlocks.fairyHome;
+			return FairyBlocks.fairyHome.get();
 		case GNOME:
-			return FairyBlocks.gnomeHome;
+			return FairyBlocks.gnomeHome.get();
 		}
 		
 		return null;
@@ -236,7 +236,7 @@ public class FeyHomeBlock extends FeyContainerBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.HomeBlockTileEntityType);
+		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.HomeBlockTileEntityType.get());
 	}
 	
 	public BlockPos getMasterPos(Level world, BlockPos pos, BlockState state) {

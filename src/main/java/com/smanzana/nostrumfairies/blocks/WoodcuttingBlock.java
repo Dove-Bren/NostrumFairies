@@ -97,7 +97,7 @@ public class WoodcuttingBlock extends FeyContainerBlock {
 	
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.WoodcuttingBlockTileEntityType);
+		return TickableBlockEntity.createTickerHelper(type, FairyTileEntities.WoodcuttingBlockTileEntityType.get());
 	}
 	
 	@Override

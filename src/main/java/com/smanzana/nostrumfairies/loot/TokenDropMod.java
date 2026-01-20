@@ -1,20 +1,21 @@
 package com.smanzana.nostrumfairies.loot;
 
-import java.util.List;
-
 import javax.annotation.Nonnull;
 
-import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.smanzana.nostrumfairies.items.FairyItems;
 
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.loot.GlobalLootModifierSerializer;
+import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.common.loot.LootModifier;
 
 public class TokenDropMod extends LootModifier {
+	
+	public static final String ID = "token_drop";
 	
 	public TokenDropMod(LootItemCondition[] conditionsIn) {
 		super(conditionsIn);
@@ -22,25 +23,18 @@ public class TokenDropMod extends LootModifier {
 	
 	@Override
 	@Nonnull
-	public List<ItemStack> doApply(List<ItemStack> loot, LootContext context) {
-		loot.add(new ItemStack(FairyItems.feyGolemToken, 1));
+	public ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
+		loot.add(new ItemStack(FairyItems.feyGolemToken.get(), 1));
 		return loot;
 	}
 	
-	public static class Serializer extends GlobalLootModifierSerializer<TokenDropMod> {
-		
-		public static final String ID = "token_drop";
-
-		@Override
-		public TokenDropMod read(ResourceLocation location, JsonObject object, LootItemCondition[] ailootcondition) {
-        	return new TokenDropMod(ailootcondition);
-		}
-
-		@Override
-		public JsonObject write(TokenDropMod instance) {
-			return this.makeConditions(instance.conditions);
-		}
-		
+	@Override
+	public Codec<? extends IGlobalLootModifier> codec() {
+		return FairyLootMods.addItem.get();
 	}
 	
+	public static Codec<TokenDropMod> CODEC = RecordCodecBuilder.create(inst -> LootModifier.codecStart(inst)
+			.apply(inst, TokenDropMod::new)
+	);
+
 }

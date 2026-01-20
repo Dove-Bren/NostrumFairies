@@ -321,7 +321,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 					float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 					float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 					
-					targ = new BlockPos(new Vec3(
+					targ = BlockPos.containing(new Vec3(
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
@@ -387,7 +387,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 							float angle = (float) (this.random.nextDouble() * (2 * Math.PI));
 							float tilt = (float) (this.random.nextDouble() * (2 * Math.PI)) * .5f;
 							
-							targ = new BlockPos(new Vec3(
+							targ = BlockPos.containing(new Vec3(
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
@@ -728,7 +728,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 			return null;
 		}
 		
-		EntityPersonalFairy replacement = new EntityPersonalFairy(FairyEntities.PersonalFairy, level);
+		EntityPersonalFairy replacement = new EntityPersonalFairy(FairyEntities.PersonalFairy.get(), level);
 		
 		// Kill this entity and add the other one
 		if (this.getHome() != null) {
@@ -796,7 +796,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 
 		@Override
 		public EntityType<? extends EntityFairy> getEntityType() {
-			return FairyEntities.Fairy;
+			return FairyEntities.Fairy.get();
 		}
 	}
 }

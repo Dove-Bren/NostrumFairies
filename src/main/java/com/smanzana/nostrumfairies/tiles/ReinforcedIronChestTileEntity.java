@@ -8,7 +8,7 @@ public class ReinforcedIronChestTileEntity extends ReinforcedChestTileEntity {
 	public static final int INV_SIZE = 81;
 
 	public ReinforcedIronChestTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.ReinforcedIronChestTileEntityType, pos, state);
+		super(FairyTileEntities.ReinforcedIronChestTileEntityType.get(), pos, state);
 	}
 	
 	@Override

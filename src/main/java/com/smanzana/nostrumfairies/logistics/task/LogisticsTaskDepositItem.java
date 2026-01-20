@@ -25,6 +25,7 @@ import com.smanzana.nostrummagica.util.ItemStacks;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.core.BlockPos;
 
 /*
@@ -109,7 +110,7 @@ public class LogisticsTaskDepositItem extends LogisticsTaskBase implements ILogi
 	
 	@Override
 	public String getDisplayName() {
-		return displayName + " (" + item.getItem().getRegistryName() + " x " + item.getCount() + " - " + phase.name() + ")";
+		return displayName + " (" + ForgeRegistries.ITEMS.getKey(item.getItem()) + " x " + item.getCount() + " - " + phase.name() + ")";
 	}
 
 	@Override

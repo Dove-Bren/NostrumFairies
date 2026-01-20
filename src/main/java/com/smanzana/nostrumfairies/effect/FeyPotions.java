@@ -7,23 +7,23 @@ import com.smanzana.nostrumfairies.items.FairyItems;
 import com.smanzana.nostrummagica.effect.NostrumPotions;
 import com.smanzana.nostrummagica.effect.NostrumPotions.PotionIngredient;
 
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
-import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 
 @Mod.EventBusSubscriber(modid = NostrumFairies.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public enum FeyPotions {
 
-	FEY_VISIBILITY("fey-visibility", () -> FeyEffects.feyVisibility.getEffectName(), () -> new MobEffectInstance(FeyEffects.feyVisibility, 2 * 60)),
-	FEY_VISIBILITY_EXTENDED("extended_fey-visibility", () -> FeyEffects.feyVisibility.getEffectName(), () -> new MobEffectInstance(FeyEffects.feyVisibility, 2 * 8 * 60));
+	FEY_VISIBILITY("fey-visibility", () -> FeyEffects.feyVisibility.get().getEffectName(), () -> new MobEffectInstance(FeyEffects.feyVisibility.get(), 2 * 60)),
+	FEY_VISIBILITY_EXTENDED("extended_fey-visibility", () -> FeyEffects.feyVisibility.get().getEffectName(), () -> new MobEffectInstance(FeyEffects.feyVisibility.get(), 2 * 8 * 60));
 	
 	private final String registryName;
 	private final Supplier<String> effectNameSupp;
@@ -41,7 +41,6 @@ public enum FeyPotions {
 	protected Potion getTypeInternal() {
 		if (type == null) {
 			this.type = new Potion(effectNameSupp.get(), effectsSupp.get());
-			type.setRegistryName(new ResourceLocation(NostrumFairies.MODID, registryName));
 		}
 		return this.type;
 	}
@@ -51,10 +50,12 @@ public enum FeyPotions {
 	}
 	
 	@SubscribeEvent
-	public static void register(RegistryEvent.Register<Potion> event) {
-		for (FeyPotions wrapper : FeyPotions.values()) {
-			event.getRegistry().register(wrapper.getTypeInternal());
-		}
+	public static void register(RegisterEvent event) {
+		event.register(ForgeRegistries.Keys.POTIONS, (helper) -> {
+			for (FeyPotions wrapper : FeyPotions.values()) {
+				helper.register(wrapper.registryName, wrapper.getTypeInternal());
+			}
+		});
 	}
 	
 	@SubscribeEvent
@@ -62,7 +63,7 @@ public enum FeyPotions {
 		event.enqueueWork(() -> {
 		// Mana regen potion
 	    	BrewingRecipeRegistry.addRecipe(new PotionIngredient(Potions.THICK),
-	    			Ingredient.of(FairyItems.feyTears),
+	    			Ingredient.of(FairyItems.feyTears.get()),
 	    			NostrumPotions.MakePotion(FeyPotions.FEY_VISIBILITY.getType()));
 	    	
 	    	BrewingRecipeRegistry.addRecipe(new PotionIngredient(FeyPotions.FEY_VISIBILITY.getType()),

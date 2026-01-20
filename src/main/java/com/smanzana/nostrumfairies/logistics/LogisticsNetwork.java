@@ -38,6 +38,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * One logical logistics network, with all nodes and the summed availability of each.
@@ -618,7 +619,7 @@ public class LogisticsNetwork implements LogisticsTaskLogger {
 			list.removeIf((stack) -> {
 				return stack == null || stack.getTemplate() == null;
 			});
-			Collections.sort(list, (stack1, stack2) -> {return stack1.getTemplate().getItem().getRegistryName().compareTo(stack2.getTemplate().getItem().getRegistryName());});
+			Collections.sort(list, (stack1, stack2) -> {return ForgeRegistries.ITEMS.getKey(stack1.getTemplate().getItem()).compareTo(ForgeRegistries.ITEMS.getKey(stack2.getTemplate().getItem()));});
 			CachedItemList itemList = makeItemListEntry(component, list);
 			addToCondensed(itemList.rawItems, itemList.netItems, itemList.grossItems);
 			cachedItemMap.put(component, itemList);

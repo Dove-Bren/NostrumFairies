@@ -25,7 +25,7 @@ public final class FeySoulIcon {
 		if (TEXTS == null) {
 			TEXTS = new EnumMap<>(SoulStoneType.class);
 			for (SoulStoneType slot : SoulStoneType.values()) {
-				TEXTS.put(slot, new ResourceLocation(NostrumFairies.MODID + ":textures/gui/container/slot_" + slot.suffix + ".png"));
+				TEXTS.put(slot, ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/container/slot_" + slot.suffix + ".png"));
 			}
 		}
 	}

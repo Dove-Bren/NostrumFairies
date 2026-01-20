@@ -17,9 +17,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.BaseComponent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +30,7 @@ public class FairyHolderInventory implements Container, IAutoContainerInventory 
 		OWNER;
 		
 		private List<Component> desc = null;
-		private BaseComponent transName = null;
+		private Component transName = null;
 		
 		private FairyCastTarget() {
 			
@@ -42,9 +40,9 @@ public class FairyHolderInventory implements Container, IAutoContainerInventory 
 			return name().toLowerCase();
 		}
 		
-		public BaseComponent getName() {
+		public Component getName() {
 			if (this.transName == null) {
-				this.transName = new TranslatableComponent("fairytarget." + getUnlocName() + ".name");
+				this.transName = Component.translatable("fairytarget." + getUnlocName() + ".name");
 			}
 			return transName;
 		}
@@ -53,7 +51,7 @@ public class FairyHolderInventory implements Container, IAutoContainerInventory 
 			if (this.desc == null) {
 				this.desc = TextUtils.GetTranslatedList("fairytarget." + getUnlocName() + ".desc", "" + ChatFormatting.DARK_GREEN + ChatFormatting.BOLD, ChatFormatting.RESET);
 				
-				desc.set(0, getName().withStyle(ChatFormatting.BLUE, ChatFormatting.BOLD));
+				desc.set(0, getName().copy().withStyle(ChatFormatting.BLUE, ChatFormatting.BOLD));
 			}
 			return desc;
 		}
@@ -64,7 +62,7 @@ public class FairyHolderInventory implements Container, IAutoContainerInventory 
 		RANGE;
 		
 		private List<Component> desc = null;
-		private BaseComponent transName = null;
+		private Component transName = null;
 		
 		private FairyPlacementTarget() {
 			
@@ -74,9 +72,9 @@ public class FairyHolderInventory implements Container, IAutoContainerInventory 
 			return name().toLowerCase();
 		}
 		
-		public BaseComponent getName() {
+		public Component getName() {
 			if (this.transName == null) {
-				this.transName = new TranslatableComponent("fairyplacement." + getUnlocName() + ".name");
+				this.transName = Component.translatable("fairyplacement." + getUnlocName() + ".name");
 			}
 			return transName;
 		}
@@ -84,7 +82,7 @@ public class FairyHolderInventory implements Container, IAutoContainerInventory 
 		public List<Component> getDescription() {
 			if (this.desc == null) {
 				this.desc = TextUtils.GetTranslatedList("fairyplacement." + getUnlocName() + ".desc", "" + ChatFormatting.DARK_GREEN + ChatFormatting.BOLD, ChatFormatting.RESET);
-				desc.add(0, getName().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+				desc.add(0, getName().copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
 			}
 			return desc;
 		}

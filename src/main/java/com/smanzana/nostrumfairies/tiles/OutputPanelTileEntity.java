@@ -34,7 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 
 public class OutputPanelTileEntity extends LogisticsTileEntity implements TickableBlockEntity, ILogisticsLogicProvider, ILogicListener, IAutoContainerInventory {
@@ -51,7 +51,7 @@ public class OutputPanelTileEntity extends LogisticsTileEntity implements Tickab
 	private final LogisticsLogicComponent logicComp;
 	
 	public OutputPanelTileEntity(BlockPos pos, BlockState state) {
-		super(FairyTileEntities.OutputPanelTileEntityType, pos, state);
+		super(FairyTileEntities.OutputPanelTileEntityType.get(), pos, state);
 		templates = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
 		logicComp = new LogisticsLogicComponent(false, this);
 	}
@@ -232,8 +232,8 @@ public class OutputPanelTileEntity extends LogisticsTileEntity implements Tickab
 		final BlockPos linkPos = worldPosition.relative(direction);
 		final BlockEntity te = level.getBlockEntity(linkPos);
 		if (te != null) {
-			if (te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, direction.getOpposite()).isPresent()) {
-				@Nullable IItemHandler handler = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, direction.getOpposite()).orElse(null);
+			if (te.getCapability(ForgeCapabilities.ITEM_HANDLER, direction.getOpposite()).isPresent()) {
+				@Nullable IItemHandler handler = te.getCapability(ForgeCapabilities.ITEM_HANDLER, direction.getOpposite()).orElse(null);
 				return handler;
 			}
 		}
@@ -369,7 +369,7 @@ public class OutputPanelTileEntity extends LogisticsTileEntity implements Tickab
 		if (level != null) {
 			BlockState state = level.getBlockState(worldPosition);
 			try {
-				return FairyBlocks.outputPanel.getFacing(state);
+				return FairyBlocks.outputPanel.get().getFacing(state);
 			} catch (Exception e) {
 				;
 			}

@@ -46,7 +46,7 @@ public class FairiesModelLayers {
 	}
 	
 	private static final ModelLayerLocation make(String name, String layer) {
-		return new ModelLayerLocation(new ResourceLocation(NostrumFairies.MODID, name), layer);
+		return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, name), layer);
 	}
 	
 	@SubscribeEvent

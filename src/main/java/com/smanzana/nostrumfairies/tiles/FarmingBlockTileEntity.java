@@ -51,7 +51,7 @@ public class FarmingBlockTileEntity extends LogisticsTileEntity implements Ticka
 	}
 	
 	public FarmingBlockTileEntity(BlockPos pos, BlockState state, double blockRadius) {
-		super(FairyTileEntities.FarmingBlockTileEntityType, pos, state);
+		super(FairyTileEntities.FarmingBlockTileEntityType.get(), pos, state);
 		taskMap = new HashMap<>();
 		seenStates = new HashMap<>();
 		this.radius = blockRadius;
@@ -282,7 +282,7 @@ public class FarmingBlockTileEntity extends LogisticsTileEntity implements Ticka
 		}
 	}
 	
-	private static final ResourceLocation SIGN_ICON = new ResourceLocation(NostrumFairies.MODID, "textures/block/logistics_farming_block_icon.png");
+	private static final ResourceLocation SIGN_ICON = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/block/logistics_farming_block_icon.png");
 
 	@Override
 	public ResourceLocation getSignIcon(IFeySign sign) {

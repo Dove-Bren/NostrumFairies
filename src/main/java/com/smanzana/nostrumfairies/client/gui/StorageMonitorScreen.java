@@ -21,13 +21,13 @@ import com.smanzana.nostrummagica.util.RenderFuncs;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class StorageMonitorScreen extends Screen {
 	
-	private static final ResourceLocation TEXT = new ResourceLocation(NostrumFairies.MODID + ":textures/gui/screen/storage_viewer.png");
+	private static final ResourceLocation TEXT = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/gui/screen/storage_viewer.png");
 	private static final int GUI_TEXT_WIDTH = 183;
 	private static final int GUI_TEXT_HEIGHT = 162;
 	private static final int GUI_TEXT_SLIDER_HOFFSET = 183;
@@ -60,7 +60,7 @@ public class StorageMonitorScreen extends Screen {
 	private boolean scrollClicked;
 	
 	public StorageMonitorScreen(StorageMonitorTileEntity monitor) {
-		super(new TextComponent("Storage Monitor"));
+		super(Component.literal("Storage Monitor"));
 		this.monitor = monitor;
 	}
 	
@@ -104,8 +104,8 @@ public class StorageMonitorScreen extends Screen {
 		final float value = (mouseOver ? .8f : 1f);
 		RenderFuncs.blit(matrixStackIn, x, y, GUI_TEXT_MENUITEM_HOFFSET, GUI_TEXT_MENUITEM_VOFFSET, GUI_TEXT_MENUITEM_WIDTH, GUI_TEXT_MENUITEM_HEIGHT, value, value, value, 1f);
 		if (!request.isEmpty()) {
-			Minecraft.getInstance().getItemRenderer().renderGuiItem(request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET);
-			Minecraft.getInstance().getItemRenderer().renderGuiItemDecorations(this.font, request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET, request.getCount() + "");
+			Minecraft.getInstance().getItemRenderer().renderGuiItem(matrixStackIn, request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET);
+			Minecraft.getInstance().getItemRenderer().renderGuiItemDecorations(matrixStackIn, this.font, request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET, request.getCount() + "");
 		}
 		
 		if (mouseOver) {
@@ -138,7 +138,7 @@ public class StorageMonitorScreen extends Screen {
 			}
 			final int width = this.font.width(count);
 			final int height = this.font.lineHeight;
-			Minecraft.getInstance().getItemRenderer().renderGuiItem(stack.getTemplate(), x + 1, y + 1);
+			Minecraft.getInstance().getItemRenderer().renderGuiItem(matrixStackIn, stack.getTemplate(), x + 1, y + 1);
 			
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(0, 0, 200);

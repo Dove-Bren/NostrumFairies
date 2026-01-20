@@ -21,10 +21,10 @@ public class LayerDwarfBeard<T extends EntityDwarf, M extends ModelDwarf<T>> ext
 		LONG,
 	}
 
-	private static final ResourceLocation TEXT_BEARD_1 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/dwarf_beard_1.png");
-	private static final ResourceLocation TEXT_BEARD_2 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/dwarf_beard_2.png");
-	private static final ResourceLocation TEXT_BEARD_3 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/dwarf_beard_3.png");
-	private static final ResourceLocation TEXT_BEARD_4 = new ResourceLocation(NostrumFairies.MODID, "textures/entity/dwarf_beard_4.png");
+	private static final ResourceLocation TEXT_BEARD_1 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/dwarf_beard_1.png");
+	private static final ResourceLocation TEXT_BEARD_2 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/dwarf_beard_2.png");
+	private static final ResourceLocation TEXT_BEARD_3 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/dwarf_beard_3.png");
+	private static final ResourceLocation TEXT_BEARD_4 = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/entity/dwarf_beard_4.png");
 	
 	private ModelDwarfBeard<T> modelFull;
 	private ModelDwarfBeard<T> modelLong;

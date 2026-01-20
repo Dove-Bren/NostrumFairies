@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#nostrummagica:entity/willo",
+  "spawners": {
+    "type": "nostrummagica:entity_willo",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 10
+  }
+}

@@ -34,7 +34,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.world.ExplosionEvent;
+import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class BuildingBlockTileEntity extends LogisticsTileEntity implements TickableBlockEntity,  ILogisticsTaskListener, IFeySign {
@@ -52,7 +52,7 @@ public class BuildingBlockTileEntity extends LogisticsTileEntity implements Tick
 	}
 	
 	public BuildingBlockTileEntity(double blockRadius, BlockPos pos, BlockState state) {
-		super(FairyTileEntities.BuildingBlockTileEntityType, pos, state);
+		super(FairyTileEntities.BuildingBlockTileEntityType.get(), pos, state);
 		taskMap = new HashMap<>();
 		this.radius = blockRadius;
 		
@@ -225,7 +225,7 @@ public class BuildingBlockTileEntity extends LogisticsTileEntity implements Tick
 	
 	@SubscribeEvent
 	public void onExplosion(ExplosionEvent.Detonate event) {
-		if (event.isCanceled() || !event.getWorld().equals(level)) {
+		if (event.isCanceled() || !event.getLevel().equals(level)) {
 			return;
 		}
 		
@@ -302,7 +302,7 @@ public class BuildingBlockTileEntity extends LogisticsTileEntity implements Tick
 		return inv;
 	}
 	
-	private static final ResourceLocation SIGN_ICON = new ResourceLocation(NostrumFairies.MODID, "textures/block/logistics_building_block_icon.png");
+	private static final ResourceLocation SIGN_ICON = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/block/logistics_building_block_icon.png");
 
 	@Override
 	public ResourceLocation getSignIcon(IFeySign sign) {

@@ -60,7 +60,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
@@ -509,7 +509,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 	}
 	
 	@SubscribeEvent
-	public void onEntityTick(LivingUpdateEvent event) {
+	public void onEntityTick(LivingTickEvent event) {
 		if (event.getEntity() == this.owner && !owner.level.isClientSide) {
 			this.tick();
 		}

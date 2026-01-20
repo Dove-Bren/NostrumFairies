@@ -43,7 +43,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class MiningBlockTileEntity extends LogisticsTileEntity implements TickableBlockEntity, ILogisticsTaskListener, IFeySign {
@@ -75,7 +75,7 @@ public class MiningBlockTileEntity extends LogisticsTileEntity implements Tickab
 		}
 		
 		public MiningBlockTileEntity(BlockPos pos, BlockState state, int blockRadius) {
-			super(FairyTileEntities.MiningBlockTileEntityType, pos, state);
+			super(FairyTileEntities.MiningBlockTileEntityType.get(), pos, state);
 			this.radius = blockRadius;
 			taskMap = new HashMap<>();
 			oreLocations = new HashSet<>();
@@ -980,7 +980,7 @@ public class MiningBlockTileEntity extends LogisticsTileEntity implements Tickab
 				return;
 			}
 			
-			if (e.getWorld() == this.level) {
+			if (e.getLevel() == this.level) {
 				removeTask(e.getPos());
 			}
 		}
@@ -1197,7 +1197,7 @@ public class MiningBlockTileEntity extends LogisticsTileEntity implements Tickab
 			return false;
 		}
 		
-		private static final ResourceLocation SIGN_ICON = new ResourceLocation(NostrumFairies.MODID, "textures/block/logistics_mining_block_icon.png");
+		private static final ResourceLocation SIGN_ICON = ResourceLocation.fromNamespaceAndPath(NostrumFairies.MODID, "textures/block/logistics_mining_block_icon.png");
 
 		@Override
 		public ResourceLocation getSignIcon(IFeySign sign) {
