@@ -2,8 +2,6 @@ package com.smanzana.nostrumfairies.client.gui.container;
 
 import javax.annotation.Nonnull;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.FairyContainers;
 import com.smanzana.nostrumfairies.items.FairyItems;
@@ -15,6 +13,7 @@ import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.Inventories;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -208,7 +207,7 @@ public class TemplateWandGui {
 								setCarried(ItemStack.EMPTY);
 							}
 						} else if (slot7.mayPlace(itemstack12)) {
-							if (itemstack9.getItem() == itemstack12.getItem() && ItemStack.tagMatches(itemstack9, itemstack12)) {
+							if (itemstack9.getItem() == itemstack12.getItem() && ItemStack.matches(itemstack9, itemstack12)) {
 								int j2 = dragType == 0 ? itemstack12.getCount() : 1;
 
 								if (j2 > slot7.getMaxStackSize(itemstack12) - itemstack9.getCount()) {
@@ -230,7 +229,7 @@ public class TemplateWandGui {
 								slot7.set(itemstack12);
 								setCarried(itemstack9);
 							}
-						} else if (itemstack9.getItem() == itemstack12.getItem() && itemstack12.getMaxStackSize() > 1 && ItemStack.tagMatches(itemstack9, itemstack12)) {
+						} else if (itemstack9.getItem() == itemstack12.getItem() && itemstack12.getMaxStackSize() > 1 && ItemStack.matches(itemstack9, itemstack12)) {
 							int i2 = itemstack9.getCount();
 
 							if (i2 > 0 && i2 + itemstack12.getCount() <= itemstack12.getMaxStackSize()) {
@@ -259,7 +258,7 @@ public class TemplateWandGui {
 		public static boolean canAddItemToSlot(Slot slotIn, ItemStack stack, boolean stackSizeMatters) {
 			boolean flag = slotIn == null || !slotIn.hasItem();
 
-			if (slotIn != null && slotIn.hasItem() && !stack.isEmpty() && stack.sameItem(slotIn.getItem()) && ItemStack.tagMatches(slotIn.getItem(), stack)){
+			if (slotIn != null && slotIn.hasItem() && !stack.isEmpty() && ItemStack.isSameItem(stack, slotIn.getItem()) && ItemStack.matches(slotIn.getItem(), stack)){
 				flag |= slotIn.getItem().getCount() + (stackSizeMatters ? 0 : stack.getCount()) <= slotIn.getMaxStackSize();
 			}
 
@@ -281,18 +280,16 @@ public class TemplateWandGui {
 		}
 		
 		@Override
-		protected void renderBg(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			
 			int horizontalMargin = (width - imageWidth) / 2;
 			int verticalMargin = (height - imageHeight) / 2;
 			
-			RenderSystem.setShaderTexture(0, TEXT);
-			
-			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, horizontalMargin, verticalMargin, 0,0, GUI_WIDTH, GUI_HEIGHT, 256, 256);
+			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(graphics, TEXT, horizontalMargin, verticalMargin, 0,0, GUI_WIDTH, GUI_HEIGHT, 256, 256);
 		}
 		
 		@Override
-		protected void renderLabels(PoseStack matrixStack, int x, int y) {
+		protected void renderLabels(GuiGraphics graphics, int x, int y) {
 			; // don't render labels
 		}
 		

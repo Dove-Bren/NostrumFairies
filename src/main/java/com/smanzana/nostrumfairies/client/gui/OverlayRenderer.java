@@ -7,7 +7,7 @@ import com.smanzana.nostrumfairies.items.TemplateWand;
 import com.smanzana.nostrumfairies.items.TemplateWand.WandMode;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiComponent;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,7 +18,7 @@ import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-public class OverlayRenderer extends GuiComponent {
+public class OverlayRenderer {
 	
 	public OverlayRenderer() {
 		MinecraftForge.EVENT_BUS.register(this);
@@ -57,7 +57,7 @@ public class OverlayRenderer extends GuiComponent {
 		StaticTESRRenderer.instance.render(matrixStackIn, event.getProjectionMatrix(), mc, player, event.getPartialTick());
 	}
 	
-	private void renderTemplateNameOverlay(ForgeGui gui, PoseStack matrixStackIn, float partialTicks, int width, int height) {
+	private void renderTemplateNameOverlay(ForgeGui gui, GuiGraphics graphics, float partialTicks, int width, int height) {
 		final Minecraft mc = Minecraft.getInstance();
 		LocalPlayer player = mc.player;
 		
@@ -81,18 +81,18 @@ public class OverlayRenderer extends GuiComponent {
 			
 			if (name != null) {
 				
-				matrixStackIn.pushPose();
-				matrixStackIn.translate(
+				graphics.pose().pushPose();
+				graphics.pose().translate(
 						((double) width / 2),
 						((double) height / 2) + 10,
 						0);
-				renderCurrentIndex(matrixStackIn, name);
-				matrixStackIn.popPose();
+				renderCurrentIndex(graphics, name);
+				graphics.pose().popPose();
 			}
 		}
 	}
 	
-	private void renderCurrentIndex(PoseStack matrixStackIn, String name) {
+	private void renderCurrentIndex(GuiGraphics graphics, String name) {
 		if (name == null) {
 			return;
 		}
@@ -100,11 +100,11 @@ public class OverlayRenderer extends GuiComponent {
 		Minecraft mc = Minecraft.getInstance();
 		
 		GlStateManager._disableBlend();
-		matrixStackIn.pushPose();
+		graphics.pose().pushPose();
 		
-		drawCenteredString(matrixStackIn, mc.font, name, 0, 0, 0xFFFFFFFF);
+		graphics.drawCenteredString(mc.font, name, 0, 0, 0xFFFFFFFF);
 		
-		matrixStackIn.popPose();
+		graphics.pose().popPose();
 		GlStateManager._enableBlend();
 	}
 }

@@ -15,6 +15,7 @@ import com.smanzana.nostrummagica.tile.TickableBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -29,7 +30,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -39,8 +39,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
@@ -79,7 +79,9 @@ public class FeyHomeBlock extends FeyContainerBlock {
 	private final ResidentType type;
 	
 	public FeyHomeBlock(ResidentType type) {
-		super(Block.Properties.of(Material.WOOD)
+		super(Block.Properties.of()
+				.mapColor(MapColor.WOOD)
+				.ignitedByLava()
 				.strength(4f, 100.0f)
 				.sound(SoundType.WOOD)
 				);
@@ -108,7 +110,7 @@ public class FeyHomeBlock extends FeyContainerBlock {
 	
 	@SuppressWarnings("deprecation")
 	@Override
-	public List<ItemStack> getDrops(BlockState state, LootContext.Builder builder) {
+	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
 		// non-center states don't do drops!
 		if (!isCenter(state)) {
 			return new ArrayList<>();
@@ -196,9 +198,8 @@ public class FeyHomeBlock extends FeyContainerBlock {
 			}
 			
 			BlockState state = worldIn.getBlockState(cursor);
-			Block block = state.getBlock();
-			if (!state.getMaterial().isReplaceable()
-					&& !(block instanceof LeavesBlock)) {
+			if (!state.canBeReplaced()
+					&& !state.is(BlockTags.LEAVES)) {
 				return false;
 			}
 			

@@ -25,7 +25,7 @@ public class StorageMonitorRequestMessage {
 	public static void handle(StorageMonitorRequestMessage message, Supplier<NetworkEvent.Context> ctx) {
 		ctx.get().enqueueWork(() -> {
 			try {
-				final Level world = ctx.get().getSender().level;
+				final Level world = ctx.get().getSender().level();
 				final BlockEntity te = world.getBlockEntity(message.pos);
 				if (te != null && te instanceof StorageMonitorTileEntity) {
 					StorageMonitorTileEntity monitor = (StorageMonitorTileEntity) te;

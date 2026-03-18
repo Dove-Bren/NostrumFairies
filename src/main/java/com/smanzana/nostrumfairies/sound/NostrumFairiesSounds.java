@@ -59,11 +59,11 @@ public enum NostrumFairiesSounds {
 	}
 	
 	public void play(Entity at) {
-		play(null, at.level, at.position());
+		play(null, at.level(), at.position());
 	}
 	
 	public void play(Player at) {
-		play(at, at.level, at.position());
+		play(at, at.level(), at.position());
 	}
 	
 	public void play(Player player, Level world, Vec3 at) {

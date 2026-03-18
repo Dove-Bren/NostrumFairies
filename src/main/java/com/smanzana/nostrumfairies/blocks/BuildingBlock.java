@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -48,7 +48,9 @@ public class BuildingBlock extends FeyContainerBlock {
 	private static final VoxelShape AABB_EW = Block.box(8 - BB_MINOR, 0, 8 - BB_MAJOR, 8 + BB_MINOR, 16 * .685, 8 + BB_MAJOR);
 	
 	public BuildingBlock() {
-		super(Block.Properties.of(Material.WOOD)
+		super(Block.Properties.of()
+				.mapColor(MapColor.WOOD)
+				.ignitedByLava()
 				.strength(3f, 1f)
 				.sound(SoundType.WOOD)
 				.noCollission()

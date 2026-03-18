@@ -58,7 +58,7 @@ public class TemplateBlueprint implements IBlueprintBlockPlacer, IBlueprint {
 	public synchronized boolean spawnBlock(BlueprintSpawnContext context, BlockPos pos, Direction direction, BlueprintBlock block) {
 		// Templating doesn't mess with clearing blocks
 		BlockState existingState = context.world.getBlockState(pos);
-		if (existingState != null && !existingState.getMaterial().isReplaceable() && !context.world.isEmptyBlock(pos)) {
+		if (existingState != null && !existingState.canBeReplaced() && !context.world.isEmptyBlock(pos)) {
 			return true; // Skip!
 		}
 		

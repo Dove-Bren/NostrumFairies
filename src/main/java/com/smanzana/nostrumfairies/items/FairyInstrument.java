@@ -138,7 +138,7 @@ public class FairyInstrument extends Item implements ILoreTagged {
 				// toggle enable
 				attr.setEnabled(!attr.isEnabled());
 				NostrumFairies.proxy.pushCapabilityRefresh(playerIn);
-				NostrumFairiesSounds.BELL.play(playerIn.level, playerIn.getX(), playerIn.getY(), playerIn.getZ());
+				NostrumFairiesSounds.BELL.play(playerIn.level(), playerIn.getX(), playerIn.getY(), playerIn.getZ());
 				return InteractionResultHolder.pass(stack);
 			}
 				

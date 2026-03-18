@@ -17,11 +17,12 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.common.Tags;
 
 public class MagicLight extends Block {
 	
@@ -50,7 +51,8 @@ public class MagicLight extends Block {
 	private final Brightness brightness;
 	
 	public MagicLight(Brightness brightness) {
-		super(Block.Properties.of(Material.METAL)
+		super(Block.Properties.of()
+				.mapColor(MapColor.METAL)
 				.strength(0f, 100f)
 				.randomTicks()
 				.lightLevel((s) -> brightness.lightLevel)
@@ -68,7 +70,7 @@ public class MagicLight extends Block {
 	@Override
 	public boolean canSurvive(BlockState stateIn, LevelReader worldIn, BlockPos pos) {
 		if (!Block.canSupportCenter(worldIn, pos.above(), Direction.DOWN)
-				|| worldIn.getBlockState(pos.above()).getMaterial() != Material.STONE) {
+				|| !worldIn.getBlockState(pos.above()).is(Tags.Blocks.STONE)) {
 			return false;
 		}
 		

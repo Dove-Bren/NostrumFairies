@@ -111,7 +111,7 @@ public class EntityElfArcher extends EntityElf {
 				// Otherwise, find a logistics component connected to the current one and go to it.
 				if (patrolTarget != null) {
 					// Make sure there's still a component there
-					ILogisticsComponent comp = network.getComponentAt(level, patrolTarget);
+					ILogisticsComponent comp = network.getComponentAt(level(), patrolTarget);
 					if (comp == null) {
 						patrolTarget = null;
 					} else {
@@ -135,7 +135,7 @@ public class EntityElfArcher extends EntityElf {
 				// If we come out the above loop with no target, we  either haven't been to a node or
 				// the node is gone now. So act like we need to get back to the network.
 				if (patrolTarget == null) {
-					ILogisticsComponent comp = network.getLogisticsFor(level, this.blockPosition());
+					ILogisticsComponent comp = network.getLogisticsFor(level(), this.blockPosition());
 					if (comp != null) {
 						patrolTarget = comp.getPosition();
 					}
@@ -240,7 +240,7 @@ public class EntityElfArcher extends EntityElf {
 	protected void onCombatTick() {
 		setPose(ArmPoseElf.ATTACKING);
 		
-		if (!level.isClientSide) {
+		if (!level().isClientSide()) {
 			if (this.shouldUseBow()) {
 				setBattleStance(BattleStanceElfArcher.RANGED);
 			} else {
@@ -269,7 +269,7 @@ public class EntityElfArcher extends EntityElf {
 			
 			double x = getX() - xdiff;
 			double z = getZ() + zdiff;
-			level.addParticle(ParticleTypes.DRAGON_BREATH, x, getY() + 1.25, z, 0, .015, 0);
+			level().addParticle(ParticleTypes.DRAGON_BREATH, x, getY() + 1.25, z, 0, .015, 0);
 		}
 	}
 	
@@ -280,7 +280,7 @@ public class EntityElfArcher extends EntityElf {
 	});
 	
 	protected void shootArrowAt(LivingEntity target, float distanceFactor) {
-		EntityArrowEx entitytippedarrow = new EntityArrowEx(this.level, this);
+		EntityArrowEx entitytippedarrow = new EntityArrowEx(this.level(), this);
 		entitytippedarrow.setFilter(ELF_ARCHER_ARROW_FILTER);
 		double d0 = target.getX() - this.getX();
 		double d1 = target.getBoundingBox().minY + (double)(target.getBbHeight() / 3.0F) - entitytippedarrow.getY();
@@ -321,7 +321,7 @@ public class EntityElfArcher extends EntityElf {
 		}
 
 		//this.playSound(SoundEvents.ENTITY_SKELETON_SHOOT, 1.0F, 1.0F / (this.getRNG().nextFloat() * 0.4F + 0.8F));
-		this.level.addFreshEntity(entitytippedarrow);
+		this.level().addFreshEntity(entitytippedarrow);
 	}
 	
 	protected void slashAt(LivingEntity target, float distanceFactor) {

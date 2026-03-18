@@ -142,7 +142,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	 * @return true when the status change went thr ough
 	 */
 	protected boolean changeStatus(FairyGeneralStatus status) {
-		if (level.isClientSide) {
+		if (level().isClientSide()) {
 			return true;
 		}
 		
@@ -203,17 +203,17 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	}
 	
 	protected @Nullable HomeBlockTileEntity getHomeEnt(BlockPos pos) {
-		if (!NostrumMagica.isBlockLoaded(level, pos)) {
+		if (!NostrumMagica.isBlockLoaded(level(), pos)) {
 			return null;
 		}
 		
-		BlockState state = level.getBlockState(pos);
+		BlockState state = level().getBlockState(pos);
 		if (state == null || !(state.getBlock() instanceof FeyHomeBlock)) {
 			return null;
 		}
 		
-		BlockPos center = ((FeyHomeBlock) state.getBlock()).getMasterPos(level, pos, state);
-		BlockEntity te = level.getBlockEntity(center);
+		BlockPos center = ((FeyHomeBlock) state.getBlock()).getMasterPos(level(), pos, state);
+		BlockEntity te = level().getBlockEntity(center);
 		if (te == null || !(te instanceof HomeBlockTileEntity)) {
 			return null;
 		}
@@ -376,7 +376,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	protected abstract boolean shouldPerformTask(ILogisticsTask task);
 	
 	protected boolean canWorkTimeCheck() {
-		return level.isDay();
+		return level().isDay();
 	}
 	
 	/**
@@ -509,8 +509,8 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 			this.swinging = true;
 			this.swingingArm = hand;
 
-			if (this.level instanceof ServerLevel) {
-				((ServerLevel)this.level).getChunkSource().broadcast(this, new ClientboundAnimatePacket(this, hand == InteractionHand.MAIN_HAND ? 0 : 3));
+			if (this.level() instanceof ServerLevel) {
+				((ServerLevel)this.level()).getChunkSource().broadcast(this, new ClientboundAnimatePacket(this, hand == InteractionHand.MAIN_HAND ? 0 : 3));
 			}
 		}
 	}
@@ -546,14 +546,14 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 		
 		this.updateSwingTime();
 		
-		if (level.isClientSide) {
+		if (level().isClientSide()) {
 			// Do some client-side tracking
 			if (this.getStatus() == FairyGeneralStatus.IDLE) {
 				idleTicks++;
 				if (this.getIdleSound() != null) {
-					if (level.isClientSide) {
+					if (level().isClientSide()) {
 						if (idleChatTicks == 0) {
-							getIdleSound().play(NostrumFairies.proxy.getPlayer(), level, getX(), getY(), getZ());
+							getIdleSound().play(NostrumFairies.proxy.getPlayer(), level(), getX(), getY(), getZ());
 							idleChatTicks = -1;
 						}
 						
@@ -571,7 +571,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 			onCientTick();
 		}
 		
-		if (level.isClientSide || !this.isAlive()) {
+		if (level().isClientSide() || !this.isAlive()) {
 			return;
 		}
 		
@@ -690,18 +690,18 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 				for (int z = -radius; z <= radius; z++)
 				for (int y = -radius; y <= radius; y++) {
 					cursor.set(getX() + x, getY() + y, getZ() + z);
-					if (!NostrumMagica.isBlockLoaded(level, cursor)) {
+					if (!NostrumMagica.isBlockLoaded(level(), cursor)) {
 						continue;
 					}
 					
-					BlockState state = level.getBlockState(cursor);
+					BlockState state = level().getBlockState(cursor);
 					if (state.getBlock() instanceof FeyHomeBlock) {
 						FeyHomeBlock block = (FeyHomeBlock) state.getBlock();
 						if (!block.isCenter(state)) {
 							continue;
 						}
 						
-						BlockEntity te = level.getBlockEntity(cursor);
+						BlockEntity te = level().getBlockEntity(cursor);
 						if (te == null || !(te instanceof HomeBlockTileEntity)) {
 							continue;
 						}
@@ -736,7 +736,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 				
 				Level world = ILogisticsTask.GetSourceWorld(task);
 				BlockPos pos = ILogisticsTask.GetSourcePosition(task);
-				if (!DimensionUtils.SameDimension(world, this.level)) {
+				if (!DimensionUtils.SameDimension(world, this.level())) {
 					return false;
 				}
 				
@@ -865,7 +865,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	}
 	
 	protected void verifyHome() {
-		if (this.getHome() != null && !NostrumMagica.isBlockLoaded(level, this.getHome())) {
+		if (this.getHome() != null && !NostrumMagica.isBlockLoaded(level(), this.getHome())) {
 			// Can't actually verify, so just pretend it's fine.
 			return;
 		}
@@ -1028,7 +1028,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 
 					if (this.random.nextFloat() < f1) {
 						entityplayer.getCooldowns().addCooldown(Items.SHIELD, 100);
-						this.level.broadcastEntityEvent(entityplayer, (byte)30);
+						this.level().broadcastEntityEvent(entityplayer, (byte)30);
 					}
 				}
 			}
@@ -1084,53 +1084,53 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	}
 	
 	protected @Nullable BlockPos findEmptySpot(BlockPos targetPos, boolean allOrNothing) {
-		if (!level.isEmptyBlock(targetPos)) {
+		if (!level().isEmptyBlock(targetPos)) {
 			do {
-				if (level.isEmptyBlock(targetPos.north())) {
-					final boolean belowIsAir = level.isEmptyBlock(targetPos.north().below());
-					if (!belowIsAir && Block.canSupportCenter(level, targetPos.north().below(), Direction.UP)) {
+				if (level().isEmptyBlock(targetPos.north())) {
+					final boolean belowIsAir = level().isEmptyBlock(targetPos.north().below());
+					if (!belowIsAir && Block.canSupportCenter(level(), targetPos.north().below(), Direction.UP)) {
 						targetPos = targetPos.north();
 						break;
-					} else if (belowIsAir && isSolid(level, targetPos.north().below().below(), Direction.UP)) {
+					} else if (belowIsAir && isSolid(level(), targetPos.north().below().below(), Direction.UP)) {
 						targetPos = targetPos.north().below();
 						break;
 					}
 				}
-				if (level.isEmptyBlock(targetPos.south())) {
-					final boolean belowIsAir = level.isEmptyBlock(targetPos.south().below());
-					if (!belowIsAir && isSolid(level, targetPos.south().below(), Direction.UP)) {
+				if (level().isEmptyBlock(targetPos.south())) {
+					final boolean belowIsAir = level().isEmptyBlock(targetPos.south().below());
+					if (!belowIsAir && isSolid(level(), targetPos.south().below(), Direction.UP)) {
 						targetPos = targetPos.south();
 						break;
-					} else if (belowIsAir && isSolid(level, targetPos.south().below().below(), Direction.UP)) {
+					} else if (belowIsAir && isSolid(level(), targetPos.south().below().below(), Direction.UP)) {
 						targetPos = targetPos.south().below();
 						break;
 					}
 				}
-				if (level.isEmptyBlock(targetPos.east())) {
-					final boolean belowIsAir = level.isEmptyBlock(targetPos.east().below());
-					if (!belowIsAir && isSolid(level, targetPos.east().below(), Direction.UP)) {
+				if (level().isEmptyBlock(targetPos.east())) {
+					final boolean belowIsAir = level().isEmptyBlock(targetPos.east().below());
+					if (!belowIsAir && isSolid(level(), targetPos.east().below(), Direction.UP)) {
 						targetPos = targetPos.east();
 						break;
-					} else if (belowIsAir && isSolid(level, targetPos.east().below().below(), Direction.UP)) {
+					} else if (belowIsAir && isSolid(level(), targetPos.east().below().below(), Direction.UP)) {
 						targetPos = targetPos.east().below();
 						break;
 					}
 				}
-				if (level.isEmptyBlock(targetPos.west())) {
-					final boolean belowIsAir = level.isEmptyBlock(targetPos.west().below());
-					if (!belowIsAir && isSolid(level, targetPos.west().below(), Direction.UP)) {
+				if (level().isEmptyBlock(targetPos.west())) {
+					final boolean belowIsAir = level().isEmptyBlock(targetPos.west().below());
+					if (!belowIsAir && isSolid(level(), targetPos.west().below(), Direction.UP)) {
 						targetPos = targetPos.west();
 						break;
-					} else if (belowIsAir && isSolid(level, targetPos.west().below().below(), Direction.UP)) {
+					} else if (belowIsAir && isSolid(level(), targetPos.west().below().below(), Direction.UP)) {
 						targetPos = targetPos.west().below();
 						break;
 					}
 				}
-				if (level.isEmptyBlock(targetPos.above()) && isSolid(level, targetPos, Direction.UP)) {
+				if (level().isEmptyBlock(targetPos.above()) && isSolid(level(), targetPos, Direction.UP)) {
 					targetPos = targetPos.above();
 					break;
 				}
-				if (level.isEmptyBlock(targetPos.below()) && isSolid(level, targetPos.below().below(), Direction.UP)) {
+				if (level().isEmptyBlock(targetPos.below()) && isSolid(level(), targetPos.below().below(), Direction.UP)) {
 					targetPos = targetPos.below();
 					break;
 				}
@@ -1138,7 +1138,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 		}
 		
 		if (allOrNothing) {
-			if (!level.isEmptyBlock(targetPos)) {
+			if (!level().isEmptyBlock(targetPos)) {
 				targetPos = null;
 			}
 		}
@@ -1148,7 +1148,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	
 	@Override
 	protected void dropCustomDeathLoot(DamageSource source, int lootingModifier, boolean wasRecentlyHit) {
-		if (isCursed() && !level.isClientSide) {
+		if (isCursed() && !level().isClientSide) {
 			this.spawnAtLocation(new ItemStack(FairyItems.feyTears.get(), 1 + lootingModifier), 0);
 			
 			if (wasRecentlyHit && random.nextInt(5) < (1 + lootingModifier)) {
@@ -1275,7 +1275,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 					center.getZ() + (Math.sin(angle) * dist)));
 			
 			if (!fey.isNoGravity()) {
-				while (targ.getY() > 0 && fey.level.isEmptyBlock(targ)) {
+				while (targ.getY() > 0 && fey.level().isEmptyBlock(targ)) {
 					targ = targ.below();
 				}
 				if (targ.getY() < 256) {
@@ -1292,7 +1292,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 					airBlock = airBlock.above();
 				}
 				
-				if (!fey.level.isEmptyBlock(airBlock)) {
+				if (!fey.level().isEmptyBlock(airBlock)) {
 					targ = null;
 					break;
 				}
@@ -1322,7 +1322,7 @@ public abstract class EntityFeyBase extends AbstractGolem implements IFeyWorker,
 	}
 	
 	protected static boolean FeyFollowNearby(EntityFeyBase fey, Predicate<? super Entity> filter, boolean lazy, double maxSightDist, double minFollowDist, double maxFollowDist) {
-		List<Entity> ents = fey.level.getEntities(fey,
+		List<Entity> ents = fey.level().getEntities(fey,
 				new AABB(fey.getX() - maxSightDist, fey.getY() - maxSightDist, fey.getZ() - maxSightDist, fey.getX() + maxSightDist, fey.getY() + maxSightDist, fey.getZ() + maxSightDist),
 				filter);
 		

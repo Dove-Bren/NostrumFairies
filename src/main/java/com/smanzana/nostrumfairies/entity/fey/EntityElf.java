@@ -152,7 +152,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 		if (task instanceof LogisticsTaskChopTree) {
 			LogisticsTaskChopTree chop = (LogisticsTaskChopTree) task;
 			
-			if (chop.getWorld() != this.level) {
+			if (chop.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -231,7 +231,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
-					while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+					while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 						targ = targ.below();
 					}
 					if (targ.getY() < 256) {
@@ -247,7 +247,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 							airBlock = airBlock.above();
 						}
 						
-						if (!level.isEmptyBlock(airBlock)) {
+						if (!level().isEmptyBlock(airBlock)) {
 							targ = null;
 							break;
 						}
@@ -286,13 +286,13 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 				if (this.swinging) {
 					// On the client, spawn some particles if we're using our wand
 					if (tickCount % 5 == 0 && getElfPose() == ArmPoseElf.WORKING) {
-						level.addParticle(ParticleTypes.DRAGON_BREATH,
+						level().addParticle(ParticleTypes.DRAGON_BREATH,
 								getX(), getY(), getZ(),
 								0, 0.3, 0
 								);
 					}
 					if (taskTickCount % 15 == 0 && getElfPose() == ArmPoseElf.WORKING && random.nextBoolean()) {
-						level.playSound(null, getX(), getY(), getZ(), SoundEvents.WOOD_HIT, SoundSource.NEUTRAL, 1f, 1.6f);
+						level().playSound(null, getX(), getY(), getZ(), SoundEvents.WOOD_HIT, SoundSource.NEUTRAL, 1f, 1.6f);
 					}
 				} else {
 					task.markSubtaskComplete();
@@ -320,7 +320,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
-							while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+							while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 								targ = targ.below();
 							}
 							if (targ.getY() < 256) {
@@ -336,7 +336,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 									airBlock = airBlock.above();
 								}
 								
-								if (!level.isEmptyBlock(airBlock)) {
+								if (!level().isEmptyBlock(airBlock)) {
 									targ = null;
 									break;
 								}
@@ -508,7 +508,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 			
 			double x = getX() - xdiff;
 			double z = getZ() + zdiff;
-			level.addParticle(ParticleTypes.DRAGON_BREATH, x, getY() + 1.25, z, 0, .015, 0);
+			level().addParticle(ParticleTypes.DRAGON_BREATH, x, getY() + 1.25, z, 0, .015, 0);
 		}
 	}
 
@@ -571,7 +571,7 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 
 	@Override
 	public EntityFeyBase switchToSpecialization(FeyStoneMaterial material) {
-		if (level.isClientSide) {
+		if (level().isClientSide()) {
 			return this;
 		}
 		
@@ -579,12 +579,12 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 		if (material != this.getCurrentSpecialization()) {
 			if (material == FeyStoneMaterial.GARNET) {
 				// Crafting
-				replacement = new EntityElfCrafter(FairyEntities.ElfCrafter.get(), level);
+				replacement = new EntityElfCrafter(FairyEntities.ElfCrafter.get(), level());
 			} else if (material == FeyStoneMaterial.AQUAMARINE) {
 				// Archery
-				replacement = new EntityElfArcher(FairyEntities.ElfArcher.get(), level);
+				replacement = new EntityElfArcher(FairyEntities.ElfArcher.get(), level());
 			} else {
-				replacement = new EntityElf(FairyEntities.Elf.get(), level);
+				replacement = new EntityElf(FairyEntities.Elf.get(), level());
 			}
 		}
 		
@@ -593,8 +593,8 @@ public class EntityElf extends EntityFeyBase implements IItemCarrierFey, RangedA
 			replacement.copyFrom(this);
 			//this.remove();
 			this.discard();
-			//((ServerLevel) level).removeEntity(this);
-			level.addFreshEntity(replacement);
+			//((ServerLevel) level()).removeEntity(this);
+			level().addFreshEntity(replacement);
 		}
 		
 		return replacement == null ? this : replacement;

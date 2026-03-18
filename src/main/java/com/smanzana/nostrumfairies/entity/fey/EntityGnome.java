@@ -155,7 +155,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 		if (task instanceof LogisticsTaskPlantItem) {
 			LogisticsTaskPlantItem plant = (LogisticsTaskPlantItem) task;
 			
-			if (plant.getWorld() != this.level) {
+			if (plant.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -198,7 +198,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 		} else if (task instanceof LogisticsTaskHarvest) {
 			LogisticsTaskHarvest harvest = (LogisticsTaskHarvest) task;
 			
-			if (harvest.getWorld() != this.level) {
+			if (harvest.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -236,8 +236,8 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 	}
 	
 	private void dropItem() {
-		ItemEntity item = new ItemEntity(this.level, getX(), getY(), getZ(), getCarriedItem());
-		level.addFreshEntity(item);
+		ItemEntity item = new ItemEntity(this.level(), getX(), getY(), getZ(), getCarriedItem());
+		level().addFreshEntity(item);
 		this.entityData.set(DATA_HELD_ITEM, ItemStack.EMPTY);
 	}
 
@@ -285,7 +285,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 			
 			LogisticsNetwork network = this.getLogisticsNetwork();
 			if (network != null) {
-				@Nullable ILogisticsComponent storage = network.getStorageForItem(level, blockPosition(), held);
+				@Nullable ILogisticsComponent storage = network.getStorageForItem(level(), blockPosition(), held);
 				if (storage != null) {
 					ILogisticsTask task = new LogisticsTaskDepositItem(this, "Returning item", held.copy());
 					network.getTaskRegistry().register(task, null);
@@ -319,7 +319,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
-					while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+					while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 						targ = targ.below();
 					}
 					if (targ.getY() < 256) {
@@ -335,7 +335,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 							airBlock = airBlock.above();
 						}
 						
-						if (!level.isEmptyBlock(airBlock)) {
+						if (!level().isEmptyBlock(airBlock)) {
 							targ = null;
 							break;
 						}
@@ -386,7 +386,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 						break;
 					}
 					this.swing(this.getUsedItemHand());
-					NostrumFairiesSounds.GNOME_WORK.play(level, getX(), getY(), getZ());
+					NostrumFairiesSounds.GNOME_WORK.play(level(), getX(), getY(), getZ());
 				}
 				break;
 			}
@@ -411,7 +411,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
-							while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+							while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 								targ = targ.below();
 							}
 							if (targ.getY() < 256) {
@@ -427,7 +427,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 									airBlock = airBlock.above();
 								}
 								
-								if (!level.isEmptyBlock(airBlock)) {
+								if (!level().isEmptyBlock(airBlock)) {
 									targ = null;
 									break;
 								}
@@ -639,7 +639,7 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 
 	@Override
 	public EntityFeyBase switchToSpecialization(FeyStoneMaterial material) {
-		if (level.isClientSide) {
+		if (level().isClientSide()) {
 			return this;
 		}
 		
@@ -647,12 +647,12 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 		if (material != this.getCurrentSpecialization()) {
 			if (material == FeyStoneMaterial.EMERALD) {
 				// Gathering
-				replacement = new EntityGnomeCollector(FairyEntities.GnomeCollector.get(), level);
+				replacement = new EntityGnomeCollector(FairyEntities.GnomeCollector.get(), level());
 			} else if (material == FeyStoneMaterial.GARNET) {
 				// Crafting
-				replacement = new EntityGnomeCrafter(FairyEntities.GnomeCrafter.get(), level);
+				replacement = new EntityGnomeCrafter(FairyEntities.GnomeCrafter.get(), level());
 			} else {
-				replacement = new EntityGnome(FairyEntities.Gnome.get(), level);
+				replacement = new EntityGnome(FairyEntities.Gnome.get(), level());
 			}
 		}
 		
@@ -661,8 +661,8 @@ public class EntityGnome extends EntityFeyBase implements IItemCarrierFey {
 			replacement.copyFrom(this);
 			//this.remove();
 			this.discard();
-			//((ServerLevel) level).removeEntity(this);
-			level.addFreshEntity(replacement);
+			//((ServerLevel) level()).removeEntity(this);
+			level().addFreshEntity(replacement);
 		}
 		
 		return replacement == null ? this : replacement;

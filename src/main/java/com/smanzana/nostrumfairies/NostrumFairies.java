@@ -101,9 +101,9 @@ public class NostrumFairies {
     
     public static @Nullable Level getWorld(ResourceKey<Level> dimension) {
     	Player p = proxy.getPlayer();
-    	if (p != null && p.level.isClientSide()) {
+    	if (p != null && p.level().isClientSide()) {
     		if (DimensionUtils.InDimension(p, dimension)) {
-    			return p.level;
+    			return p.level();
     		}
     		return null;
     	}

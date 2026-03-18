@@ -236,7 +236,7 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 			this.setTarget(null);
 		}
 		
-		if (!level.isClientSide) {
+		if (!level().isClientSide()) {
 			if (this.getTarget() == null || this.getMorphing()) {
 				setBattleStance(BattleStanceShadowFey.IDLE);
 			} else {
@@ -250,9 +250,9 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 		
 		if (this.getStance() == BattleStanceShadowFey.IDLE) {
 			this.idleTicks++;
-			if (level.isClientSide) {
+			if (level().isClientSide()) {
 				if (idleChatTicks == 0) {
-					NostrumFairiesSounds.SHADOW_FEY_IDLE.play(NostrumFairies.proxy.getPlayer(), level, getX(), getY(), getZ());
+					NostrumFairiesSounds.SHADOW_FEY_IDLE.play(NostrumFairies.proxy.getPlayer(), level(), getX(), getY(), getZ());
 					idleChatTicks = -1;
 				}
 				
@@ -284,7 +284,7 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 	});
 	
 	protected void shootArrowAt(LivingEntity target, float distanceFactor) {
-		EntityArrowEx entitytippedarrow = new EntityArrowEx(this.level, this);
+		EntityArrowEx entitytippedarrow = new EntityArrowEx(this.level(), this);
 		entitytippedarrow.setFilter(SHADOW_FEY_ARROW_FILTER);
 		double d0 = target.getX() - this.getX();
 		double d1 = target.getBoundingBox().minY + (double)(target.getBbHeight() / 3.0F) - entitytippedarrow.getY();
@@ -325,13 +325,13 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 		}
 
 		//this.playSound(SoundEvents.ENTITY_SKELETON_SHOOT, 1.0F, 1.0F / (this.getRNG().nextFloat() * 0.4F + 0.8F));
-		this.level.addFreshEntity(entitytippedarrow);
+		this.level().addFreshEntity(entitytippedarrow);
 	}
 	
 	protected void slashAt(LivingEntity target, float distanceFactor) {
 		if (this.doHurtTarget(target)) {
 			this.heal(1f);
-			NostrumParticles.FILLED_ORB.spawn(level, new SpawnParams(
+			NostrumParticles.FILLED_ORB.spawn(level(), new SpawnParams(
 					10, target.getX(), target.getY() + target.getBbHeight()/2f, target.getZ(), .1, 20, 10,
 					new TargetLocation(this, true)
 				).color(0xFFDD2200).setTargetBehavior(TargetBehavior.JOIN));
@@ -375,8 +375,8 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 			this.swinging = true;
 			this.swingingArm = hand;
 
-			if (this.level instanceof ServerLevel) {
-				((ServerLevel)this.level).getChunkSource().broadcast(this, new ClientboundAnimatePacket(this, hand == InteractionHand.MAIN_HAND ? 0 : 3));
+			if (this.level() instanceof ServerLevel) {
+				((ServerLevel)this.level()).getChunkSource().broadcast(this, new ClientboundAnimatePacket(this, hand == InteractionHand.MAIN_HAND ? 0 : 3));
 			}
 		}
 	}
@@ -403,32 +403,32 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 		final EntityFeyBase fey;
 		switch (random.nextInt(5)) {
 		case 0:
-			fey = new EntityFairy(FairyEntities.Fairy.get(), level);
+			fey = new EntityFairy(FairyEntities.Fairy.get(), level());
 			break;
 		case 1:
-			fey = new EntityDwarf(FairyEntities.Dwarf.get(), level);
+			fey = new EntityDwarf(FairyEntities.Dwarf.get(), level());
 			break;
 		case 2:
-			fey = new EntityGnome(FairyEntities.Gnome.get(), level);
+			fey = new EntityGnome(FairyEntities.Gnome.get(), level());
 			break;
 		case 3:
-			fey = new EntityElf(FairyEntities.Elf.get(), level);
+			fey = new EntityElf(FairyEntities.Elf.get(), level());
 			break;
 		case 4:
 		default:
-			fey = new EntityElfArcher(FairyEntities.ElfArcher.get(), level);
+			fey = new EntityElfArcher(FairyEntities.ElfArcher.get(), level());
 			break;
 		}
 		fey.copyPosition(this);
-		ForgeEventFactory.onFinalizeSpawn(fey, (ServerLevelAccessor) level, level.getCurrentDifficultyAt(fey.blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData)null, null);
+		ForgeEventFactory.onFinalizeSpawn(fey, (ServerLevelAccessor) level(), level().getCurrentDifficultyAt(fey.blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData)null, null);
 		
 		this.discard();
-		level.addFreshEntity(fey);
+		level().addFreshEntity(fey);
 		fey.setCursed(true);
 		
-		this.level.levelEvent((Player)null, 1027, new BlockPos((int)this.getX(), (int)this.getY(), (int)this.getZ()), 0);
+		this.level().levelEvent((Player)null, 1027, new BlockPos((int)this.getX(), (int)this.getY(), (int)this.getZ()), 0);
 		
-		for (Player player : ((ServerLevel) level).players()) {
+		for (Player player : ((ServerLevel) level()).players()) {
 			if (player.distanceToSqr(this) < 36) {
 				INostrumMagic attr = NostrumMagica.getMagicWrapper(player);
 				if (attr != null) {
@@ -445,9 +445,9 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 		this.updateSwingTime();
 		
 		// I'll just go ahead and loop this. Can't be that big.
-		if (!level.isClientSide) {
+		if (!level().isClientSide) {
 			boolean morphing = false;
-			for (Player player : ((ServerLevel) level).players()) {
+			for (Player player : ((ServerLevel) level()).players()) {
 				if ((isDangerItem(player.getMainHandItem()) || isDangerItem(player.getOffhandItem()))
 						&& player.distanceToSqr(this) < 36) {
 					morphing = true;
@@ -490,7 +490,7 @@ public class EntityShadowFey extends Monster implements RangedAttackMob {
 	public boolean checkSpawnRules(LevelAccessor worldIn, MobSpawnType spawnReasonIn) {
 		// Shadow fey amass ar mies in the twilight forest. So let's make sure to only spawn them when other things can spawn.
 		if ((spawnReasonIn == MobSpawnType.NATURAL || spawnReasonIn == MobSpawnType.CHUNK_GENERATION)
-				&& this.level.getBiome(this.blockPosition()).value().getMobSettings().getMobs(MobCategory.MONSTER).unwrap().size() <= 2) {
+				&& this.level().getBiome(this.blockPosition()).value().getMobSettings().getMobs(MobCategory.MONSTER).unwrap().size() <= 2) {
 			return false;
 		}
 		

@@ -37,6 +37,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -201,7 +202,7 @@ public abstract class CraftingBlockTileEntity extends LogisticsChestTileEntity
 	
 	protected CraftingRecipe findRecipe(Level world) {
 		// Have to janki-fy the recipe manager, since the inventories it takes as input require a container to work
-		CraftingContainer inv = new CraftingContainer(new AbstractContainerMenu(null, 0) {
+		CraftingContainer inv = new TransientCraftingContainer(new AbstractContainerMenu(null, 0) {
 
 			@Override
 			public boolean stillValid(Player playerIn) {
@@ -702,7 +703,7 @@ public abstract class CraftingBlockTileEntity extends LogisticsChestTileEntity
 	
 	protected ItemStack generateOutput() {
 		// Have to janki-fy the recipe manager, since the inventories it takes as input require a container to work
-		CraftingContainer inv = new CraftingContainer(new AbstractContainerMenu(null, 0) {
+		CraftingContainer inv = new TransientCraftingContainer(new AbstractContainerMenu(null, 0) {
 
 			@Override
 			public boolean stillValid(Player playerIn) {

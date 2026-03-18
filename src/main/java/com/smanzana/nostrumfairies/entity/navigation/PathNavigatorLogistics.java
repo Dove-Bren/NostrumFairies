@@ -87,8 +87,8 @@ public class PathNavigatorLogistics extends GroundPathNavigation {
 			
 			if (subpath != null && start != null && end != null) {
 				LogisticsNetwork network = fey.getLogisticsNetwork();
-				Location startL = new Location(mob.level, start);
-				Location endL = new Location(mob.level, end);
+				Location startL = new Location(mob.level(), start);
+				Location endL = new Location(mob.level(), end);
 				network.removeCachedPath(startL, endL, subpath);
 			}
 		}
@@ -183,7 +183,7 @@ public class PathNavigatorLogistics extends GroundPathNavigation {
 	protected PathNavigationRegion makeNavigatorRegion(BlockPos start, Mob entity) {
 		final int regionOffset = (int) (8 // Default for pathfinding to a block pos in vanilla navigator
 				+ entity.getAttributeValue(Attributes.FOLLOW_RANGE));
-			return new PathNavigationRegion(entity.level, start.offset(-regionOffset, -regionOffset, -regionOffset), start.offset(regionOffset, regionOffset, regionOffset));
+			return new PathNavigationRegion(entity.level(), start.offset(-regionOffset, -regionOffset, -regionOffset), start.offset(regionOffset, regionOffset, regionOffset));
 	}
 	
 	/**
@@ -212,7 +212,7 @@ public class PathNavigatorLogistics extends GroundPathNavigation {
 				PathNavigationRegion region = this.makeNavigatorRegion(beacon.getPos(), mob);
 				//Path subpath = super.getPathToPos(beacon.getPos());
 				Path subpath = getMinorPathTo(region, mob, beacon.getPos(), target, range);
-				if (subpath != null && Paths.IsComplete(subpath, beacon.getPos(), mob.level.isEmptyBlock(beacon.getPos()) ? 0 : 1)) {
+				if (subpath != null && Paths.IsComplete(subpath, beacon.getPos(), mob.level().isEmptyBlock(beacon.getPos()) ? 0 : 1)) {
 					LogisticsNode node = new LogisticsNode(beacon.getPos(), null, subpath, 0, getH(target, beacon.getPos()));
 					return node;
 					
@@ -300,7 +300,7 @@ public class PathNavigatorLogistics extends GroundPathNavigation {
 			
 			// Now check all of our neighbors. This is the set of all graph neighbors + the set of beacons that
 			// are within range
-			Collection<ILogisticsComponent> components = network.getConnectedComponents(new Location(mob.level, node.pos));
+			Collection<ILogisticsComponent> components = network.getConnectedComponents(new Location(mob.level(), node.pos));
 			if (components != null) {
 				for (ILogisticsComponent comp : components) {
 					if (seen.contains(comp.getPosition())) {
@@ -311,8 +311,8 @@ public class PathNavigatorLogistics extends GroundPathNavigation {
 					// See if we can even path to this node.
 					boolean newPath = false;
 					final Path path;
-					final Location locStart = new Location(mob.level, node.pos);
-					final Location locEnd = new Location(mob.level, comp.getPosition());
+					final Location locStart = new Location(mob.level(), node.pos);
+					final Location locEnd = new Location(mob.level(), comp.getPosition());
 					if (network.hasCachedPath(locStart, locEnd)) {
 						path = network.getCachedPathRaw(locStart, locEnd); 
 					} else {
@@ -349,8 +349,8 @@ public class PathNavigatorLogistics extends GroundPathNavigation {
 				// See if we can even path to this node.
 				boolean newPath = false;
 				final Path path;
-				final Location locStart = new Location(mob.level, node.pos);
-				final Location locEnd = new Location(mob.level, beacon.getPos());
+				final Location locStart = new Location(mob.level(), node.pos);
+				final Location locEnd = new Location(mob.level(), beacon.getPos());
 				if (network.hasCachedPath(locStart, locEnd)) {
 					path = network.getCachedPathRaw(locStart, locEnd); 
 				} else {

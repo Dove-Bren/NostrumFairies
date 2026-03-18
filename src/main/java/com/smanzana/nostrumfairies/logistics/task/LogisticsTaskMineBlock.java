@@ -292,7 +292,7 @@ public class LogisticsTaskMineBlock extends LogisticsTaskBase {
 			BlockState state = world.getBlockState(block);
 			float secs = (state.getDestroySpeed(world, block)) * 5;
 			
-			if (state.getMaterial().isLiquid()) {
+			if (state.liquid()) {
 				secs = .5f;
 			}
 			

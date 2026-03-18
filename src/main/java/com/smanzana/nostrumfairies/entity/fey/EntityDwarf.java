@@ -62,12 +62,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.Tags;
 
 public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 	
@@ -182,8 +183,8 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 		// We also change the order we evaluate spots based on the same thing. we prefer above for repair, and prefer at or below
 		// for non-repair
 		
-		if (repair || ((!level.isEmptyBlock(targetPos) && level.getBlockState(targetPos).getMaterial().blocksMotion() && level.getBlockState(targetPos).getMaterial() != Material.LAVA)
-						|| !isSolid(level, targetPos.below(), Direction.UP))) {
+		if (repair || ((!level().isEmptyBlock(targetPos) && level().getBlockState(targetPos).blocksMotion() && !level().getBlockState(targetPos).is(Blocks.LAVA))
+						|| !isSolid(level(), targetPos.below(), Direction.UP))) {
 			// could get enum facing from diffs in dir to start at the side closest!
 			BlockPos[] initOffsets = {targetPos.north(), targetPos.east(), targetPos.south(), targetPos.west()};
 			BlockPos[] offsets;
@@ -207,8 +208,8 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 		
 			// Check each candidate to see if we can stand there
 			for (BlockPos pos : offsets) {
-				if ((level.isEmptyBlock(pos) || level.getBlockState(pos).getMaterial() == Material.LAVA || !level.getBlockState(pos).getMaterial().blocksMotion())
-						&& level.getBlockState(pos.below()).getMaterial().blocksMotion()) {
+				if ((level().isEmptyBlock(pos) || level().getBlockState(targetPos).is(Blocks.LAVA) || !level().getBlockState(pos).blocksMotion())
+						&& level().getBlockState(pos.below()).blocksMotion()) {
 					targetPos = pos;
 					break;
 				}
@@ -290,9 +291,9 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 //		}
 		
 		if (allOrNothing) {
-			if (!level.isEmptyBlock(targetPos)
-					&& level.getBlockState(targetPos).getMaterial().blocksMotion()
-					&& level.getBlockState(targetPos).getMaterial() != Material.LAVA) {
+			if (!level().isEmptyBlock(targetPos)
+					&& level().getBlockState(targetPos).blocksMotion()
+					&& !level().getBlockState(targetPos).is(Blocks.LAVA)) {
 				targetPos = null;
 			}
 		}
@@ -305,7 +306,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 		if (task instanceof LogisticsTaskMineBlock) {
 			LogisticsTaskMineBlock mine = (LogisticsTaskMineBlock) task;
 			
-			if (mine.getWorld() != this.level) {
+			if (mine.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -335,7 +336,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 				// with what we already have.
 				// Otherwise we look for an empty spot and see if we can path.
 				if (mine.getSourceComponent() != null) {
-					BlockEntity te = level.getBlockEntity(mine.getSourceComponent().getPosition());
+					BlockEntity te = level().getBlockEntity(mine.getSourceComponent().getPosition());
 					if (te != null && te instanceof MiningBlockTileEntity) {
 						return ((MiningBlockTileEntity) te).taskAccessibleWithTasks(mine, this);
 					}
@@ -383,7 +384,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 				&& !(task instanceof LogisticsTaskBuildBlock)) {
 			LogisticsTaskPlaceBlock place = (LogisticsTaskPlaceBlock) task;
 			
-			if (place.getWorld() != this.level) {
+			if (place.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -441,8 +442,8 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 			if (heldItem.isEmpty()) {
 				continue;
 			}
-			ItemEntity item = new ItemEntity(this.level, getX(), getY(), getZ(), heldItem);
-			level.addFreshEntity(item);
+			ItemEntity item = new ItemEntity(this.level(), getX(), getY(), getZ(), heldItem);
+			level().addFreshEntity(item);
 		}
 		updateItems(new ItemStack[INV_SIZE]);
 	}
@@ -492,7 +493,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 			if (!held.isEmpty()) {
 				LogisticsNetwork network = this.getLogisticsNetwork();
 				if (network != null) {
-					@Nullable ILogisticsComponent storage = network.getStorageForItem(level, blockPosition(), held);
+					@Nullable ILogisticsComponent storage = network.getStorageForItem(level(), blockPosition(), held);
 					if (storage != null) {
 						ILogisticsTask task = new LogisticsTaskDepositItem(this, "Returning item", held.copy());
 						network.getTaskRegistry().register(task, null);
@@ -527,7 +528,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
-					while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+					while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 						targ = targ.below();
 					}
 					if (targ.getY() < 256) {
@@ -543,7 +544,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 							airBlock = airBlock.above();
 						}
 						
-						if (!level.isEmptyBlock(airBlock)) {
+						if (!level().isEmptyBlock(airBlock)) {
 							targ = null;
 							break;
 						}
@@ -566,7 +567,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 		
 		// Mining dwarves should place down lights in the mines and refresh those around them
 		if (task instanceof LogisticsTaskMineBlock && this.tickCount % 5 == 0) {
-			if (!this.level.canSeeSkyFromBelowWater(this.blockPosition())) {
+			if (!this.level().canSeeSkyFromBelowWater(this.blockPosition())) {
 				// No light from the 'sky' which means we're underground
 				// Refreseh magic lights around. Then see if it's too dark
 				BlockState state;
@@ -575,19 +576,19 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 				for (int y = -1; y <= 1; y++)
 				for (int z = -3; z <= 3; z++) {
 					cursor.set(getX() + x, getY() + y, getZ() + z);
-					state = level.getBlockState(cursor);
+					state = level().getBlockState(cursor);
 					if (state != null && state.getBlock() instanceof MagicLight) {
-						FairyBlocks.magicLightBright.get().refresh(level, cursor.immutable());
+						FairyBlocks.magicLightBright.get().refresh(level(), cursor.immutable());
 					}
 				}
 				
-				if (this.level.getBrightness(LightLayer.BLOCK, this.blockPosition()) < 8) {
-					if (!this.level.isEmptyBlock(this.blockPosition().above().above().above())
-							&& this.level.isEmptyBlock(this.blockPosition().above().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
-					} else if (!this.level.isEmptyBlock(this.blockPosition().above().above())
-							&& this.level.isEmptyBlock(this.blockPosition().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
+				if (this.level().getBrightness(LightLayer.BLOCK, this.blockPosition()) < 8) {
+					if (!this.level().isEmptyBlock(this.blockPosition().above().above().above())
+							&& this.level().isEmptyBlock(this.blockPosition().above().above())) {
+						level().setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
+					} else if (!this.level().isEmptyBlock(this.blockPosition().above().above())
+							&& this.level().isEmptyBlock(this.blockPosition().above())) {
+						level().setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
 					}
 				}
 			}
@@ -651,7 +652,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
-							while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+							while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 								targ = targ.below();
 							}
 							if (targ.getY() < 256) {
@@ -667,7 +668,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 									airBlock = airBlock.above();
 								}
 								
-								if (!level.isEmptyBlock(airBlock)) {
+								if (!level().isEmptyBlock(airBlock)) {
 									targ = null;
 									break;
 								}
@@ -900,14 +901,14 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 	}
 	
 	protected void playWorkSound() {
-		NostrumFairiesSounds.PICKAXE_HIT.play(NostrumFairies.proxy.getPlayer(), level, getX(), getY(), getZ());
+		NostrumFairiesSounds.PICKAXE_HIT.play(NostrumFairies.proxy.getPlayer(), level(), getX(), getY(), getZ());
 	}
 	
 	@Override
 	public void tick() {
 		super.tick();
 		
-		if (level.isClientSide && swinging) {
+		if (level().isClientSide() && swinging) {
 			if (this.getDwarfPose() == ArmPoseDwarf.MINING) {
 				// 20% into animation is the hit
 				if (this.swingTime == Math.floor(this.getArmSwingAnimationEnd() * .2)) {
@@ -1017,7 +1018,7 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 
 	@Override
 	public EntityFeyBase switchToSpecialization(FeyStoneMaterial material) {
-		if (level.isClientSide) {
+		if (level().isClientSide()) {
 			return this;
 		}
 		
@@ -1025,12 +1026,12 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 		if (material != this.getCurrentSpecialization()) {
 			if (material == FeyStoneMaterial.GARNET) {
 				// Crafting
-				replacement = new EntityDwarfCrafter(FairyEntities.DwarfCrafter.get(), level);
+				replacement = new EntityDwarfCrafter(FairyEntities.DwarfCrafter.get(), level());
 			} else if (material == FeyStoneMaterial.EMERALD) {
 				// Builder
-				replacement = new EntityDwarfBuilder(FairyEntities.DwarfBuilder.get(), level);
+				replacement = new EntityDwarfBuilder(FairyEntities.DwarfBuilder.get(), level());
 			} else {
-				replacement = new EntityDwarf(FairyEntities.Dwarf.get(), level);
+				replacement = new EntityDwarf(FairyEntities.Dwarf.get(), level());
 			}
 		}
 		
@@ -1038,8 +1039,8 @@ public class EntityDwarf extends EntityFeyBase implements IItemCarrierFey {
 			// Kill this entity and add the other one
 			replacement.copyFrom(this);
 			this.discard();
-			//((ServerLevel) level).removeEntity(this);
-			level.addFreshEntity(replacement);
+			//((ServerLevel) level()).removeEntity(this);
+			level().addFreshEntity(replacement);
 		}
 		
 		return replacement == null ? this : replacement;

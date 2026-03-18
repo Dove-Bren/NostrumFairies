@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 
 public class ReinforcedStorageLogisticsChest extends FeyContainerBlock {
 	
@@ -31,7 +31,9 @@ public class ReinforcedStorageLogisticsChest extends FeyContainerBlock {
 	private final Type type;
 	
 	public ReinforcedStorageLogisticsChest(Type type) {
-		super(Block.Properties.of(Material.WOOD)
+		super(Block.Properties.of()
+				.mapColor(MapColor.WOOD)
+				.ignitedByLava()
 				.strength(3.0f, 1.0f)
 				.sound(SoundType.WOOD)
 				);

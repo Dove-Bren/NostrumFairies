@@ -402,10 +402,10 @@ public class MiningBlockTileEntity extends LogisticsTileEntity implements Tickab
 		private boolean isIgnorableBlock(BlockPos pos) {
 			BlockState state = level.getBlockState(pos);
 			// We care if it's something that doesn't block movement and isn't a liquid source block
-			if (state.getMaterial().blocksMotion()) {
+			if (state.blocksMotion()) {
 				return false;
 			}
-			if (state.getMaterial().isLiquid()) {
+			if (state.liquid()) {
 				if (state.getBlock() == Blocks.WATER || state.getBlock() == Blocks.LAVA) {
 					return true;
 				}
@@ -465,7 +465,7 @@ public class MiningBlockTileEntity extends LogisticsTileEntity implements Tickab
 				
 			}
 			for (BlockPos aroundCurs : around) {
-				if (level.getBlockState(aroundCurs).getMaterial().isLiquid()) {
+				if (level.getBlockState(aroundCurs).liquid()) {
 					makeRepairTask(aroundCurs, lastPos);
 				}
 			}

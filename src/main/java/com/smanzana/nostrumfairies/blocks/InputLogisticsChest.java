@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class InputLogisticsChest extends FeyContainerBlock {
@@ -23,7 +23,9 @@ public class InputLogisticsChest extends FeyContainerBlock {
 	public static final String ID = "logistics_input_chest";
 	
 	public InputLogisticsChest() {
-		super(Block.Properties.of(Material.WOOD)
+		super(Block.Properties.of()
+				.mapColor(MapColor.WOOD)
+				.ignitedByLava()
 				.strength(3.0f, 1.0f)
 				.sound(SoundType.WOOD)
 				);

@@ -3,7 +3,6 @@ package com.smanzana.nostrumfairies.client.gui.container;
 import javax.annotation.Nonnull;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.capabilities.fey.INostrumFeyCapability;
 import com.smanzana.nostrumfairies.client.gui.FairyContainers;
@@ -22,6 +21,7 @@ import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.Inventories;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.network.FriendlyByteBuf;
@@ -609,7 +609,7 @@ public class FairyScreenGui {
 			container.gemSlot.hide(!showLogistics);
 		}
 		
-		protected void drawAttackSlide(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void drawAttackSlide(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			// whole thing can be skipped if no selection
 			if (selectedEmpty) {
 				return;
@@ -621,27 +621,27 @@ public class FairyScreenGui {
 			final int sidebarY = verticalMargin + SIDEBAR_ATTACK_VOFFSET;
 			
 			// DRAW BARS
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_ATTACK_HEALTH_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_ATTACK_HEALTH_HOFFSET,
 					sidebarY + SIDEBAR_ATTACK_HEALTH_VOFFSET,
 					sidebarX + SIDEBAR_ATTACK_HEALTH_HOFFSET + SIDEBAR_ATTACK_HEALTH_WIDTH,
 					sidebarY + SIDEBAR_ATTACK_HEALTH_VOFFSET + SIDEBAR_ATTACK_HEALTH_HEIGHT,
 					0xFF444444);
 			
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_ATTACK_ENERGY_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_ATTACK_ENERGY_HOFFSET,
 					sidebarY + SIDEBAR_ATTACK_ENERGY_VOFFSET,
 					sidebarX + SIDEBAR_ATTACK_ENERGY_HOFFSET + SIDEBAR_ATTACK_ENERGY_WIDTH,
 					sidebarY + SIDEBAR_ATTACK_ENERGY_VOFFSET + SIDEBAR_ATTACK_ENERGY_HEIGHT,
 					0xFF444444);
 			
 			int x = (int) Math.round((float) SIDEBAR_ATTACK_HEALTH_WIDTH * (selectedHealth));
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_ATTACK_HEALTH_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_ATTACK_HEALTH_HOFFSET,
 					sidebarY + SIDEBAR_ATTACK_HEALTH_VOFFSET,
 					sidebarX + SIDEBAR_ATTACK_HEALTH_HOFFSET + x,
 					sidebarY + SIDEBAR_ATTACK_HEALTH_VOFFSET + SIDEBAR_ATTACK_HEALTH_HEIGHT,
 					0xFFAA0000);
 			
 			x = (int) Math.round((float) SIDEBAR_ATTACK_ENERGY_WIDTH * (selectedEnergy));
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_ATTACK_ENERGY_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_ATTACK_ENERGY_HOFFSET,
 					sidebarY + SIDEBAR_ATTACK_ENERGY_VOFFSET,
 					sidebarX + SIDEBAR_ATTACK_ENERGY_HOFFSET + x,
 					sidebarY + SIDEBAR_ATTACK_ENERGY_VOFFSET + SIDEBAR_ATTACK_ENERGY_HEIGHT,
@@ -649,7 +649,7 @@ public class FairyScreenGui {
 			
 			// draw background
 			RenderSystem.enableBlend();
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, sidebarX, sidebarY,
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, sidebarX, sidebarY,
 					SIDEBAR_ATTACK_TEXT_HOFFSET, SIDEBAR_ATTACK_TEXT_VOFFSET,
 					SIDEBAR_ATTACK_TEXT_WIDTH, SIDEBAR_ATTACK_TEXT_HEIGHT,
 					SIDEBAR_ATTACK_WIDTH, SIDEBAR_ATTACK_HEIGHT, 256, 256);
@@ -663,32 +663,32 @@ public class FairyScreenGui {
 				} else {
 					name = selectedName;
 				}
-				matrixStackIn.pushPose();
-				matrixStackIn.translate(sidebarX + (SIDEBAR_ATTACK_WIDTH / 2), sidebarY + 7, 0); 
-				matrixStackIn.scale(scale, scale, scale);
-				drawCenteredString(matrixStackIn, this.font,
+				graphics.pose().pushPose();
+				graphics.pose().translate(sidebarX + (SIDEBAR_ATTACK_WIDTH / 2), sidebarY + 7, 0); 
+				graphics.pose().scale(scale, scale, scale);
+				graphics.drawCenteredString(font,
 						name,
 						0,
 						0,
 						0xFFFFFFFF);
-				matrixStackIn.popPose();
+				graphics.pose().popPose();
 			}
 		}
 		
-		protected void drawLogisticsSlide(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void drawLogisticsSlide(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			final int horizontalMargin = (width - imageWidth) / 2;
 			final int verticalMargin = (height - imageHeight) / 2;
 			final int sidebarX = horizontalMargin + SIDEBAR_LOGISTICS_HOFFSET;
 			final int sidebarY = verticalMargin + SIDEBAR_LOGISTICS_VOFFSET;
 			
 			// DRAW BARS
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_LOGISTICS_HEALTH_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_LOGISTICS_HEALTH_HOFFSET,
 					sidebarY + SIDEBAR_LOGISTICS_HEALTH_VOFFSET,
 					sidebarX + SIDEBAR_LOGISTICS_HEALTH_HOFFSET + SIDEBAR_LOGISTICS_HEALTH_WIDTH,
 					sidebarY + SIDEBAR_LOGISTICS_HEALTH_VOFFSET + SIDEBAR_LOGISTICS_HEALTH_HEIGHT,
 					0xFF444444);
 			
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_LOGISTICS_ENERGY_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_LOGISTICS_ENERGY_HOFFSET,
 					sidebarY + SIDEBAR_LOGISTICS_ENERGY_VOFFSET,
 					sidebarX + SIDEBAR_LOGISTICS_ENERGY_HOFFSET + SIDEBAR_LOGISTICS_ENERGY_WIDTH,
 					sidebarY + SIDEBAR_LOGISTICS_ENERGY_VOFFSET + SIDEBAR_LOGISTICS_ENERGY_HEIGHT,
@@ -696,21 +696,21 @@ public class FairyScreenGui {
 			
 			if (!selectedEmpty) {
 				int x = (int) Math.round((float) SIDEBAR_LOGISTICS_HEALTH_WIDTH * (selectedHealth));
-				RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_LOGISTICS_HEALTH_HOFFSET,
+				RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_LOGISTICS_HEALTH_HOFFSET,
 						sidebarY + SIDEBAR_LOGISTICS_HEALTH_VOFFSET,
 						sidebarX + SIDEBAR_LOGISTICS_HEALTH_HOFFSET + x,
 						sidebarY + SIDEBAR_LOGISTICS_HEALTH_VOFFSET + SIDEBAR_LOGISTICS_HEALTH_HEIGHT,
 						0xFFAA0000);
 				
 				x = (int) Math.round((float) SIDEBAR_LOGISTICS_ENERGY_WIDTH * (selectedEnergy));
-				RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_LOGISTICS_ENERGY_HOFFSET,
+				RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_LOGISTICS_ENERGY_HOFFSET,
 						sidebarY + SIDEBAR_LOGISTICS_ENERGY_VOFFSET,
 						sidebarX + SIDEBAR_LOGISTICS_ENERGY_HOFFSET + x,
 						sidebarY + SIDEBAR_LOGISTICS_ENERGY_VOFFSET + SIDEBAR_LOGISTICS_ENERGY_HEIGHT,
 						0xFF00A040);
 			}
 			
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, horizontalMargin + SIDEBAR_LOGISTICS_HOFFSET, verticalMargin + SIDEBAR_LOGISTICS_VOFFSET,
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, horizontalMargin + SIDEBAR_LOGISTICS_HOFFSET, verticalMargin + SIDEBAR_LOGISTICS_VOFFSET,
 					SIDEBAR_LOGISTICS_TEXT_HOFFSET, SIDEBAR_LOGISTICS_TEXT_VOFFSET,
 					SIDEBAR_LOGISTICS_TEXT_WIDTH, SIDEBAR_LOGISTICS_TEXT_HEIGHT,
 					SIDEBAR_LOGISTICS_WIDTH, SIDEBAR_LOGISTICS_HEIGHT, 256, 256);
@@ -723,19 +723,19 @@ public class FairyScreenGui {
 				} else {
 					name = selectedName;
 				}
-				matrixStackIn.pushPose();
-				matrixStackIn.translate(sidebarX + (SIDEBAR_LOGISTICS_WIDTH / 2), sidebarY + 7, 0); 
-				matrixStackIn.scale(scale, scale, scale);
-				drawCenteredString(matrixStackIn, this.font,
+				graphics.pose().pushPose();
+				graphics.pose().translate(sidebarX + (SIDEBAR_LOGISTICS_WIDTH / 2), sidebarY + 7, 0); 
+				graphics.pose().scale(scale, scale, scale);
+				graphics.drawCenteredString(this.font,
 						name,
 						0,
 						0,
 						0xFFFFFFFF);
-				matrixStackIn.popPose();
+				graphics.pose().popPose();
 			}
 		}
 		
-		protected void drawConstructionSlide(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void drawConstructionSlide(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			if (selectedEmpty) {
 				return;
 			}
@@ -746,27 +746,27 @@ public class FairyScreenGui {
 			final int sidebarY = verticalMargin + SIDEBAR_ATTACK_VOFFSET;
 			
 			// DRAW BARS
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_CONSTRUCTION_HEALTH_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_CONSTRUCTION_HEALTH_HOFFSET,
 					sidebarY + SIDEBAR_CONSTRUCTION_HEALTH_VOFFSET,
 					sidebarX + SIDEBAR_CONSTRUCTION_HEALTH_HOFFSET + SIDEBAR_CONSTRUCTION_HEALTH_WIDTH,
 					sidebarY + SIDEBAR_CONSTRUCTION_HEALTH_VOFFSET + SIDEBAR_CONSTRUCTION_HEALTH_HEIGHT,
 					0xFF444444);
 			
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_CONSTRUCTION_ENERGY_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_CONSTRUCTION_ENERGY_HOFFSET,
 					sidebarY + SIDEBAR_CONSTRUCTION_ENERGY_VOFFSET,
 					sidebarX + SIDEBAR_CONSTRUCTION_ENERGY_HOFFSET + SIDEBAR_CONSTRUCTION_ENERGY_WIDTH,
 					sidebarY + SIDEBAR_CONSTRUCTION_ENERGY_VOFFSET + SIDEBAR_CONSTRUCTION_ENERGY_HEIGHT,
 					0xFF444444);
 			
 			int x = (int) Math.round((float) SIDEBAR_CONSTRUCTION_HEALTH_WIDTH * (selectedHealth));
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_CONSTRUCTION_HEALTH_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_CONSTRUCTION_HEALTH_HOFFSET,
 					sidebarY + SIDEBAR_CONSTRUCTION_HEALTH_VOFFSET,
 					sidebarX + SIDEBAR_CONSTRUCTION_HEALTH_HOFFSET + x,
 					sidebarY + SIDEBAR_CONSTRUCTION_HEALTH_VOFFSET + SIDEBAR_CONSTRUCTION_HEALTH_HEIGHT,
 					0xFFAA0000);
 			
 			x = (int) Math.round((float) SIDEBAR_CONSTRUCTION_ENERGY_WIDTH * (selectedEnergy));
-			RenderFuncs.drawRect(matrixStackIn, sidebarX + SIDEBAR_CONSTRUCTION_ENERGY_HOFFSET,
+			RenderFuncs.drawRect(graphics, sidebarX + SIDEBAR_CONSTRUCTION_ENERGY_HOFFSET,
 					sidebarY + SIDEBAR_CONSTRUCTION_ENERGY_VOFFSET,
 					sidebarX + SIDEBAR_CONSTRUCTION_ENERGY_HOFFSET + x,
 					sidebarY + SIDEBAR_CONSTRUCTION_ENERGY_VOFFSET + SIDEBAR_CONSTRUCTION_ENERGY_HEIGHT,
@@ -774,7 +774,7 @@ public class FairyScreenGui {
 			
 			// draw background
 			RenderSystem.enableBlend();
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, sidebarX, sidebarY,
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, sidebarX, sidebarY,
 					SIDEBAR_CONSTRUCTION_TEXT_HOFFSET, SIDEBAR_CONSTRUCTION_TEXT_VOFFSET,
 					SIDEBAR_CONSTRUCTION_TEXT_WIDTH, SIDEBAR_CONSTRUCTION_TEXT_HEIGHT,
 					SIDEBAR_CONSTRUCTION_WIDTH, SIDEBAR_CONSTRUCTION_HEIGHT, 256, 256);
@@ -788,26 +788,26 @@ public class FairyScreenGui {
 				} else {
 					name = selectedName;
 				}
-				matrixStackIn.pushPose();
-				matrixStackIn.translate(sidebarX + (SIDEBAR_CONSTRUCTION_WIDTH / 2), sidebarY + 7, 0); 
-				matrixStackIn.scale(scale, scale, scale);
-				drawCenteredString(matrixStackIn, this.font,
+				graphics.pose().pushPose();
+				graphics.pose().translate(sidebarX + (SIDEBAR_CONSTRUCTION_WIDTH / 2), sidebarY + 7, 0); 
+				graphics.pose().scale(scale, scale, scale);
+				graphics.drawCenteredString(this.font,
 						name,
 						0,
 						0,
 						0xFFFFFFFF);
-				matrixStackIn.popPose();
+				graphics.pose().popPose();
 			}
 		}
 		
-		protected void drawStar(PoseStack matrixStackIn, float partialTicks) {
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, 0, 0,
+		protected void drawStar(GuiGraphics graphics, float partialTicks) {
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, 0, 0,
 					ICON_STAR_TEXT_HOFFSET, ICON_STAR_TEXT_VOFFSET,
 					ICON_STAR_TEXT_WIDTH, ICON_STAR_TEXT_HEIGHT,
 					ICON_STAR_WIDTH, ICON_STAR_HEIGHT, 256, 256);
 		}
 		
-		protected void drawLevelDisplay(PoseStack matrixStackIn, float partialTicks) {
+		protected void drawLevelDisplay(GuiGraphics graphics, float partialTicks) {
 			final int horizontalMargin = (width - imageWidth) / 2;
 			final int verticalMargin = (height - imageHeight) / 2;
 			
@@ -821,7 +821,7 @@ public class FairyScreenGui {
 			final int bar_width = (int) ((float) GUI_FAIRY_XP_BAR_WIDTH * perc);
 			
 			// Draw bar
-			RenderFuncs.drawRect(matrixStackIn, horizontalMargin + GUI_FAIRY_XP_BAR_HOFFSET, verticalMargin + GUI_FAIRY_XP_BAR_VOFFSET,
+			RenderFuncs.drawRect(graphics, horizontalMargin + GUI_FAIRY_XP_BAR_HOFFSET, verticalMargin + GUI_FAIRY_XP_BAR_VOFFSET,
 					horizontalMargin + GUI_FAIRY_XP_BAR_HOFFSET + bar_width,
 					verticalMargin + GUI_FAIRY_XP_BAR_VOFFSET + GUI_FAIRY_XP_BAR_HEIGHT, 0xFFFFFFA0);
 			
@@ -833,12 +833,12 @@ public class FairyScreenGui {
 			
 			RenderSystem.enableBlend();
 			for (int i = 0; i < level; i++) {
-				matrixStackIn.pushPose();
-				matrixStackIn.translate(x + (starWidth * i),
+				graphics.pose().pushPose();
+				graphics.pose().translate(x + (starWidth * i),
 						verticalMargin + GUI_FAIRY_XP_BAR_VOFFSET + (GUI_FAIRY_XP_BAR_HEIGHT / 2) + (-ICON_STAR_HEIGHT / 2),
 						0);
-				drawStar(matrixStackIn, partialTicks);
-				matrixStackIn.popPose();
+				drawStar(graphics, partialTicks);
+				graphics.pose().popPose();
 			}
 			RenderSystem.disableBlend();
 			
@@ -846,46 +846,45 @@ public class FairyScreenGui {
 		}
 		
 		@Override
-		protected void renderBg(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			final int horizontalMargin = (width - imageWidth) / 2;
 			final int verticalMargin = (height - imageHeight) / 2;
 			
-			RenderSystem.setShaderTexture(0, TEXT);
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT, GUI_WIDTH, GUI_HEIGHT, 256, 256);
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT, GUI_WIDTH, GUI_HEIGHT, 256, 256);
 			
-			drawLevelDisplay(matrixStackIn, partialTicks);
+			drawLevelDisplay(graphics, partialTicks);
 			
 			if (showAttack) {
-				drawAttackSlide(matrixStackIn, partialTicks, mouseX, mouseY);
+				drawAttackSlide(graphics, partialTicks, mouseX, mouseY);
 			} else if (showLogistics) {
-				drawLogisticsSlide(matrixStackIn, partialTicks, mouseX, mouseY);
+				drawLogisticsSlide(graphics, partialTicks, mouseX, mouseY);
 			} else if (showConstruction) {
-				drawConstructionSlide(matrixStackIn, partialTicks, mouseX, mouseY);
+				drawConstructionSlide(graphics, partialTicks, mouseX, mouseY);
 			}
 		}
 		
 		@Override
-		protected void renderLabels(PoseStack matrixStackIn, int mouseX, int mouseY) {
-			
+		protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+			final var matrixStackIn = graphics.pose();
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(0, 0, 500);
 			RenderSystem.enableBlend();
 			if (!container.capability.attackFairyUnlocked()) {
-				RenderFuncs.drawRect(matrixStackIn, GUI_ATTACK_SLOT_HOFFSET,
+				RenderFuncs.drawRect(graphics, GUI_ATTACK_SLOT_HOFFSET,
 						GUI_ATTACK_SLOT_VOFFSET,
 						GUI_ATTACK_SLOT_HOFFSET + (3 * 18) - (2),
 						GUI_ATTACK_SLOT_VOFFSET + (3 * 18) - (2),
 						0xAA000000);
 			}
 			if (!container.capability.builderFairyUnlocked()) {
-				RenderFuncs.drawRect(matrixStackIn, GUI_BUILD_SLOT_HOFFSET,
+				RenderFuncs.drawRect(graphics, GUI_BUILD_SLOT_HOFFSET,
 						GUI_BUILD_SLOT_VOFFSET,
 						GUI_BUILD_SLOT_HOFFSET + (3 * 18) - (2),
 						GUI_BUILD_SLOT_VOFFSET + (3 * 18) - (2),
 						0xAA000000);
 			}
 			if (!container.capability.logisticsFairyUnlocked()) {
-				RenderFuncs.drawRect(matrixStackIn, GUI_LOGISTICS_SLOT_HOFFSET,
+				RenderFuncs.drawRect(graphics, GUI_LOGISTICS_SLOT_HOFFSET,
 						GUI_LOGISTICS_SLOT_VOFFSET,
 						GUI_LOGISTICS_SLOT_HOFFSET + (3 * 18) - (2),
 						GUI_LOGISTICS_SLOT_VOFFSET + (3 * 18) - (2),
@@ -896,7 +895,6 @@ public class FairyScreenGui {
 			
 			if (selectedGroup != -1) {
 				float bright = 1f;
-				RenderSystem.setShaderTexture(0, TEXT);
 				
 				int x = -5;
 				int y = -5;
@@ -912,7 +910,7 @@ public class FairyScreenGui {
 				}
 				
 				RenderSystem.enableBlend();
-				RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x, y,
+				RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, x, y,
 						ICON_CURSOR_MAJOR_TEXT_HOFFSET, ICON_CURSOR_MAJOR_TEXT_VOFFSET,
 						ICON_CURSOR_MAJOR_TEXT_WIDTH, ICON_CURSOR_MAJOR_TEXT_HEIGHT,
 						ICON_CURSOR_MAJOR_WIDTH, ICON_CURSOR_MAJOR_HEIGHT, 256, 256,
@@ -937,7 +935,7 @@ public class FairyScreenGui {
 					x += (18 * (localSlot % 3));
 					y += (18 * (localSlot / 3));
 					
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x, y,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, x, y,
 							ICON_CURSOR_MINOR_TEXT_HOFFSET, ICON_CURSOR_MINOR_TEXT_VOFFSET,
 							ICON_CURSOR_MINOR_TEXT_WIDTH, ICON_CURSOR_MINOR_TEXT_HEIGHT,
 							ICON_CURSOR_MINOR_WIDTH, ICON_CURSOR_MINOR_HEIGHT, 256, 256);
@@ -948,9 +946,9 @@ public class FairyScreenGui {
 			// Let buttons draw foregrounds
 			for (Renderable button : this.renderables) {
 				if (button instanceof TargetButton) {
-					((TargetButton) button).drawButtonForegroundLayer(matrixStackIn, mouseX - this.leftPos, mouseY - this.topPos);
+					((TargetButton) button).drawButtonForegroundLayer(graphics, mouseX - this.leftPos, mouseY - this.topPos);
 				} else if (button instanceof PlacementButton) {
-					((PlacementButton) button).drawButtonForegroundLayer(matrixStackIn, mouseX - this.leftPos, mouseY - this.topPos);
+					((PlacementButton) button).drawButtonForegroundLayer(graphics, mouseX - this.leftPos, mouseY - this.topPos);
 				}
 			}
 		}
@@ -1019,7 +1017,7 @@ public class FairyScreenGui {
 			}
 			
 			@Override
-			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
+			public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
 				if (this.visible) {
 					final int x = getX();
 					final int y = getY();
@@ -1038,8 +1036,7 @@ public class FairyScreenGui {
 						alpha = 1f;
 					}
 					RenderSystem.enableBlend();
-					RenderSystem.setShaderTexture(0, TEXT);
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x, y,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, x, y,
 							ICON_SLOTHELPER_TEXT_HOFFSET, ICON_SLOTHELPER_TEXT_VOFFSET,
 							ICON_SLOTHELPER_TEXT_WIDTH, ICON_SLOTHELPER_TEXT_HEIGHT,
 							ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT, 256, 256,
@@ -1060,7 +1057,7 @@ public class FairyScreenGui {
 						break;
 					}
 					
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x + 1, y + 1,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, x + 1, y + 1,
 							ICON_TARGET_TEXT_HOFFSET + offsetU, ICON_TARGET_TEXT_VOFFSET,
 							ICON_TARGET_TEXT_WIDTH, ICON_TARGET_TEXT_HEIGHT,
 							ICON_TARGET_WIDTH, ICON_TARGET_HEIGHT, 256, 256);
@@ -1068,13 +1065,13 @@ public class FairyScreenGui {
 				}
 			}
 			
-			public void drawButtonForegroundLayer(PoseStack matrixStackIn, int mouseX, int mouseY) {
+			public void drawButtonForegroundLayer(GuiGraphics graphics, int mouseX, int mouseY) {
 				//super.drawButtonForegroundLayer(mouseX, mouseY);
 				
 				if (this.isHovered) {
 					final FairyCastTarget target = container.inv.getFairyCastTarget(this.slot);
 					
-					parent.renderComponentTooltip(matrixStackIn, target.getDescription(), mouseX, mouseY);
+					graphics.renderComponentTooltip(parent.font, target.getDescription(), mouseX, mouseY);
 				}
 			}
 			
@@ -1094,7 +1091,7 @@ public class FairyScreenGui {
 			}
 			
 			@Override
-			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
+			public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
 				if (this.visible) {
 					final int x = getX();
 					final int y = getY();
@@ -1110,8 +1107,7 @@ public class FairyScreenGui {
 						red = green = blue = alpha = 1f;
 					}
 					RenderSystem.enableBlend();
-					RenderSystem.setShaderTexture(0, TEXT);
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x, y,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, x, y,
 							ICON_SLOTHELPER_TEXT_HOFFSET, ICON_SLOTHELPER_TEXT_VOFFSET,
 							ICON_SLOTHELPER_TEXT_WIDTH, ICON_SLOTHELPER_TEXT_HEIGHT,
 							ICON_SLOTHELPER_WIDTH, ICON_SLOTHELPER_HEIGHT, 256, 256,
@@ -1130,7 +1126,7 @@ public class FairyScreenGui {
 					
 					}
 					
-					RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, x + 1, y + 1,
+					RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, x + 1, y + 1,
 							ICON_PLACEMENT_TEXT_HOFFSET + offsetU, ICON_PLACEMENT_TEXT_VOFFSET,
 							ICON_PLACEMENT_TEXT_WIDTH, ICON_PLACEMENT_TEXT_HEIGHT,
 							ICON_PLACEMENT_WIDTH, ICON_PLACEMENT_HEIGHT, 256, 256,
@@ -1139,13 +1135,13 @@ public class FairyScreenGui {
 				}
 			}
 			
-			public void drawButtonForegroundLayer(PoseStack matrixStackIn, int mouseX, int mouseY) {
+			public void drawButtonForegroundLayer(GuiGraphics graphics, int mouseX, int mouseY) {
 				//super.drawButtonForegroundLayer(mouseX, mouseY);
 				
 				if (this.isHovered) {
 					final FairyPlacementTarget placement = container.inv.getFairyPlacementTarget(this.slot);
 					
-					FairyScreenGuiContainer.this.renderComponentTooltip(matrixStackIn, placement.getDescription(), mouseX, mouseY);
+					graphics.renderComponentTooltip(FairyScreenGuiContainer.this.font, placement.getDescription(), mouseX, mouseY);
 				}
 			}
 			

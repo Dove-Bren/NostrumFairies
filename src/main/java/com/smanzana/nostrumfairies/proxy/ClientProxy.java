@@ -62,7 +62,7 @@ public class ClientProxy extends CommonProxy {
 	
 	@Override
 	public void pushCapabilityRefresh(Player player) {
-		if (!player.level.isClientSide) {
+		if (!player.level().isClientSide()) {
 			super.pushCapabilityRefresh(player);
 		}
 		; // Nothing on client

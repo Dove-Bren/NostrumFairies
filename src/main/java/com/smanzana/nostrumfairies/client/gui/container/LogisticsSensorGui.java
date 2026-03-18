@@ -1,7 +1,5 @@
 package com.smanzana.nostrumfairies.client.gui.container;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.FairyContainers;
 import com.smanzana.nostrumfairies.client.gui.container.LogicContainer.LogicGuiContainer;
@@ -11,6 +9,7 @@ import com.smanzana.nostrummagica.util.ContainerUtil;
 import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -146,21 +145,19 @@ public class LogisticsSensorGui {
 		
 		
 		@Override
-		protected void renderBg(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			
 			int horizontalMargin = this.leftPos;
 			int verticalMargin = this.topPos;
 			
-			RenderSystem.setShaderTexture(0, TEXT);
+			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(graphics, TEXT, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_MAIN_WIDTH, GUI_TEXT_MAIN_HEIGHT, 256, 256);
 			
-			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_MAIN_WIDTH, GUI_TEXT_MAIN_HEIGHT, 256, 256);
-			
-			panelGui.draw(matrixStackIn, mc, leftPos, topPos);
+			panelGui.draw(graphics, mc, leftPos, topPos);
 			
 		}
 		
 		@Override
-		protected void renderLabels(PoseStack matrixStackIn, int mouseX, int mouseY) {
+		protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
 			//super.drawGuiContainerForegroundLayer(matrixStackIn, mouseX, mouseY);
 		}
 	}

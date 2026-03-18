@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.IPlantable;
 
 /**
@@ -33,7 +33,8 @@ public class FeyBush extends BushBlock {
 	public static final String ID = "fey_bush";
 	
 	public FeyBush() {
-		super(Block.Properties.of(Material.PLANT)
+		super(Block.Properties.of()
+				.mapColor(MapColor.TERRACOTTA_GREEN)
 				.sound(SoundType.GRASS)
 				.noCollission()
 				);
@@ -60,9 +61,9 @@ public class FeyBush extends BushBlock {
 		if (target instanceof EntityFeyBase && !(target instanceof EntityPersonalFairy)) {
 			EntityFeyBase fey = (EntityFeyBase) target;
 			if (fey.getStatus() == FairyGeneralStatus.WANDERING) {
-				if (!target.level.isClientSide) {
+				if (!target.level().isClientSide()) {
 					target.spawnAtLocation(new ItemStack(FairyItems.feyTablet.get()), .1f);
-					((ServerLevel) target.level).sendParticles(ParticleTypes.HEART,
+					((ServerLevel) target.level()).sendParticles(ParticleTypes.HEART,
 							target.getX(),
 							target.getY(),	
 							target.getZ(),

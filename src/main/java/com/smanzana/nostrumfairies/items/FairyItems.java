@@ -12,12 +12,11 @@ import com.smanzana.nostrummagica.item.api.LoreItem;
 import com.smanzana.nostrummagica.loretag.ILoreTagged;
 import com.smanzana.nostrummagica.loretag.LoreRegistry;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.CreativeModeTabEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -33,6 +32,7 @@ public class FairyItems {
 	protected static final String ID_LOGIC_TOKEN = "logic_token";
 	
 	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NostrumFairies.MODID);
+	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NostrumFairies.MODID);
 
 	public static final RegistryObject<FairyGael> attackGael = register(FairyGael.ID_ATTACK, () -> new FairyGael(FairyGaelType.ATTACK));
 	public static final RegistryObject<FairyGael> buildGael = register(FairyGael.ID_BUILD, () -> new FairyGael(FairyGaelType.BUILD));
@@ -69,34 +69,8 @@ public class FairyItems {
 	public static final RegistryObject<TemplateScroll> templateScroll = register(TemplateScroll.ID, () -> new TemplateScroll());
 	public static final RegistryObject<TemplateWand> templateWand = register(TemplateWand.ID, () -> new TemplateWand());
 	
-	public static CreativeModeTab creativeTab;
- 	
-	
-	public static Item.Properties PropBase() {
-		return new Item.Properties()
-				//.tab(NostrumFairies.creativeTab)
-				;
-	}
-	
-	public static Item.Properties PropUnstackable() {
-		return PropBase()
-				.stacksTo(1);
-	}
-	
-	private static final <T extends Item> RegistryObject<T> register(String id, Supplier<T> item) {
-		return ITEMS.register(id, () -> {
-			final var rawItem = item.get();
-			if (rawItem instanceof ILoreTagged loreTag) {
-				LoreRegistry.instance().register(loreTag);
-			}
-			return rawItem;
-		});
-	}
-
-	@SubscribeEvent
-	public static final void buildCreativeTab(CreativeModeTabEvent.Register event) {
-		event.registerCreativeModeTab(NostrumFairies.Loc(NostrumFairies.MODID), b -> {
-			b.title(Component.translatable("item_group." + NostrumFairies.MODID))
+	public static final RegistryObject<CreativeModeTab> creativeTab = TABS.register(NostrumFairies.MODID, () -> CreativeModeTab.builder()
+				.title(Component.translatable("item_group." + NostrumFairies.MODID))
 				.icon(() -> new ItemStack(FairyItems.soulGem.get()))
 				.displayItems((params, output) -> {
 					output.accept(attackGael.get());
@@ -155,9 +129,27 @@ public class FairyItems {
 					output.accept(FairyBlocks.storageMonitor.get());
 					output.accept(FairyBlocks.woodcuttingBlock.get());
 				})
-				.build();
-		});
-		
+				.build());
+ 	
+	
+	public static Item.Properties PropBase() {
+		return new Item.Properties()
+				//.tab(NostrumFairies.creativeTab)
+				;
 	}
 	
+	public static Item.Properties PropUnstackable() {
+		return PropBase()
+				.stacksTo(1);
+	}
+	
+	private static final <T extends Item> RegistryObject<T> register(String id, Supplier<T> item) {
+		return ITEMS.register(id, () -> {
+			final var rawItem = item.get();
+			if (rawItem instanceof ILoreTagged loreTag) {
+				LoreRegistry.instance().register(loreTag);
+			}
+			return rawItem;
+		});
+	}
 }

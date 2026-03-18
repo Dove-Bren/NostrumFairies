@@ -56,7 +56,7 @@ public class EntityDwarfBuilder extends EntityDwarf {
 	}
 	
 	protected @Nullable BlockPos findBuildSpot(BlockPos buildCell) {
-		BlockPos buildPos = GetBuildSpot(level, buildCell);
+		BlockPos buildPos = GetBuildSpot(level(), buildCell);
 		if (buildPos != null) {
 			return buildPos;
 		}
@@ -65,11 +65,11 @@ public class EntityDwarfBuilder extends EntityDwarf {
 		
 		// Is the block we shifted to where we are?
 		if (this.blockPosition().equals(buildPos) || this.getDistanceSqToCenter(buildPos) <= 1) {
-			AddBuildSpot(level, buildCell, buildPos);
+			AddBuildSpot(level(), buildCell, buildPos);
 			return buildPos; // do nothing. Next loop will call it 'success'
 		}
 		if (this.getNavigation().moveTo(buildPos.getX(), buildPos.getY(), buildPos.getZ(), 1.0f)) {
-			AddBuildSpot(level, buildCell, buildPos);
+			AddBuildSpot(level(), buildCell, buildPos);
 			return buildPos; // Sweet.
 		}
 		
@@ -91,7 +91,7 @@ public class EntityDwarfBuilder extends EntityDwarf {
 				}
 				if (!lastSolid) {
 					// Last block was breathable. Are we suddenly in solid ground?
-					lastSolid = level.getBlockState(cursor).getMaterial().blocksMotion();
+					lastSolid = level().getBlockState(cursor).blocksMotion();
 					if (lastSolid) {
 						// Can we path there?
 						//System.out.println("Solid: " + cursor);
@@ -99,13 +99,13 @@ public class EntityDwarfBuilder extends EntityDwarf {
 						if (this.blockPosition().equals(candidate)
 								|| this.getDistanceSqToCenter(candidate) <= 1
 								|| this.getNavigation().moveTo(candidate.getX(), candidate.getY(), candidate.getZ(), 1.0f)) {
-							AddBuildSpot(level, buildCell, candidate);
+							AddBuildSpot(level(), buildCell, candidate);
 							return candidate; // Yay
 						}
 					}
 				} else {
 					// Last block was solid so we can't stand there. Keep travelling down looking for air
-					lastSolid = level.getBlockState(cursor).getMaterial().blocksMotion();
+					lastSolid = level().getBlockState(cursor).	blocksMotion();
 				}
 				cursor.setY(cursor.getY() + yIncr);
 			}
@@ -120,7 +120,7 @@ public class EntityDwarfBuilder extends EntityDwarf {
 			// TODO require a specialization\
 			LogisticsTaskBuildBlock build = (LogisticsTaskBuildBlock) task;
 			
-			if (build.getWorld() != this.level) {
+			if (build.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -187,7 +187,7 @@ public class EntityDwarfBuilder extends EntityDwarf {
 					|| (moveEntity != null && this.isAtMoveTarget(moveEntity))) {
 					task.markSubtaskComplete();
 					if (movePos != null) {
-						ClearBuildSpot(level, movePos);
+						ClearBuildSpot(level(), movePos);
 					}
 					movePos = null;
 					moveEntity = null;

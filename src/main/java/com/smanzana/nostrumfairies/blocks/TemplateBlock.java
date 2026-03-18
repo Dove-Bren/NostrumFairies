@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -108,7 +107,7 @@ public class TemplateBlock extends BaseEntityBlock {
 	public static final String ID = "template_block";
 	
 	public TemplateBlock() {
-		super(Block.Properties.of(Material.PLANT)
+		super(Block.Properties.of()
 				.strength(.2f)
 				.noCollission()
 				.noLootTable()

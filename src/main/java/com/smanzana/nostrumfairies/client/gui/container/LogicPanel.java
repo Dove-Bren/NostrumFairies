@@ -5,7 +5,6 @@ import java.io.IOException;
 import javax.annotation.Nonnull;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.container.LogicContainer.LogicGuiContainer;
 import com.smanzana.nostrumfairies.network.NetworkHandler;
@@ -19,6 +18,7 @@ import com.smanzana.nostrummagica.util.RenderFuncs;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -277,29 +277,27 @@ public class LogicPanel {
 			criteriaField.setVisible(logicMode);
 		}
 		
-		public void draw(PoseStack matrixStackIn, Minecraft mc, int guiLeft, int guiTop) {
+		public void draw(GuiGraphics graphics, Minecraft mc, int guiLeft, int guiTop) {
 			final int left = guiLeft + panel.x;
 			final int top = guiTop + panel.y;
 			//final boolean logicMode = (panel.comp.getLogicMode() == LogicMode.LOGIC);
 			
 			if (this.drawBackground) {
-				RenderSystem.setShaderTexture(0, TEXT);
-				RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, left, top, 0, 0,
+				RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, left, top, 0, 0,
 						GUI_PANEL_TEXT_WIDTH, GUI_PANEL_TEXT_HEIGHT, panel.width, panel.height, 256, 256,
 						colorRed, colorGreen, colorBlue, colorAlpha);
 			}
 			
 			// Vertical offset and arrangement of stuff depends on whether we allow logic or not
-			matrixStackIn.pushPose();
+			graphics.pose().pushPose();
 			//GlStateManager.translate(guiLeft + panel.x - (GUI_INV_CELL_LENGTH / 2) - 1, guiTop + panel.y - 1, 0);
-			matrixStackIn.translate(guiLeft + panel.templateSlot.x - 1, guiTop + panel.templateSlot.y - 1, 0);
-			drawSlot(matrixStackIn, mc);
-			matrixStackIn.popPose();
+			graphics.pose().translate(guiLeft + panel.templateSlot.x - 1, guiTop + panel.templateSlot.y - 1, 0);
+			drawSlot(graphics, mc);
+			graphics.pose().popPose();
 		}
 		
-		private void drawSlot(PoseStack matrixStackIn, Minecraft mc) {
-			RenderSystem.setShaderTexture(0, TEXT);
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, 0, 0, GUI_SLOT_TEXT_HOFFSET, GUI_SLOT_TEXT_VOFFSET, PANEL_SLOT_WIDTH, PANEL_SLOT_HEIGHT, PANEL_SLOT_WIDTH, PANEL_SLOT_HEIGHT, 256, 256,
+		private void drawSlot(GuiGraphics graphics, Minecraft mc) {
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, 0, 0, GUI_SLOT_TEXT_HOFFSET, GUI_SLOT_TEXT_VOFFSET, PANEL_SLOT_WIDTH, PANEL_SLOT_HEIGHT, PANEL_SLOT_WIDTH, PANEL_SLOT_HEIGHT, 256, 256,
 					colorRed, colorGreen, colorBlue, colorAlpha);
 		}
 		
@@ -322,7 +320,7 @@ public class LogicPanel {
 //			}
 //		}
 		
-		private void drawCriteriaMode(PoseStack matrixStackIn, Minecraft mc, LogicMode mode) {
+		private void drawCriteriaMode(GuiGraphics graphics, Minecraft mc, LogicMode mode) {
 			int textX = GUI_MODE_ICON_TEXT_HOFFSET;
 			switch (mode) {
 			case ALWAYS:
@@ -341,9 +339,8 @@ public class LogicPanel {
 			
 			}
 			
-			RenderSystem.setShaderTexture(0, TEXT);
 			RenderSystem.enableBlend();
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, 1, 1,
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, 1, 1,
 					textX, GUI_MODE_ICON_TEXT_VOFFSET,
 					PANEL_MODE_WIDTH, PANEL_MODE_HEIGHT,
 					PANEL_BUTTON_WIDTH - 2, PANEL_BUTTON_HEIGHT - 2,
@@ -351,7 +348,7 @@ public class LogicPanel {
 			RenderSystem.disableBlend();
 		}
 		
-		private void drawCriteriaOp(PoseStack matrixStackIn, Font fonter, LogicOp op) {
+		private void drawCriteriaOp(GuiGraphics graphics, Font fonter, LogicOp op) {
 			final String s;
 			switch (op) {
 			case EQUAL:
@@ -367,7 +364,7 @@ public class LogicPanel {
 			}
 			
 			final int sWidth = fonter.width(s);
-			fonter.draw(matrixStackIn, s, (PANEL_BUTTON_WIDTH + -sWidth) / 2, 1 + (PANEL_BUTTON_HEIGHT - fonter.lineHeight) / 2, 0xFFFFFFFF);
+			graphics.drawString(fonter, s, (PANEL_BUTTON_WIDTH + -sWidth) / 2, 1 + (PANEL_BUTTON_HEIGHT - fonter.lineHeight) / 2, 0xFFFFFFFF, false);
 		}
 		
 		protected boolean mouseClicked(int mouseX, int mouseY, int mouseButton, int guiLeft, int guiTop) throws IOException {
@@ -411,7 +408,7 @@ public class LogicPanel {
 			}
 			
 			@Override
-			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
+			public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
 				final int x = getX();
 				final int y = getY();
 				final Minecraft mc = Minecraft.getInstance();
@@ -426,17 +423,17 @@ public class LogicPanel {
 				
 				RenderSystem.setShaderTexture(0, TEXT);
 				RenderSystem.enableBlend();
-				matrixStackIn.pushPose();
-				matrixStackIn.translate(x, y, 0);
-				RenderFuncs.blit(matrixStackIn, 0, 0,
+				graphics.pose().pushPose();
+				graphics.pose().translate(x, y, 0);
+				RenderFuncs.blit(graphics, 0, 0,
 						textX, GUI_BUTTON_TEXT_VOFFSET,
 						PANEL_BUTTON_WIDTH, PANEL_BUTTON_HEIGHT,
 						colorRed, colorGreen, colorBlue, colorAlpha);
 				
 				// Then draw mode
 				LogicMode mode = panel.comp.getLogicMode();
-				drawCriteriaMode(matrixStackIn, mc, mode);
-				matrixStackIn.popPose();
+				drawCriteriaMode(graphics, mc, mode);
+				graphics.pose().popPose();
 				RenderSystem.disableBlend();
 			}
 			
@@ -470,7 +467,7 @@ public class LogicPanel {
 			}
 			
 			@Override
-			public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float partialTicks) {
+			public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
 				if (!this.visible) {
 					return;
 				}
@@ -489,16 +486,16 @@ public class LogicPanel {
 				
 				RenderSystem.setShaderTexture(0, TEXT);
 				RenderSystem.enableBlend();
-				matrixStackIn.pushPose();
-				matrixStackIn.translate(x, y, 0);
-				RenderFuncs.blit(matrixStackIn, 0, 0,
+				graphics.pose().pushPose();
+				graphics.pose().translate(x, y, 0);
+				RenderFuncs.blit(graphics, 0, 0,
 						textX, GUI_BUTTON_TEXT_VOFFSET,
 						PANEL_BUTTON_WIDTH, PANEL_BUTTON_HEIGHT,
 						colorRed, colorGreen, colorBlue, colorAlpha);
 				
 				// Then draw mode
-				drawCriteriaOp(matrixStackIn, mc.font, panel.comp.getLogicOp());
-				matrixStackIn.popPose();
+				drawCriteriaOp(graphics, mc.font, panel.comp.getLogicOp());
+				graphics.pose().popPose();
 				RenderSystem.disableBlend();
 			}
 			
@@ -517,7 +514,7 @@ public class LogicPanel {
 		}
 
 		@Override
-		public void renderWidget(PoseStack p_268228_, int p_268034_, int p_268009_, float p_268085_) {
+		public void renderWidget(GuiGraphics graphics, int p_268034_, int p_268009_, float p_268085_) {
 			// TODO: move draw method into here?
 		}
 

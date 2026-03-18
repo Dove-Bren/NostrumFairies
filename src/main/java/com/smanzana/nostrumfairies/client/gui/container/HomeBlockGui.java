@@ -6,8 +6,6 @@ import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.FairyContainers;
 import com.smanzana.nostrumfairies.client.gui.FeySlotIcon;
@@ -24,7 +22,7 @@ import com.smanzana.nostrummagica.util.ContainerUtil;
 import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
@@ -236,7 +234,7 @@ public class HomeBlockGui {
 			}
 		}
 		
-		private void drawSummary(PoseStack matrixStackIn, int x, int y) {
+		private void drawSummary(GuiGraphics graphics, int x, int y) {
 			/* Elven Residence - The beautiful rose
 			 * 0/1 Residents      Healthy Aether     5% Growth
 			 */
@@ -257,16 +255,17 @@ public class HomeBlockGui {
 				slot.isItemDisplay = true;
 			}
 			
+			final var matrixStackIn = graphics.pose();
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(x + 5, y + 2, 0);
 			
-			font.drawShadow(matrixStackIn, name, 0, 0, 0xFFFFFFFF);
+			graphics.drawString(font, name, 0, 0, 0xFFFFFFFF, true);
 			
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(0, 14, 0);
 			matrixStackIn.scale(scale, scale, scale);
-			font.draw(matrixStackIn, String.format("%.0f%% Growth", (container.home.getGrowth() * 100)),
-					0, 0, 0xFFA0A0A0);
+			graphics.drawString(font, String.format("%.0f%% Growth", (container.home.getGrowth() * 100)),
+					0, 0, 0xFFA0A0A0, false);
 			matrixStackIn.popPose();
 			
 			
@@ -274,29 +273,28 @@ public class HomeBlockGui {
 			
 			matrixStackIn.translate(0, 26, 0);
 			matrixStackIn.scale(scale, scale, scale);
-			font.draw(matrixStackIn, count + "/" + maxcount + " Residents",
-					0, 0, 0xFFA0A0A0);
+			graphics.drawString(font, count + "/" + maxcount + " Residents",
+					0, 0, 0xFFA0A0A0, false);
 			
 			String str = getAetherDescription(container.home.getAetherLevel());
-			font.draw(matrixStackIn, str,
-					215 - (font.width(str)), 0, 0xFFA0A0A0);
+			graphics.drawString(font, str,
+					215 - (font.width(str)), 0, 0xFFA0A0A0, false);
 			matrixStackIn.popPose();
 
 			matrixStackIn.popPose();
 		}
 		
-		private void drawListItem(PoseStack matrixStackIn, int x, int y, boolean hasStone, boolean mouseOver, @Nullable FeyAwayRecord record) {
-			RenderSystem.setShaderTexture(0, TEXT);
-			blit(matrixStackIn, x, y, GUI_TEXT_LIST_ITEM_HOFFSET + (mouseOver ? GUI_LIST_ITEM_WIDTH : 0), GUI_TEXT_LIST_ITEM_vOFFSET,
+		private void drawListItem(GuiGraphics graphics, int x, int y, boolean hasStone, boolean mouseOver, @Nullable FeyAwayRecord record) {
+			graphics.blit(TEXT, x, y, GUI_TEXT_LIST_ITEM_HOFFSET + (mouseOver ? GUI_LIST_ITEM_WIDTH : 0), GUI_TEXT_LIST_ITEM_vOFFSET,
 					GUI_LIST_ITEM_WIDTH, GUI_LIST_ITEM_HEIGHT);
 			
 			if (hasStone) {
 				if (record == null) {
 					// Show a 'VACANT' notice lol
 					String str = "Vacant";
-					this.font.drawShadow(matrixStackIn, "Vacant",
+					graphics.drawString(font, "Vacant",
 							x + (GUI_LIST_ITEM_WIDTH - font.width(str)) / 2,
-							y + 1 + ((GUI_LIST_ITEM_HEIGHT - font.lineHeight) / 2), 0xFFFFFFFF);
+							y + 1 + ((GUI_LIST_ITEM_HEIGHT - font.lineHeight) / 2), 0xFFFFFFFF, false);
 				} else {
 					// display information about the fey for selection
 					String name = record.name;
@@ -311,23 +309,23 @@ public class HomeBlockGui {
 						name = name.substring(0, index) + "...";
 					}
 					
-					matrixStackIn.pushPose();
-					matrixStackIn.translate(x + 2, y + 1 + ((GUI_LIST_ITEM_HEIGHT - font.lineHeight) / 2) / .75f, 0);
-					matrixStackIn.scale(.75f, .75f, .75f);
-					this.font.drawShadow(matrixStackIn, name, 0, 0, 0xFFFFFFFF);
-					matrixStackIn.popPose();
+					graphics.pose().pushPose();
+					graphics.pose().translate(x + 2, y + 1 + ((GUI_LIST_ITEM_HEIGHT - font.lineHeight) / 2) / .75f, 0);
+					graphics.pose().scale(.75f, .75f, .75f);
+					graphics.drawString(font, name, 0, 0, 0xFFFFFFFF, true);
+					graphics.pose().popPose();
 				}
 			}
 		}
 		
-		private void drawList(PoseStack matrixStackIn, int x, int y, int mouseIndex) {
+		private void drawList(GuiGraphics graphics, int x, int y, int mouseIndex) {
 			for (int i = 0; i < container.home.getTotalSlots(); i++) {
 				@Nullable FeyAwayRecord fey = (i >= feyArray.length ? null : feyArray[i]);
-				drawListItem(matrixStackIn, x, y + (i * GUI_LIST_ITEM_HEIGHT), container.home.getSlotInventory().hasStone(i), mouseIndex == i, fey);
+				drawListItem(graphics, x, y + (i * GUI_LIST_ITEM_HEIGHT), container.home.getSlotInventory().hasStone(i), mouseIndex == i, fey);
 			}
 		}
 		
-		private void drawDetails(PoseStack matrixStackIn, int x, int y, @Nullable FeyAwayRecord record) {
+		private void drawDetails(GuiGraphics graphics, int x, int y, @Nullable FeyAwayRecord record) {
 			if (record == null) {
 				return;
 			}
@@ -345,7 +343,7 @@ public class HomeBlockGui {
 			}
 			
 			// -> Backplate
-			RenderFuncs.drawRect(matrixStackIn, x, y, x + GUI_DETAILS_WIDTH, y + previewSize + previewMargin + previewMargin, 0x40000000);
+			RenderFuncs.drawRect(graphics, x, y, x + GUI_DETAILS_WIDTH, y + previewSize + previewMargin + previewMargin, 0x40000000);
 
 			// -> Name
 			String name = record.name;
@@ -360,10 +358,11 @@ public class HomeBlockGui {
 				name = name.substring(0, index) + "...";
 			}
 			
+			final var matrixStackIn = graphics.pose();			
 			matrixStackIn.pushPose();
 			matrixStackIn.translate(x + 2 + (nameSpace - (font.width(name) * nameScale)) / 2, y + 5, 0);
 			matrixStackIn.scale(nameScale, nameScale, nameScale);
-			this.font.drawShadow(matrixStackIn, name, 0, 0, 0xFFFFFFFF);
+			graphics.drawString(font, name, 0, 0, 0xFFFFFFFF, true);
 			matrixStackIn.popPose();
 			
 			if (record.cache != null) {
@@ -373,7 +372,7 @@ public class HomeBlockGui {
 				matrixStackIn.pushPose();
 				matrixStackIn.translate(x + 2 + (nameSpace - (font.width(name) * nameScale)) / 2, y + 5 + 11, 0);
 				matrixStackIn.scale(nameScale, nameScale, nameScale);
-				this.font.draw(matrixStackIn, name, 0, 0, 0xFFF0A0FF);
+				graphics.drawString(font, name, 0, 0, 0xFFF0A0FF, false);
 				matrixStackIn.popPose();
 				
 				// -> Status
@@ -381,7 +380,7 @@ public class HomeBlockGui {
 				matrixStackIn.pushPose();
 				matrixStackIn.translate(x + (GUI_DETAILS_WIDTH - (font.width(name) * nameScale)) / 2, y + 29, 0);
 				matrixStackIn.scale(nameScale, nameScale, nameScale);
-				this.font.draw(matrixStackIn, name, 0, 0, 0xFFE0E0E0);
+				graphics.drawString(font, name, 0, 0, 0xFFE0E0E0, false);
 				matrixStackIn.popPose();
 				
 				// -> Activity report
@@ -389,11 +388,11 @@ public class HomeBlockGui {
 				matrixStackIn.pushPose();
 				matrixStackIn.translate(x + (GUI_DETAILS_WIDTH - (font.width(name) * nameScale)) / 2, y + 37, 0);
 				matrixStackIn.scale(nameScale, nameScale, nameScale);
-				this.font.draw(matrixStackIn, name, 0, 0, 0xFFE0E0E0);
+				graphics.drawString(font, name, 0, 0, 0xFFE0E0E0, false);
 				matrixStackIn.popPose();
 				
 				// render preview
-				RenderFuncs.drawRect(matrixStackIn, x + GUI_DETAILS_WIDTH - (previewMargin + previewSize), y + previewMargin,
+				RenderFuncs.drawRect(graphics, x + GUI_DETAILS_WIDTH - (previewMargin + previewSize), y + previewMargin,
 						x + GUI_DETAILS_WIDTH - (previewMargin), y + (previewMargin + previewSize),
 						0xFFAAAAAA);
 				//RenderHelper.disableStandardItemLighting();
@@ -402,7 +401,7 @@ public class HomeBlockGui {
 				float length = Math.max(fey.getBbHeight(), fey.getBbWidth());
 				int scale = (int) Math.floor((previewSize - 2) / (length));
 				{
-					InventoryScreen.renderEntityInInventoryFollowsMouse(matrixStackIn, x + GUI_DETAILS_WIDTH - ((previewSize / 2) + previewMargin),
+					InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, x + GUI_DETAILS_WIDTH - ((previewSize / 2) + previewMargin),
 						y + (previewMargin + previewSize),
 						scale, 0, 0, fey);
 				}
@@ -417,12 +416,11 @@ public class HomeBlockGui {
 						for (int i = 0; i < cells; i++) {
 							int cellX = x + offsetX + (i * GUI_INV_CELL_LENGTH);
 							int cellY = y + 62;
-							RenderSystem.setShaderTexture(0, TEXT);
-							RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, cellX, cellY,
+							RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(graphics, TEXT, cellX, cellY,
 									GUI_TEXT_LIST_ITEM_HOFFSET, GUI_TEXT_LIST_ITEM_vOFFSET + GUI_LIST_ITEM_HEIGHT,
 									GUI_INV_CELL_LENGTH, GUI_INV_CELL_LENGTH, 256, 256);
-				            Minecraft.getInstance().getItemRenderer().renderAndDecorateItem(matrixStackIn, this.mc.player, items.get(i), cellX + 1, cellY + 1, 0);
-				            Minecraft.getInstance().getItemRenderer().renderGuiItemDecorations(matrixStackIn, this.font, items.get(i), cellX + 1, cellY + 1, null);
+							graphics.renderItem(this.mc.player, items.get(i), cellX + 1, cellY + 1, 0);
+							graphics.renderItemDecorations(this.font, items.get(i), cellX + 1, cellY + 1, null);
 						}
 					}
 				}
@@ -431,48 +429,48 @@ public class HomeBlockGui {
 				matrixStackIn.pushPose();
 				matrixStackIn.translate(x + (GUI_DETAILS_WIDTH - (font.width(name) * nameScale)) / 2, y + 29, 0);
 				matrixStackIn.scale(nameScale, nameScale, nameScale);
-				this.font.draw(matrixStackIn, name, 0, 0, 0xFFE0E0E0);
+				graphics.drawString(font, name, 0, 0, 0xFFE0E0E0, false);
 				matrixStackIn.popPose();
 			}
 		}
 		
-		private void drawSlots(PoseStack matrixStackIn) {
+		private void drawSlots(GuiGraphics graphics) {
 			int horizontalMargin = (width - imageWidth) / 2;
 			int verticalMargin = (height - imageHeight) / 2;
-			matrixStackIn.pushPose();
-			matrixStackIn.translate(horizontalMargin, verticalMargin, 0);
+			graphics.pose().pushPose();
+			graphics.pose().translate(horizontalMargin, verticalMargin, 0);
 			for (ResidentSlot slot : container.residentSlots) {
 				if (slot.isSlotActive()) {
 					float scale = (12f / 16f) ;
-					FeySoulIcon.draw(matrixStackIn, slot, scale);
+					FeySoulIcon.draw(graphics, slot, scale);
 				}
 			}
 			for (SpecializationSlot slot : container.specializationSlots) {
 				if (slot.isSlotActive()) {
 					float scale = 1f;
-					FeySlotIcon.draw(matrixStackIn, slot, scale);
+					FeySlotIcon.draw(graphics, slot, scale);
 				}
 			}
 			for (FeyStoneContainerSlot slot : container.upgradeSlots) {
 				float scale = 1f;
-				FeySlotIcon.draw(matrixStackIn, slot, scale);
+				FeySlotIcon.draw(graphics, slot, scale);
 			}
-			matrixStackIn.popPose();
+			graphics.pose().popPose();
 		}
 		
-		private void drawSummaryOverlay(PoseStack matrixStackIn, int mouseX, int mouseY) {
+		private void drawSummaryOverlay(GuiGraphics graphics, int mouseX, int mouseY) {
 			//26
 			//215 - string length x
 			
 			if (mouseY > (GUI_LIST_VOFFSET + -5 + -10) && mouseX > 115 && mouseX < (GUI_UPGRADE_HOFFSET - 5) && mouseY < (GUI_LIST_VOFFSET - 5)) {
-				this.renderTooltip(matrixStackIn, Component.literal(
+				graphics.renderTooltip(font, Component.literal(
 						container.home.getAether() + "/" + container.home.getAetherCapacity()
 						), mouseX, mouseY);
 			}
 		}
 		
 		@Override
-		protected void renderBg(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			
 			int horizontalMargin = (width - imageWidth) / 2;
 			int verticalMargin = (height - imageHeight) / 2;
@@ -480,19 +478,17 @@ public class HomeBlockGui {
 			
 			setIsItemRender(true);
 			
-			RenderSystem.setShaderTexture(0, TEXT);
-			
-			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT, 256, 256);
+			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(graphics, TEXT, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT, 256, 256);
 			
 			refreshFeyArray();
-			drawSummary(matrixStackIn, horizontalMargin + GUI_INFO_HOFFSET, verticalMargin + GUI_INFO_VOFFSET);
-			drawList(matrixStackIn, horizontalMargin + GUI_LIST_HOFFSET, verticalMargin + GUI_LIST_VOFFSET, mouseIndex);
-			drawDetails(matrixStackIn, horizontalMargin + GUI_DETAILS_HOFFSET, verticalMargin + GUI_DETAILS_VOFFSET, getSelected());
-			drawSlots(matrixStackIn);
+			drawSummary(graphics, horizontalMargin + GUI_INFO_HOFFSET, verticalMargin + GUI_INFO_VOFFSET);
+			drawList(graphics, horizontalMargin + GUI_LIST_HOFFSET, verticalMargin + GUI_LIST_VOFFSET, mouseIndex);
+			drawDetails(graphics, horizontalMargin + GUI_DETAILS_HOFFSET, verticalMargin + GUI_DETAILS_VOFFSET, getSelected());
+			drawSlots(graphics);
 		}
 		
 		@Override
-		protected void renderLabels(PoseStack matrixStackIn, int mouseX, int mouseY) {
+		protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
 			//super.drawGuiContainerForegroundLayer(matrixStackIn, mouseX, mouseY);
 			
 			setIsItemRender(false);
@@ -502,7 +498,7 @@ public class HomeBlockGui {
 			
 			if (mouseX >= horizontalMargin + GUI_INFO_HOFFSET && mouseX <= horizontalMargin + GUI_UPGRADE_HOFFSET
 					&& mouseY >= verticalMargin + GUI_INFO_VOFFSET && mouseY <= verticalMargin + GUI_LIST_VOFFSET) {
-				drawSummaryOverlay(matrixStackIn, mouseX - horizontalMargin, mouseY - verticalMargin);
+				drawSummaryOverlay(graphics, mouseX - horizontalMargin, mouseY - verticalMargin);
 			}
 		}
 		
@@ -661,7 +657,7 @@ public class HomeBlockGui {
 					BlockPos center = te.getBlockPos();
 					for (BlockPos pos : new BlockPos[] {center.north(), center.south(), center.west(), center.east()}) {
 						BlockState state = world.getBlockState(pos);
-						if (!state.getMaterial().blocksMotion()) {
+						if (!state.blocksMotion()) {
 							spot = pos;
 							break;
 						}

@@ -30,7 +30,7 @@ public class EntityDwarfCrafter extends EntityDwarf {
 			// TODO require a specialization
 			LogisticsTaskWorkBlock work = (LogisticsTaskWorkBlock) task;
 			
-			if (work.getWorld() != this.level) {
+			if (work.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -41,7 +41,7 @@ public class EntityDwarfCrafter extends EntityDwarf {
 			}
 			
 			// Dwarves only want to work at ones from dwarf blocks
-			BlockState block = level.getBlockState(target);
+			BlockState block = level().getBlockState(target);
 			if (block == null || !(block.getBlock() instanceof CraftingBlockDwarf)) {
 				return false;
 			}
@@ -119,6 +119,6 @@ public class EntityDwarfCrafter extends EntityDwarf {
 	
 	@Override
 	protected void playWorkSound() {
-		level.playLocalSound(getX(), getY(), getZ(), SoundEvents.ANVIL_PLACE, SoundSource.NEUTRAL, .8f, 1.6f, false);
+		level().playLocalSound(getX(), getY(), getZ(), SoundEvents.ANVIL_PLACE, SoundSource.NEUTRAL, .8f, 1.6f, false);
 	}
 }

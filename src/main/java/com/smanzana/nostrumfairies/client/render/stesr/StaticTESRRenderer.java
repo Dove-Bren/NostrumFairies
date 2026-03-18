@@ -17,6 +17,7 @@ import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexBuffer;
+import com.mojang.blaze3d.vertex.VertexBuffer.Usage;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.utils.Location;
@@ -178,7 +179,7 @@ public class StaticTESRRenderer {
 		final PoseStack fakeStack = new PoseStack(); // identity
 		
 		if (bufferIn == null) {
-			bufferIn = new VertexBuffer(); // render.getRenderFormat(te)
+			bufferIn = new VertexBuffer(Usage.DYNAMIC); // render.getRenderFormat(te)
 		}
 		
 		BufferBuilder builder = new BufferBuilder(4096);

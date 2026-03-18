@@ -247,7 +247,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 				
 				if (owner instanceof Player) {
 					this.buildPlanner.setInventory(((Player) owner).getInventory());
-					this.buildPlanner.setWorld(owner.level);
+					this.buildPlanner.setWorld(owner.level());
 				}
 			}
 		}
@@ -262,7 +262,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 			for (int z = -BUILD_SCAN_RADIUS; z <= BUILD_SCAN_RADIUS; z++)
 			for (int y = -BUILD_SCAN_RADIUS; y <= BUILD_SCAN_RADIUS; y++) {
 				cursor.set(owner.getX() + x, owner.getY() + y, owner.getZ() + z);
-				BlockState state = owner.level.getBlockState(cursor);
+				BlockState state = owner.level().getBlockState(cursor);
 				if (state != null && state.getBlock() instanceof TemplateBlock) {
 					builds.add(cursor.immutable());
 				}
@@ -292,7 +292,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 		
 		if (owner instanceof Player player) {
 			this.buildPlanner.setInventory(player.getInventory());
-			this.buildPlanner.setWorld(owner.level);
+			this.buildPlanner.setWorld(owner.level());
 		}
 		
 		ticksExisted++;
@@ -364,7 +364,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 								}
 							} else {
 								// Otherwise get all networks and use the closest
-								NostrumFairies.instance.getLogisticsRegistry().getLogisticsNetworksFor(owner.level, owner.blockPosition().immutable(), tickNetworks);
+								NostrumFairies.instance.getLogisticsRegistry().getLogisticsNetworksFor(owner.level(), owner.blockPosition().immutable(), tickNetworks);
 							}
 						}
 						
@@ -398,7 +398,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 						if (network == null) {
 							if (pullItems != null || pushItems != null) {
 								// Find the network to use this tick
-								network = findUsefulNetwork(tickNetworks, pullItems, pushItems, owner.level, owner.blockPosition());
+								network = findUsefulNetwork(tickNetworks, pullItems, pushItems, owner.level(), owner.blockPosition());
 							}
 						}
 						
@@ -469,7 +469,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 							continue;
 						}
 						
-						deployFairy(i, type, gael, (ServerLevel) owner.level, owner.getX(), owner.getY(), owner.getZ());
+						deployFairy(i, type, gael, (ServerLevel) owner.level(), owner.getX(), owner.getY(), owner.getZ());
 					}
 				}
 			}
@@ -502,7 +502,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 						continue;
 					}
 					
-					FairyGael.regenFairy((ServerLevel) owner.level, gael, 1f);
+					FairyGael.regenFairy((ServerLevel) owner.level(), gael, 1f);
 				}
 			}
 		}
@@ -510,7 +510,7 @@ public class NostrumFeyCapability implements INostrumFeyCapability {
 	
 	@SubscribeEvent
 	public void onEntityTick(LivingTickEvent event) {
-		if (event.getEntity() == this.owner && !owner.level.isClientSide) {
+		if (event.getEntity() == this.owner && !owner.level().isClientSide()) {
 			this.tick();
 		}
 	}

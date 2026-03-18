@@ -3,7 +3,6 @@ package com.smanzana.nostrumfairies.client.gui.container;
 import javax.annotation.Nonnull;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.FairyContainers;
 import com.smanzana.nostrumfairies.client.gui.container.LogicContainer.LogicGuiContainer;
@@ -14,6 +13,7 @@ import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.Inventories;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -205,55 +205,56 @@ public class OutputChestGui {
 			panelGui.init(mc, leftPos, topPos);
 		}
 		
-		private void drawStatus(PoseStack matrixStackIn, float partialTicks, boolean available) {
+		private void drawStatus(GuiGraphics graphics, float partialTicks, boolean available) {
 			float alpha = (float) (.5f + (.25f * Math.sin(Math.PI * (double)(System.currentTimeMillis() % 1000) / 1000.0)));
 			RenderSystem.setShaderTexture(0, TEXT);
 			
 			final int text_hoffset = (available ? GUI_TEXT_WORKING_ICON_HOFFSET : GUI_TEXT_MISSING_ICON_HOFFSET);
 			final int text_voffset = 0;
 			RenderSystem.enableBlend();
-			RenderFuncs.blit(matrixStackIn, 0, 0, text_hoffset, text_voffset, GUI_INV_CELL_LENGTH, GUI_INV_CELL_LENGTH,
+			RenderFuncs.blit(graphics, 0, 0, text_hoffset, text_voffset, GUI_INV_CELL_LENGTH, GUI_INV_CELL_LENGTH,
 					1f, 1f, 1f, alpha);
 			RenderSystem.disableBlend();
 		}
 		
-		private void drawTemplate(PoseStack matrixStackIn, float partialTicks, @Nonnull ItemStack template) {
+		private void drawTemplate(GuiGraphics graphics, float partialTicks, @Nonnull ItemStack template) {
 			if (!template.isEmpty()) {
-				matrixStackIn.pushPose();
+				graphics.pose().pushPose();
 				{
 //					RenderSystem.pushMatrix();
 //					RenderSystem.multMatrix(matrixStackIn.last().pose());
 //					Minecraft.getInstance().getItemRenderer().renderGuiItem(template, 0, 0);
 //					RenderSystem.popMatrix();
-					RenderFuncs.RenderGUIItem(template, matrixStackIn);
+					RenderFuncs.RenderGUIItem(template, graphics);
 				}
-				matrixStackIn.translate(0, 0, 110);
+				graphics.pose().translate(0, 0, 110);
 				if (template.getCount() > 1) {
 					final String count = "" + template.getCount();
 					
-					this.font.drawShadow(matrixStackIn, "" + template.getCount(),
+					graphics.drawString(font, "" + template.getCount(),
 							GUI_INV_CELL_LENGTH - (this.font.width(count) + 1),
 							GUI_INV_CELL_LENGTH - (this.font.lineHeight),
-							0xFFFFFFFF);
+							0xFFFFFFFF, true);
 				}
 //				else {
 //					GlStateManager.enableAlphaTest();
 //				}
 				RenderSystem.enableBlend();
-				RenderFuncs.drawRect(matrixStackIn, 0, 0, GUI_INV_CELL_LENGTH - 2, GUI_INV_CELL_LENGTH - 2, 0xA0636259);
+				RenderFuncs.drawRect(graphics, 0, 0, GUI_INV_CELL_LENGTH - 2, GUI_INV_CELL_LENGTH - 2, 0xA0636259);
 				RenderSystem.disableBlend();
-				matrixStackIn.popPose();
+				graphics.pose().popPose();
 			}
 		}
 		
 		@Override
-		protected void renderBg(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			
 			int horizontalMargin = (width - imageWidth) / 2;
 			int verticalMargin = (height - imageHeight) / 2;
 			
-			RenderSystem.setShaderTexture(0, TEXT);
-			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT, 256, 256);
+			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(graphics, TEXT, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT, 256, 256);
+			
+			final var matrixStackIn = graphics.pose();
 			
 			// Draw templates, if needed
 			for (int i = 0; i < container.chest.getContainerSize(); i++) {
@@ -268,23 +269,23 @@ public class OutputChestGui {
 				if (container.chest.getItem(i).isEmpty()) {
 					matrixStackIn.pushPose();
 					matrixStackIn.scale(1f, 1f, .05f);
-					drawTemplate(matrixStackIn, partialTicks, container.chest.getTemplate(i));
+					drawTemplate(graphics, partialTicks, container.chest.getTemplate(i));
 					matrixStackIn.popPose();
 				}
 				
 				if (!template.isEmpty() && (stack.isEmpty() || stack.getCount() < template.getCount())) {
 					matrixStackIn.translate(0, 0, 100);
-					drawStatus(matrixStackIn, partialTicks, true);
+					drawStatus(graphics, partialTicks, true);
 				}
 				
 				matrixStackIn.popPose();
 			}
 			
-			panelGui.draw(matrixStackIn, mc, horizontalMargin, verticalMargin);
+			panelGui.draw(graphics, mc, horizontalMargin, verticalMargin);
 		}
 		
 		@Override
-		protected void renderLabels(PoseStack matrixStackIn, int mouseX, int mouseY) {
+		protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
 			//super.drawGuiContainerForegroundLayer(matrixStackIn, mouseX, mouseY);
 		}
 		

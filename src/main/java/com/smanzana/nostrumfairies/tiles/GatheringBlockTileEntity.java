@@ -150,7 +150,7 @@ public class GatheringBlockTileEntity extends LogisticsTileEntity implements Tic
 		// sqrt(3) is ~1.7321
 		
 		// Idk if this is actually faster than 6 conditionals.
-		return (e.level == this.level &&
+		return (e.level() == this.level &&
 				this.worldPosition.distToCenterSqr(e.getX(), e.getY(), e.getZ()) <=
 					Math.pow(radius * 1.7321, 2));
 	}

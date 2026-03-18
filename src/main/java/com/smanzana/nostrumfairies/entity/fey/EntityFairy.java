@@ -168,14 +168,14 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 			} else {
 				BlockPos pos = source.getPosition();
 				
-				if (!level.isEmptyBlock(pos)) {
-					if (level.isEmptyBlock(pos.north())) {
+				if (!level().isEmptyBlock(pos)) {
+					if (level().isEmptyBlock(pos.north())) {
 						pos = pos.north();
-					} else if (level.isEmptyBlock(pos.south())) {
+					} else if (level().isEmptyBlock(pos.south())) {
 						pos = pos.south();
-					} else if (level.isEmptyBlock(pos.east())) {
+					} else if (level().isEmptyBlock(pos.east())) {
 						pos = pos.east();
-					} else if (level.isEmptyBlock(pos.west())) {
+					} else if (level().isEmptyBlock(pos.west())) {
 						pos = pos.west();
 					} else {
 						pos = pos.above();
@@ -209,14 +209,14 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 			} else {
 				BlockPos pos = source.getPosition();
 				
-				if (!level.isEmptyBlock(pos)) {
-					if (level.isEmptyBlock(pos.north())) {
+				if (!level().isEmptyBlock(pos)) {
+					if (level().isEmptyBlock(pos.north())) {
 						pos = pos.north();
-					} else if (level.isEmptyBlock(pos.south())) {
+					} else if (level().isEmptyBlock(pos.south())) {
 						pos = pos.south();
-					} else if (level.isEmptyBlock(pos.east())) {
+					} else if (level().isEmptyBlock(pos.east())) {
 						pos = pos.east();
-					} else if (level.isEmptyBlock(pos.west())) {
+					} else if (level().isEmptyBlock(pos.west())) {
 						pos = pos.west();
 					} else {
 						pos = pos.above();
@@ -251,8 +251,8 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 	}
 	
 	protected void dropItem() {
-		ItemEntity item = new ItemEntity(this.level, getX(), getY(), getZ(), getHeldItem());
-		level.addFreshEntity(item);
+		ItemEntity item = new ItemEntity(this.level(), getX(), getY(), getZ(), getHeldItem());
+		level().addFreshEntity(item);
 		this.entityData.set(DATA_HELD_ITEM, ItemStack.EMPTY);
 	}
 
@@ -291,7 +291,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 		if (!heldItem.isEmpty()) {
 			LogisticsNetwork network = this.getLogisticsNetwork();
 			if (network != null) {
-				@Nullable ILogisticsComponent storage = network.getStorageForItem(level, blockPosition(), heldItem);
+				@Nullable ILogisticsComponent storage = network.getStorageForItem(level(), blockPosition(), heldItem);
 				if (storage != null) {
 					ILogisticsTask task = new LogisticsTaskDepositItem(this, "Returning item", heldItem.copy());
 					network.getTaskRegistry().register(task, null);
@@ -331,7 +331,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 //					if (targ.getY() < 256) {
 //						targ = targ.up();
 //					}
-					while (targ.getY() < 256 && !level.isEmptyBlock(targ)) {
+					while (targ.getY() < 256 && !level().isEmptyBlock(targ)) {
 						targ = targ.above();
 					}
 					
@@ -344,7 +344,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 							airBlock = airBlock.above();
 						}
 						
-						if (!level.isEmptyBlock(airBlock)) {
+						if (!level().isEmptyBlock(airBlock)) {
 							targ = null;
 							break;
 						}
@@ -391,7 +391,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
-							while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+							while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 								targ = targ.below();
 							}
 							if (targ.getY() < 256) {
@@ -407,7 +407,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 									airBlock = airBlock.above();
 								}
 								
-								if (!level.isEmptyBlock(airBlock)) {
+								if (!level().isEmptyBlock(airBlock)) {
 									targ = null;
 									break;
 								}
@@ -451,14 +451,14 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 								this.getMoveControl().setWantedPosition(moveEntity.getX(), moveEntity.getY(), moveEntity.getZ(), 1.0f);
 							//}
 						} else {
-							if (!level.isEmptyBlock(movePos)) {
-								if (level.isEmptyBlock(movePos.north())) {
+							if (!level().isEmptyBlock(movePos)) {
+								if (level().isEmptyBlock(movePos.north())) {
 									movePos = movePos.north();
-								} else if (level.isEmptyBlock(movePos.south())) {
+								} else if (level().isEmptyBlock(movePos.south())) {
 									movePos = movePos.south();
-								} else if (level.isEmptyBlock(movePos.east())) {
+								} else if (level().isEmptyBlock(movePos.east())) {
 									movePos = movePos.east();
-								} else if (level.isEmptyBlock(movePos.west())) {
+								} else if (level().isEmptyBlock(movePos.west())) {
 									movePos = movePos.west();
 								} else {
 									movePos = movePos.above();
@@ -674,7 +674,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 	@Override
 	protected void onCientTick() {
 		int color = 0x40CCFFDD;
-		NostrumParticles.GLOW_ORB.spawn(level, new SpawnParams(
+		NostrumParticles.GLOW_ORB.spawn(level(), new SpawnParams(
 				1, getX(), getY() + getBbHeight()/2f, getZ(), 0, 40, 0,
 				new Vec3(random.nextFloat() * .025 - .0125, random.nextFloat() * .025 - .0125, random.nextFloat() * .025 - .0125), null
 				).color(color));
@@ -724,11 +724,11 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 	}
 	
 	public EntityPersonalFairy promotoToPersonal() {
-		if (level.isClientSide) {
+		if (level().isClientSide()) {
 			return null;
 		}
 		
-		EntityPersonalFairy replacement = new EntityPersonalFairy(FairyEntities.PersonalFairy.get(), level);
+		EntityPersonalFairy replacement = new EntityPersonalFairy(FairyEntities.PersonalFairy.get(), level());
 		
 		// Kill this entity and add the other one
 		if (this.getHome() != null) {
@@ -736,7 +736,7 @@ public class EntityFairy extends EntityFeyBase implements IItemCarrierFey {
 		}
 		replacement.copyFrom(this);
 		this.discard();
-		level.addFreshEntity(replacement);
+		level().addFreshEntity(replacement);
 		
 		return replacement;
 	}

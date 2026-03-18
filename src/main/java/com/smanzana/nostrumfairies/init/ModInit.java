@@ -87,6 +87,7 @@ public class ModInit {
 		FeyEffects.EFFECTS.register(bus);
 		FairyEntities.ENTITIES.register(bus);
 		FairyItems.ITEMS.register(bus);
+		FairyItems.TABS.register(bus);
 		FairyLootMods.LOOT_MODS.register(bus);
 		FairyContainers.MENU_TYPES.register(bus);
 		FairyTileEntities.BLOCKENTITIES.register(bus);

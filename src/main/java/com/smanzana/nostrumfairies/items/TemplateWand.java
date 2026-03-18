@@ -281,7 +281,7 @@ public class TemplateWand extends Item implements ILoreTagged, IBlueprintHolder,
 	
 	public static void HandleScroll(Player player, ItemStack stack, boolean forward) {
 		// On client, just send to server
-		if (player.level.isClientSide) {
+		if (player.level().isClientSide()) {
 			NetworkHandler.sendToServer(new TemplateWandUpdate(WandUpdateType.SCROLL, forward));
 			return;
 		}
@@ -312,7 +312,7 @@ public class TemplateWand extends Item implements ILoreTagged, IBlueprintHolder,
 	}
 	
 	public static void HandleModeChange(Player player, ItemStack stack, boolean forward) {
-		if (player.level.isClientSide) {
+		if (player.level().isClientSide()) {
 			NetworkHandler.sendToServer(new TemplateWandUpdate(WandUpdateType.MODE, forward));
 			return;
 		}

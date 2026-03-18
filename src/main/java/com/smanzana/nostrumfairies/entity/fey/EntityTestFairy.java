@@ -227,7 +227,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 		if (task instanceof LogisticsTaskPlantItem) {
 			LogisticsTaskPlantItem plant = (LogisticsTaskPlantItem) task;
 			
-			if (plant.getWorld() != this.level) {
+			if (plant.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -278,8 +278,8 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 			if (heldItem.isEmpty()) {
 				continue;
 			}
-			ItemEntity item = new ItemEntity(this.level, getX(), getY(), getZ(), heldItem);
-			level.addFreshEntity(item);
+			ItemEntity item = new ItemEntity(this.level(), getX(), getY(), getZ(), heldItem);
+			level().addFreshEntity(item);
 		}
 		inventory.clearContent();
 	}
@@ -320,7 +320,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 			if (!held.isEmpty()) {
 				LogisticsNetwork network = this.getLogisticsNetwork();
 				if (network != null) {
-					@Nullable ILogisticsComponent storage = network.getStorageForItem(level, blockPosition(), held);
+					@Nullable ILogisticsComponent storage = network.getStorageForItem(level(), blockPosition(), held);
 					if (storage != null) {
 						ILogisticsTask task = new LogisticsTaskDepositItem(this, "Returning item", held.copy());
 						network.getTaskRegistry().register(task, null);
@@ -355,7 +355,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 							center.getX() + (Math.cos(angle) * dist),
 							center.getY() + (Math.cos(tilt) * dist),
 							center.getZ() + (Math.sin(angle) * dist)));
-					while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+					while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 						targ = targ.below();
 					}
 					if (targ.getY() < 256) {
@@ -371,7 +371,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 							airBlock = airBlock.above();
 						}
 						
-						if (!level.isEmptyBlock(airBlock)) {
+						if (!level().isEmptyBlock(airBlock)) {
 							targ = null;
 							break;
 						}
@@ -394,7 +394,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 		
 		// Mining dwarves should place down lights in the mines and refresh those around them
 		if (task instanceof LogisticsTaskMineBlock && this.tickCount % 5 == 0) {
-			if (!this.level.canSeeSkyFromBelowWater(this.blockPosition())) {
+			if (!this.level().canSeeSkyFromBelowWater(this.blockPosition())) {
 				// No light from the 'sky' which means we're underground
 				// Refreseh magic lights around. Then see if it's too dark
 				BlockState state;
@@ -403,17 +403,17 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 				for (int y = -1; y <= 1; y++)
 				for (int z = -1; z <= 1; z++) {
 					cursor.set(x, y, z);
-					state = level.getBlockState(cursor);
+					state = level().getBlockState(cursor);
 					if (state != null && state.getBlock() instanceof MagicLight) {
-						FairyBlocks.magicLightBright.get().refresh(level, cursor.immutable());
+						FairyBlocks.magicLightBright.get().refresh(level(), cursor.immutable());
 					}
 				}
 				
-				if (this.level.getBrightness(LightLayer.BLOCK, this.blockPosition()) < 8) {
-					if (this.level.isEmptyBlock(this.blockPosition().above().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
-					} else if (this.level.isEmptyBlock(this.blockPosition().above())) {
-						level.setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
+				if (this.level().getBrightness(LightLayer.BLOCK, this.blockPosition()) < 8) {
+					if (this.level().isEmptyBlock(this.blockPosition().above().above())) {
+						level().setBlockAndUpdate(this.blockPosition().above().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
+					} else if (this.level().isEmptyBlock(this.blockPosition().above())) {
+						level().setBlockAndUpdate(this.blockPosition().above(), FairyBlocks.magicLightBright.get().defaultBlockState());
 					}
 				}
 			}
@@ -427,7 +427,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 				break;
 			case BREAK:
 				// this is where we'd play some animation?
-				if (this.onGround) {
+				if (this.onGround()) {
 					BlockPos pos = sub.getPos();
 					double d0 = pos.getX() - this.getX();
 			        double d2 = pos.getZ() - this.getZ();
@@ -458,7 +458,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 									center.getX() + (Math.cos(angle) * dist),
 									center.getY() + (Math.cos(tilt) * dist),
 									center.getZ() + (Math.sin(angle) * dist)));
-							while (targ.getY() > 0 && level.isEmptyBlock(targ)) {
+							while (targ.getY() > 0 && level().isEmptyBlock(targ)) {
 								targ = targ.below();
 							}
 							if (targ.getY() < 256) {
@@ -474,7 +474,7 @@ public class EntityTestFairy extends EntityFeyBase implements IItemCarrierFey {
 									airBlock = airBlock.above();
 								}
 								
-								if (!level.isEmptyBlock(airBlock)) {
+								if (!level().isEmptyBlock(airBlock)) {
 									targ = null;
 									break;
 								}

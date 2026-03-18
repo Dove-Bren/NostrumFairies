@@ -179,7 +179,7 @@ public class LogisticsTaskPickupItem extends LogisticsTaskBase {
 			LogisticsNetwork network = fairy.getLogisticsNetwork();
 			if (network != null) {
 				// Find a place where we can drop off the item after we pick it up.
-				dropoffComponent = network.getStorageForItem(item.level, item.blockPosition(), item.getItem());
+				dropoffComponent = network.getStorageForItem(item.level(), item.blockPosition(), item.getItem());
 				
 				if (dropoffComponent != null) {
 					deliverTask = LogisticsSubTask.Move(dropoffComponent.getPosition());

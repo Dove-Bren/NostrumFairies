@@ -3,13 +3,12 @@ package com.smanzana.nostrumfairies.client.gui;
 import java.util.EnumMap;
 import java.util.Map;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.container.FeySoulContainerSlot;
 import com.smanzana.nostrumfairies.items.FeySoulStone.SoulStoneType;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -30,21 +29,19 @@ public final class FeySoulIcon {
 		}
 	}
 	
-	public static void draw(PoseStack matrixStackIn, int offsetX, int offsetY, float scale, SoulStoneType slot) {
+	public static void draw(GuiGraphics graphics, int offsetX, int offsetY, float scale, SoulStoneType slot) {
 		init();
 
-        RenderSystem.setShaderTexture(0, TEXTS.get(slot));
-		
-        matrixStackIn.pushPose();
-		matrixStackIn.translate(offsetX, offsetY, 0);
-		matrixStackIn.scale(scale, scale, scale);
-        RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, 0, 0, 0, 0, ICON_WIDTH, ICON_HEIGHT, ICON_WIDTH, ICON_HEIGHT);
-        matrixStackIn.popPose();
+        graphics.pose().pushPose();
+		graphics.pose().translate(offsetX, offsetY, 0);
+		graphics.pose().scale(scale, scale, scale);
+        RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(graphics, TEXTS.get(slot), 0, 0, 0, 0, ICON_WIDTH, ICON_HEIGHT, ICON_WIDTH, ICON_HEIGHT);
+        graphics.pose().popPose();
 	}
 	
-	public static void draw(PoseStack matrixStackIn, FeySoulContainerSlot slot, float scale) {
+	public static void draw(GuiGraphics graphics, FeySoulContainerSlot slot, float scale) {
 		// offset to center based on scale, since slots always have a hover of 16x16
 		int offset = (int) (16 * (1f - scale) * .5);
-		draw(matrixStackIn, slot.x + offset, slot.y + offset, scale, slot.getType());
+		draw(graphics, slot.x + offset, slot.y + offset, scale, slot.getType());
 	}
 }

@@ -8,7 +8,6 @@ import javax.annotation.Nullable;
 import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
 import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.logistics.LogisticsNetwork;
 import com.smanzana.nostrumfairies.logistics.LogisticsNetwork.ItemCacheType;
@@ -19,7 +18,7 @@ import com.smanzana.nostrumfairies.tiles.StorageMonitorTileEntity;
 import com.smanzana.nostrumfairies.utils.ItemDeepStack;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -97,35 +96,33 @@ public class StorageMonitorScreen extends Screen {
 		}
 	}
 	
-	private void drawMenuItem(PoseStack matrixStackIn, int x, int y, ItemStack request, boolean mouseOver) {
+	private void drawMenuItem(GuiGraphics graphics, int x, int y, ItemStack request, boolean mouseOver) {
 		RenderSystem.setShaderTexture(0, TEXT);
 		//RenderSystem.disableLighting();
 
 		final float value = (mouseOver ? .8f : 1f);
-		RenderFuncs.blit(matrixStackIn, x, y, GUI_TEXT_MENUITEM_HOFFSET, GUI_TEXT_MENUITEM_VOFFSET, GUI_TEXT_MENUITEM_WIDTH, GUI_TEXT_MENUITEM_HEIGHT, value, value, value, 1f);
+		RenderFuncs.blit(graphics, x, y, GUI_TEXT_MENUITEM_HOFFSET, GUI_TEXT_MENUITEM_VOFFSET, GUI_TEXT_MENUITEM_WIDTH, GUI_TEXT_MENUITEM_HEIGHT, value, value, value, 1f);
 		if (!request.isEmpty()) {
-			Minecraft.getInstance().getItemRenderer().renderGuiItem(matrixStackIn, request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET);
-			Minecraft.getInstance().getItemRenderer().renderGuiItemDecorations(matrixStackIn, this.font, request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET, request.getCount() + "");
+			graphics.renderItem(request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET);
+			graphics.renderItemDecorations(this.font, request, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET, request.getCount() + "");
 		}
 		
 		if (mouseOver) {
 			RenderSystem.enableBlend();
 			RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
-			matrixStackIn.pushPose();
-			matrixStackIn.translate(0, 0, 1000);
-			RenderFuncs.drawRect(matrixStackIn, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET,
+			graphics.pose().pushPose();
+			graphics.pose().translate(0, 0, 1000);
+			RenderFuncs.drawRect(graphics, x + GUI_TEXT_MENUITEM_SLOT_HOFFSET, y + GUI_TEXT_MENUITEM_SLOT_VOFFSET,
 					x + GUI_TEXT_MENUITEM_SLOT_HOFFSET + (GUI_INV_CELL_LENGTH - 1), y + GUI_TEXT_MENUITEM_SLOT_VOFFSET + (GUI_INV_CELL_LENGTH - 1),
 					0x60FFFFFF);
-			matrixStackIn.popPose();
+			graphics.pose().popPose();
 			RenderSystem.disableBlend();
 		}
 		
 	}
 	
-	private void drawCell(PoseStack matrixStackIn, int x, int y, @Nullable ItemDeepStack stack, boolean mouseOver) {
-		RenderSystem.setShaderTexture(0, TEXT);
-		//RenderSystem.disableLighting();
-		blit(matrixStackIn, x, y, GUI_TEXT_CELL_HOFFSET, 0, GUI_INV_CELL_LENGTH, GUI_INV_CELL_LENGTH);
+	private void drawCell(GuiGraphics graphics, int x, int y, @Nullable ItemDeepStack stack, boolean mouseOver) {
+		graphics.blit(TEXT, x, y, GUI_TEXT_CELL_HOFFSET, 0, GUI_INV_CELL_LENGTH, GUI_INV_CELL_LENGTH);
 		if (stack != null) {
 			final long countNum = stack.getCount();
 			String count;
@@ -138,42 +135,43 @@ public class StorageMonitorScreen extends Screen {
 			}
 			final int width = this.font.width(count);
 			final int height = this.font.lineHeight;
-			Minecraft.getInstance().getItemRenderer().renderGuiItem(matrixStackIn, stack.getTemplate(), x + 1, y + 1);
 			
-			matrixStackIn.pushPose();
-			matrixStackIn.translate(0, 0, 200);
-			RenderFuncs.drawRect(matrixStackIn, x + 1, y + (GUI_INV_CELL_LENGTH - 6) , x + (GUI_INV_CELL_LENGTH - 1), y + (GUI_INV_CELL_LENGTH - 1), 0x60000000);
-			matrixStackIn.translate(x + GUI_INV_CELL_LENGTH + (-2) + (-width / 2), y + GUI_INV_CELL_LENGTH + (-height / 2) - 1, 5);
-			matrixStackIn.scale(.5f, .5f, 1f);
-			this.font.drawShadow(matrixStackIn, count, 0, 0, 0xFFFFFFFF);
-			matrixStackIn.popPose();
+			graphics.renderItem(stack.getTemplate(), x + 1, y + 1);
+			
+			graphics.pose().pushPose();
+			graphics.pose().translate(0, 0, 200);
+			RenderFuncs.drawRect(graphics, x + 1, y + (GUI_INV_CELL_LENGTH - 6) , x + (GUI_INV_CELL_LENGTH - 1), y + (GUI_INV_CELL_LENGTH - 1), 0x60000000);
+			graphics.pose().translate(x + GUI_INV_CELL_LENGTH + (-2) + (-width / 2), y + GUI_INV_CELL_LENGTH + (-height / 2) - 1, 5);
+			graphics.pose().scale(.5f, .5f, 1f);
+			graphics.drawString(font, count, 0, 0, 0xFFFFFFFF, true);
+			graphics.pose().popPose();
 		}
 		
 		if (mouseOver) {
 			RenderSystem.enableBlend();
 			RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA);
 			
-			matrixStackIn.pushPose();
-			matrixStackIn.translate(0, 0, 1000);
-			RenderFuncs.drawRect(matrixStackIn, x + 1, y + 1 , x + (GUI_INV_CELL_LENGTH - 1), y + (GUI_INV_CELL_LENGTH - 1), 0x60FFFFFF);
-			matrixStackIn.popPose();
+			graphics.pose().pushPose();
+			graphics.pose().translate(0, 0, 1000);
+			RenderFuncs.drawRect(graphics, x + 1, y + 1 , x + (GUI_INV_CELL_LENGTH - 1), y + (GUI_INV_CELL_LENGTH - 1), 0x60FFFFFF);
+			graphics.pose().popPose();
 			RenderSystem.disableBlend();
 		}
 	}
 	
-	private void drawSlider(PoseStack matrixStackIn, int x, int y, boolean mouseOver) {
-		RenderSystem.setShaderTexture(0, TEXT);
-		blit(matrixStackIn, x, y, GUI_TEXT_SLIDER_HOFFSET, mouseOver ? GUI_INV_SLIDER_HEIGHT : 0, GUI_INV_SLIDER_WIDTH, GUI_INV_SLIDER_HEIGHT);
+	private void drawSlider(GuiGraphics graphics, int x, int y, boolean mouseOver) {
+		graphics.blit(TEXT, x, y, GUI_TEXT_SLIDER_HOFFSET, mouseOver ? GUI_INV_SLIDER_HEIGHT : 0, GUI_INV_SLIDER_WIDTH, GUI_INV_SLIDER_HEIGHT);
 	}
 	
 	@Override
-	public void render(PoseStack matrixStackIn, int mouseX, int mouseY, float p_73863_3_) {
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float p_73863_3_) {
 		
 		final int leftOffset = (this.width - GUI_TEXT_WIDTH) / 2; //distance from left
 		final int topOffset = (this.height - GUI_TEXT_HEIGHT) / 2;
 
 		//Minecraft.getInstance().getTextureManager().bindTexture(TEXT);
 		
+		final var matrixStackIn = graphics.pose();
 		if (monitor.getNetwork() != null) {
 			final List<ItemDeepStack> items = monitor.getNetwork().getAllCondensedNetworkItems(ItemCacheType.NET);
 			final int len = items.size();
@@ -205,7 +203,7 @@ public class StorageMonitorScreen extends Screen {
 				
 				int x = leftOffset + GUI_TOP_INV_HOFFSET + (j * GUI_INV_CELL_LENGTH);
 				int y = topOffset + GUI_TOP_INV_VOFFSET + (i * GUI_INV_CELL_LENGTH);
-				drawCell(matrixStackIn, x, y, stack,
+				drawCell(graphics, x, y, stack,
 						mouseX >= x && mouseX < x + GUI_INV_CELL_LENGTH && mouseY >= y && mouseY < y + GUI_INV_CELL_LENGTH);
 			}
 			
@@ -219,7 +217,7 @@ public class StorageMonitorScreen extends Screen {
 				
 				int x = leftOffset - (GUI_TEXT_MENUITEM_WIDTH);
 				int y = topOffset + (i * GUI_TEXT_MENUITEM_HEIGHT);
-				drawMenuItem(matrixStackIn, x, y, request, mouseX >= x && mouseX < x + GUI_TEXT_MENUITEM_WIDTH && mouseY >= y && mouseY < y + GUI_TEXT_MENUITEM_HEIGHT);
+				drawMenuItem(graphics, x, y, request, mouseX >= x && mouseX < x + GUI_TEXT_MENUITEM_WIDTH && mouseY >= y && mouseY < y + GUI_TEXT_MENUITEM_HEIGHT);
 				i++;
 			}
 			
@@ -229,16 +227,15 @@ public class StorageMonitorScreen extends Screen {
 		matrixStackIn.pushPose();
 		matrixStackIn.translate(0, 0, 1000);
 		//RenderSystem.disableLighting();
-		RenderSystem.setShaderTexture(0, TEXT);
-		blit(matrixStackIn, leftOffset, topOffset, 0, 0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT);
+		graphics.blit(TEXT, leftOffset, topOffset, 0, 0, GUI_TEXT_WIDTH, GUI_TEXT_HEIGHT);
 		int sliderX = leftOffset + GUI_INV_SLIDER_HOFFSET;
 		int sliderY = topOffset + GUI_INV_SLIDER_VOFFSET + (int) Math.ceil(GUI_INV_SLIDER_TOTAL_HEIGHT * scroll);
-		drawSlider(matrixStackIn, sliderX, sliderY,
+		drawSlider(graphics, sliderX, sliderY,
 				mouseX >= sliderX && mouseX < sliderX + GUI_INV_SLIDER_WIDTH
 				&& mouseY >= sliderY && mouseY < sliderY + GUI_INV_SLIDER_HEIGHT);
 		matrixStackIn.popPose();
 		
-		super.render(matrixStackIn, mouseX, mouseY, p_73863_3_);
+		super.render(graphics, mouseX, mouseY, p_73863_3_);
 	}
 	
 	@Override

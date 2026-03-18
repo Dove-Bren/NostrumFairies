@@ -279,7 +279,7 @@ public class LogisticsTaskDepositItem extends LogisticsTaskBase implements ILogi
 				// If this is a composite task, trust what the merge tasks have picked (and be
 				// comfy because we make sure only same-destination tasks can be merged)
 				if (this.mergedTasks == null) {
-					dropoffComponent = network.getStorageForItem(component == null ? entity.level : component.getWorld(),
+					dropoffComponent = network.getStorageForItem(component == null ? entity.level() : component.getWorld(),
 							component == null ? entity.blockPosition() : component.getPosition(),
 							item,
 							(comp) -> {

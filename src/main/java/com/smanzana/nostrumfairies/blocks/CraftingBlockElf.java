@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -40,7 +40,9 @@ public class CraftingBlockElf extends FeyContainerBlock {
 	private static final VoxelShape AABB = Block.box(0, 0, 0, 16, 8, 16);
 	
 	public CraftingBlockElf() {
-		super(Block.Properties.of(Material.WOOD)
+		super(Block.Properties.of()
+				.mapColor(MapColor.WOOD)
+				.ignitedByLava()
 				.strength(4f, 1f)
 				.sound(SoundType.WOOD)
 				);

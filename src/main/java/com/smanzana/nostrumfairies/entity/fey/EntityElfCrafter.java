@@ -30,7 +30,7 @@ public class EntityElfCrafter extends EntityElf {
 			// TODO require a specialization
 			LogisticsTaskWorkBlock work = (LogisticsTaskWorkBlock) task;
 			
-			if (work.getWorld() != this.level) {
+			if (work.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -41,7 +41,7 @@ public class EntityElfCrafter extends EntityElf {
 			}
 			
 			// Dwarves only want to work at ones from dwarf blocks
-			BlockState block = level.getBlockState(target);
+			BlockState block = level().getBlockState(target);
 			if (block == null || !(block.getBlock() instanceof CraftingBlockElf)) {
 				return false;
 			}
@@ -118,7 +118,7 @@ public class EntityElfCrafter extends EntityElf {
 			
 			double x = getX() - xdiff;
 			double z = getZ() + zdiff;
-			level.addParticle(ParticleTypes.SMOKE, x, getY() + 1.25, z, 0, .015, 0);
+			level().addParticle(ParticleTypes.SMOKE, x, getY() + 1.25, z, 0, .015, 0);
 		}
 	}
 	

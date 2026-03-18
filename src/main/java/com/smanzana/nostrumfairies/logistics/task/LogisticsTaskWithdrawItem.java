@@ -319,7 +319,7 @@ public class LogisticsTaskWithdrawItem extends LogisticsTaskBase implements ILog
 				// So composites will blindly believe that the component that the tasks its merged out of has enough and make
 				// a task to go there.
 				if (this.mergedTasks == null) {
-					Map<ILogisticsComponent, List<ItemDeepStack>> items = network.getNetworkItems(component == null ? entity.level : component.getWorld(),
+					Map<ILogisticsComponent, List<ItemDeepStack>> items = network.getNetworkItems(component == null ? entity.level() : component.getWorld(),
 							component == null ? entity.blockPosition() : component.getPosition(),
 							250.0, ItemCacheType.NET);
 					ItemDeepStack match = null;
@@ -498,10 +498,10 @@ public class LogisticsTaskWithdrawItem extends LogisticsTaskBase implements ILog
 				if (entity instanceof Player) {
 					Player player = (Player) entity;
 					player.getInventory().add(stack.copy());
-					player.level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .75f, 2f);
+					player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, .75f, 2f);
 				} else {
-					ItemEntity item = new ItemEntity(entity.level, entity.getX(), entity.getY() + .5, entity.getZ(), stack);
-					entity.level.addFreshEntity(item);
+					ItemEntity item = new ItemEntity(entity.level(), entity.getX(), entity.getY() + .5, entity.getZ(), stack);
+					entity.level().addFreshEntity(item);
 				}
 			}
 			worker.removeItem(stack);

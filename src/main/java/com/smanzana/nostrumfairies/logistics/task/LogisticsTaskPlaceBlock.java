@@ -275,7 +275,7 @@ public class LogisticsTaskPlaceBlock extends LogisticsTaskBase {
 				
 				// If we didn't figure it out already, pull from network
 				if (pickupTask == null) {
-					Map<ILogisticsComponent, List<ItemDeepStack>> items = network.getNetworkItems(component == null ? entity.level : component.getWorld(),
+					Map<ILogisticsComponent, List<ItemDeepStack>> items = network.getNetworkItems(component == null ? entity.level() : component.getWorld(),
 							component == null ? entity.blockPosition() : component.getPosition(),
 							250.0, ItemCacheType.NET);
 					ItemDeepStack match = null;
@@ -416,7 +416,7 @@ public class LogisticsTaskPlaceBlock extends LogisticsTaskBase {
 	
 	protected boolean isSpotValid(Level world, BlockPos pos) {
 		if (world.isEmptyBlock(pos)
-				|| world.getBlockState(pos).getMaterial().isReplaceable()
+				|| world.getBlockState(pos).canBeReplaced()
 				|| world.getBlockState(pos).getBlock() instanceof TemplateBlock) {
 			return (state.canSurvive(world, pos));
 		}

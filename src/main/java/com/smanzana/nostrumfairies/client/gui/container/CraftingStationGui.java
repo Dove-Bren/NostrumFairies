@@ -3,7 +3,6 @@ package com.smanzana.nostrumfairies.client.gui.container;
 import javax.annotation.Nonnull;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.smanzana.nostrumfairies.NostrumFairies;
 import com.smanzana.nostrumfairies.client.gui.FairyContainers;
 import com.smanzana.nostrumfairies.client.gui.FeySlotIcon;
@@ -15,6 +14,7 @@ import com.smanzana.nostrummagica.util.ContainerUtil;
 import com.smanzana.nostrummagica.util.ContainerUtil.IPackedContainerProvider;
 import com.smanzana.nostrummagica.util.RenderFuncs;
 
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -285,27 +285,24 @@ public class CraftingStationGui {
 			return TEXT;
 		}
 		
-		private void drawProgress(PoseStack matrixStackIn, float progress) {
-			RenderSystem.setShaderTexture(0, getBackgroundTexture());
-			
+		private void drawProgress(GuiGraphics graphics, float progress) {
 			int width = (int) ((float) GUI_PROGRESS_ICON_WIDTH * progress);
 			
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, 0, 0,
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, getBackgroundTexture(), 0, 0,
 					GUI_PROGRESS_ICON_HOFFSET, GUI_PROGRESS_ICON_VOFFSET,
 					width, GUI_PROGRESS_ICON_HEIGHT,
 					width, GUI_PROGRESS_ICON_HEIGHT,
 					256, 256);
 		}
 		
-		private void drawError(PoseStack matrixStackIn) {
+		private void drawError(GuiGraphics graphics) {
 			final long period = 2000L;
 			float perc = (float) ((double) (System.currentTimeMillis() % period) / (double) period);
 			perc = (float) (.5 * (1 + Math.sin(perc * Math.PI * 2)));
 			float alpha = .2f + .3f * perc;
-			RenderSystem.setShaderTexture(0, TEXT);
 			
 			RenderSystem.enableBlend();
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, -1, -1,
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, -1, -1,
 					GUI_ERROR_ICON_HOFFSET, GUI_ERROR_ICON_VOFFSET,
 					GUI_ERROR_ICON_WIDTH, GUI_ERROR_ICON_HEIGHT,
 					GUI_INV_CELL_LENGTH, GUI_INV_CELL_LENGTH,
@@ -314,15 +311,14 @@ public class CraftingStationGui {
 			RenderSystem.disableBlend();
 		}
 		
-		private void drawBoost(PoseStack matrixStackIn) {
+		private void drawBoost(GuiGraphics graphics) {
 			final long period = 2000L;
 			float perc = (float) ((double) (System.currentTimeMillis() % period) / (double) period);
 			perc = (float) (.5 * (1 + Math.sin(perc * Math.PI * 2)));
 			float alpha = .2f + .3f * perc;
-			RenderSystem.setShaderTexture(0, TEXT);
 			
 			RenderSystem.enableBlend();
-			RenderFuncs.drawScaledCustomSizeModalRectImmediate(matrixStackIn, -1 + ((GUI_INV_CELL_LENGTH * 3) / 4), -1 + ((GUI_INV_CELL_LENGTH * 3) / 4),
+			RenderFuncs.drawScaledCustomSizeModalRectImmediate(graphics, TEXT, -1 + ((GUI_INV_CELL_LENGTH * 3) / 4), -1 + ((GUI_INV_CELL_LENGTH * 3) / 4),
 					GUI_BOOST_ICON_HOFFSET, GUI_BOOST_ICON_VOFFSET,
 					GUI_BOOST_ICON_WIDTH, GUI_BOOST_ICON_HEIGHT,
 					GUI_INV_CELL_LENGTH / 4, GUI_INV_CELL_LENGTH / 4,
@@ -331,55 +327,55 @@ public class CraftingStationGui {
 			RenderSystem.disableBlend();
 		}
 		
-		private void drawTemplate(PoseStack matrixStackIn, @Nonnull ItemStack template) {
+		private void drawTemplate(GuiGraphics graphics, @Nonnull ItemStack template) {
 			if (!template.isEmpty()) {
-				matrixStackIn.pushPose();
+				graphics.pose().pushPose();
 				{
 //					RenderSystem.pushMatrix();
 //					RenderSystem.multMatrix(matrixStackIn.last().pose());
 //					Minecraft.getInstance().getItemRenderer().renderGuiItem(template, 0, 0);
 //					RenderSystem.popMatrix();
-					RenderFuncs.RenderGUIItem(template, matrixStackIn);
+					RenderFuncs.RenderGUIItem(template, graphics);
 				}
-				matrixStackIn.translate(0, 0, 110);
+				graphics.pose().translate(0, 0, 110);
 				//GlStateManager.enableAlphaTest();
 				RenderSystem.enableBlend();
-				RenderFuncs.drawRect(matrixStackIn, 0, 0, GUI_INV_CELL_LENGTH - 2, GUI_INV_CELL_LENGTH - 2, 0xA05B6460);
+				RenderFuncs.drawRect(graphics, 0, 0, GUI_INV_CELL_LENGTH - 2, GUI_INV_CELL_LENGTH - 2, 0xA05B6460);
 				RenderSystem.disableBlend();
-				matrixStackIn.popPose();
+				graphics.pose().popPose();
 			}
 		}
 		
-		private void drawRecipe(PoseStack matrixStackIn) {
+		private void drawRecipe(GuiGraphics graphics) {
 			CraftingRecipe recipe = container.station.getRecipe();
 			if (recipe != null) {
 				ItemStack outcome = recipe.getResultItem(container.station.getLevel().registryAccess());
-				matrixStackIn.pushPose();
+				graphics.pose().pushPose();
 				{
 //					RenderSystem.pushMatrix();
 //					RenderSystem.multMatrix(matrixStackIn.last().pose());
 //					Minecraft.getInstance().getItemRenderer().renderGuiItem(outcome, 0, 0);
 //					RenderSystem.popMatrix();
-					RenderFuncs.RenderGUIItem(outcome, matrixStackIn);
+					RenderFuncs.RenderGUIItem(outcome, graphics);
 				}
-				matrixStackIn.translate(0, 0, 110);
+				graphics.pose().translate(0, 0, 110);
 				//GlStateManager.enableAlphaTest();
 				RenderSystem.enableBlend();
-				RenderFuncs.drawRect(matrixStackIn, 0, 0, GUI_INV_CELL_LENGTH - 2, GUI_INV_CELL_LENGTH - 2, 0xA05B6460);
+				RenderFuncs.drawRect(graphics, 0, 0, GUI_INV_CELL_LENGTH - 2, GUI_INV_CELL_LENGTH - 2, 0xA05B6460);
 				RenderSystem.disableBlend();
-				matrixStackIn.popPose();
+				graphics.pose().popPose();
 			}
 		}
 		
 		@Override
-		protected void renderBg(PoseStack matrixStackIn, float partialTicks, int mouseX, int mouseY) {
+		protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
 			
 			int horizontalMargin = this.leftPos + GUI_TEXT_SIDE_WIDTH;
 			int verticalMargin = this.topPos;
 			
-			RenderSystem.setShaderTexture(0, getBackgroundTexture());
+			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(graphics, getBackgroundTexture(), horizontalMargin, verticalMargin, 0,0, GUI_TEXT_MAIN_WIDTH, GUI_TEXT_MAIN_HEIGHT, 256, 256);
 			
-			RenderFuncs.drawModalRectWithCustomSizedTextureImmediate(matrixStackIn, horizontalMargin, verticalMargin, 0,0, GUI_TEXT_MAIN_WIDTH, GUI_TEXT_MAIN_HEIGHT, 256, 256);
+			final var matrixStackIn = graphics.pose();
 			
 			// Draw templates and errors, if needed
 			for (int i = 0; i < container.stationInputCount; i++) {
@@ -399,16 +395,16 @@ public class CraftingStationGui {
 				if (stack.isEmpty()) {
 					matrixStackIn.pushPose();
 					matrixStackIn.scale(1f, 1f, .05f);
-					drawTemplate(matrixStackIn, template);
+					drawTemplate(graphics, template);
 					matrixStackIn.popPose();
 				}
 				
 				if (error) {
 					matrixStackIn.translate(0, 0, 100);
-					drawError(matrixStackIn);
+					drawError(graphics);
 				} else if (bonus) {
 					matrixStackIn.translate(0, 0, 1000);
-					drawBoost(matrixStackIn);
+					drawBoost(graphics);
 				}
 				
 				matrixStackIn.popPose();
@@ -420,7 +416,7 @@ public class CraftingStationGui {
 				matrixStackIn.translate(leftPos,
 						verticalMargin,
 						0);
-				FeySlotIcon.draw(matrixStackIn, container.upgradeSlot, 1f);
+				FeySlotIcon.draw(graphics, container.upgradeSlot, 1f);
 				//GlStateManager.disableLighting();
 				matrixStackIn.popPose();
 			}
@@ -431,7 +427,7 @@ public class CraftingStationGui {
 				matrixStackIn.translate(horizontalMargin + GUI_PROGRESS_HOFFSET, verticalMargin + GUI_PROGRESS_VOFFSET, 0);
 				
 				float progress = (float) container.station.getField(0) / 100f;
-				this.drawProgress(matrixStackIn, progress);
+				this.drawProgress(graphics, progress);
 				
 				matrixStackIn.popPose();
 			}
@@ -441,7 +437,7 @@ public class CraftingStationGui {
 				matrixStackIn.pushPose();
 				//GlStateManager.translate(this.guiLeft, this.guiTop, 0);
 				
-				panelGui.draw(matrixStackIn, mc, leftPos, topPos);
+				panelGui.draw(graphics, mc, leftPos, topPos);
 				
 				matrixStackIn.popPose();
 			}
@@ -452,14 +448,14 @@ public class CraftingStationGui {
 				matrixStackIn.pushPose();
 				matrixStackIn.translate(horizontalMargin + GUI_OUTPUT_INV_HOFFSET, verticalMargin + GUI_OUTPUT_INV_VOFFSET, 0);
 				
-				drawRecipe(matrixStackIn);
+				drawRecipe(graphics);
 				
 				matrixStackIn.popPose();
 			}
 		}
 		
 		@Override
-		protected void renderLabels(PoseStack matrixStackIn, int mouseX, int mouseY) {
+		protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
 			;
 		}
 	}

@@ -28,7 +28,7 @@ public class EntityGnomeCrafter extends EntityGnome {
 		if (task instanceof LogisticsTaskWorkBlock) {
 			LogisticsTaskWorkBlock work = (LogisticsTaskWorkBlock) task;
 			
-			if (work.getWorld() != this.level) {
+			if (work.getWorld() != this.level()) {
 				return false;
 			}
 			
@@ -38,7 +38,7 @@ public class EntityGnomeCrafter extends EntityGnome {
 				return false;
 			}
 			
-			BlockState block = level.getBlockState(target);
+			BlockState block = level().getBlockState(target);
 			if (block == null || !(block.getBlock() instanceof CraftingBlockGnome)) {
 				return false;
 			}

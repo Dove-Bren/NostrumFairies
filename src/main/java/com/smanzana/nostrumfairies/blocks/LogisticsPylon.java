@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class LogisticsPylon extends FeyContainerBlock {
@@ -28,7 +28,8 @@ public class LogisticsPylon extends FeyContainerBlock {
 	public static final String ID = "logistics_pylon";
 	
 	public LogisticsPylon() {
-		super(Block.Properties.of(Material.STONE)
+		super(Block.Properties.of()
+				.mapColor(MapColor.EMERALD)
 				.strength(2.0f, 1.0f)
 				.sound(SoundType.STONE)
 				.noOcclusion()

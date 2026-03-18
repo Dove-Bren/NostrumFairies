@@ -157,7 +157,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 			ownerCache = null;
 			UUID id = getOwnerId();
 			if (id != null) {
-				ownerCache = Entities.FindLiving(level, id);
+				ownerCache = Entities.FindLiving(level(), id);
 			}
 		}
 		return ownerCache;
@@ -356,7 +356,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 					}
 				} else {
 					// At owner. Pickup item for delivery!
-					ItemStack stack = TemplateBlock.GetRequiredItem(TemplateBlock.GetTemplatedState(level, currentBuild));
+					ItemStack stack = TemplateBlock.GetRequiredItem(TemplateBlock.GetTemplatedState(level(), currentBuild));
 					if (owner instanceof Player) {
 						Player player = (Player) owner;
 						if (Inventories.remove(player.getInventory(), stack).isEmpty()) {
@@ -486,7 +486,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 //					if (targ.getY() < 256) {
 //						targ = targ.up();
 //					}
-					while (targ.getY() < 256 && !level.isEmptyBlock(targ)) {
+					while (targ.getY() < 256 && !level().isEmptyBlock(targ)) {
 						targ = targ.above();
 					}
 					
@@ -499,7 +499,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 							airBlock = airBlock.above();
 						}
 						
-						if (!level.isEmptyBlock(airBlock)) {
+						if (!level().isEmptyBlock(airBlock)) {
 							targ = null;
 							break;
 						}
@@ -792,7 +792,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 			
 			if (random.nextFloat() < .4f) {
 				// Building particles
-				level.addParticle(ParticleTypes.CLOUD,
+				level().addParticle(ParticleTypes.CLOUD,
 						pos.getX() + random.nextFloat(),
 						pos.getY() + .5,
 						pos.getZ() + random.nextFloat(),
@@ -801,7 +801,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 			}
 			if (this.tickCount % 5 == 0 && random.nextBoolean()) {
 				// Building noises
-				level.playLocalSound(getX(), getY(), getZ(), SoundEvents.LADDER_STEP, SoundSource.NEUTRAL, .4f, 2f, false);
+				level().playLocalSound(getX(), getY(), getZ(), SoundEvents.LADDER_STEP, SoundSource.NEUTRAL, .4f, 2f, false);
 			}
 		}
 		
@@ -823,7 +823,7 @@ public class EntityPersonalFairy extends EntityFairy implements IEntityPet, ITra
 		
 		}
 		
-		NostrumParticles.GLOW_ORB.spawn(level, new SpawnParams(
+		NostrumParticles.GLOW_ORB.spawn(level(), new SpawnParams(
 				1, getX(), getY() + getBbHeight()/2f, getZ(), 0, 40, 0,
 				new Vec3(random.nextFloat() * .025 - .0125, random.nextFloat() * .025 - .0125, random.nextFloat() * .025 - .0125), null
 				).color(color));

@@ -33,7 +33,7 @@ public class LogicPanelActionMessage {
 	}
 
 	public static void handle(LogicPanelActionMessage message, Supplier<NetworkEvent.Context> ctx) {
-		final Level world = ctx.get().getSender().level;
+		final Level world = ctx.get().getSender().level();
 		
 		// Implemented ILogisticsLogicProvider on your tile entity if it has a logic component that uses the logic panel gui
 		ILogisticsLogicProvider te = (ILogisticsLogicProvider) world.getBlockEntity(message.pos);

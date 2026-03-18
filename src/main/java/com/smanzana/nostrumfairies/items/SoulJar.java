@@ -172,7 +172,7 @@ public class SoulJar extends Item implements ILoreTagged {
 	
 	@Override
 	public InteractionResult interactLivingEntity(ItemStack stack, Player playerIn, LivingEntity target, InteractionHand hand) {
-		if (playerIn.level.isClientSide) {
+		if (playerIn.level().isClientSide()) {
 			return InteractionResult.SUCCESS;
 		}
 		
