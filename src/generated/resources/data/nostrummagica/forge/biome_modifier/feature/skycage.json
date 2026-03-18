@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#nostrummagica:has_feature/skycage",
-  "features": "nostrummagica:skycage",
-  "step": "surface_structures"
-}

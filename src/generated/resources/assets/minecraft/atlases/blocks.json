@@ -2,51 +2,23 @@
   "sources": [
     {
       "type": "minecraft:single",
-      "resource": "nostrummagica:entity/spelltome_render_novice"
+      "resource": "nostrumfairies:block/logistics_gathering_block_icon"
     },
     {
       "type": "minecraft:single",
-      "resource": "nostrummagica:entity/spelltome_render_advanced"
+      "resource": "nostrumfairies:block/logistics_farming_block_icon"
     },
     {
       "type": "minecraft:single",
-      "resource": "nostrummagica:entity/spelltome_render_combat"
+      "resource": "nostrumfairies:block/logistics_building_block_icon"
     },
     {
       "type": "minecraft:single",
-      "resource": "nostrummagica:entity/spelltome_render_death"
+      "resource": "nostrumfairies:block/logistics_mining_block_icon"
     },
     {
       "type": "minecraft:single",
-      "resource": "nostrummagica:entity/spelltome_render_spooky"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "nostrummagica:entity/spelltome_render_muted"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "nostrummagica:entity/spelltome_render_living"
-    },
-    {
-      "type": "minecraft:directory",
-      "prefix": "models/",
-      "source": "models"
-    },
-    {
-      "type": "minecraft:directory",
-      "prefix": "entity/",
-      "source": "entity"
-    },
-    {
-      "type": "minecraft:directory",
-      "prefix": "effects/",
-      "source": "effects"
-    },
-    {
-      "type": "minecraft:directory",
-      "prefix": "gui/",
-      "source": "gui"
+      "resource": "nostrumfairies:block/logistics_woodcutting_block_icon"
     }
   ]
 }

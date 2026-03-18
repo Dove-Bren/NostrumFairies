@@ -1,7 +1,0 @@
-{
-  "type": "nostrummagica:struct_vani_solar",
-  "biomes": "#nostrummagica:sorcery_dimension",
-  "spawn_overrides": {},
-  "step": "surface_structures",
-  "terrain_adaptation": "beard_thin"
-}

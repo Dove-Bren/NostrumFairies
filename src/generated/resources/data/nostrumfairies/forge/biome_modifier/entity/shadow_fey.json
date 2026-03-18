@@ -1,8 +1,8 @@
 {
   "type": "forge:add_spawns",
-  "biomes": "#nostrummagica:entity/koid",
+  "biomes": "#nostrumfairies:entity/shadow_fey",
   "spawners": {
-    "type": "nostrummagica:entity_koid",
+    "type": "nostrumfairies:shadow_fey",
     "maxCount": 1,
     "minCount": 1,
     "weight": 12

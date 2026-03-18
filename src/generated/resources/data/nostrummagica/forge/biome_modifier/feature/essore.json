@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#nostrummagica:has_feature/essore",
-  "features": "nostrummagica:nostrum_ore_essore",
-  "step": "underground_ores"
-}
